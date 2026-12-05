@@ -1,0 +1,20 @@
+[package]
+name = "oxblade-mobile-detect"
+description = "Rust port of riverskies/laravel-mobile-detect: device detection Blade directives such as @desktop, @mobile, @tablet and @handheld for oxblade and Laravel for Rust. Community package, not affiliated with Laravel."
+documentation = "https://docs.rs/oxblade-mobile-detect"
+readme = "README.md"
+keywords = ["oxblade", "blade", "mobile-detect", "device-detection", "riverskies"]
+categories = ["web-programming"]
+include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
