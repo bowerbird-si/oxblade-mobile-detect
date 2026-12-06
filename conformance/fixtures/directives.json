@@ -1,0 +1,935 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.4.27",
+        "pcre": "10.44 2024-06-07",
+        "locale": "C",
+        "packages": {
+            "brick/math": "1.0.0",
+            "carbonphp/carbon-doctrine-types": "3.2.1",
+            "dflydev/dot-access-data": "v3.0.3",
+            "doctrine/inflector": "2.1.1",
+            "doctrine/lexer": "3.0.3",
+            "dragonmantank/cron-expression": "v3.6.1",
+            "egulias/email-validator": "4.0.5",
+            "fruitcake/php-cors": "v1.4.0",
+            "graham-campbell/result-type": "v1.2.0",
+            "guzzlehttp/guzzle": "8.6.2",
+            "guzzlehttp/promises": "3.2.0",
+            "guzzlehttp/psr7": "3.6.0",
+            "guzzlehttp/uri-template": "v2.0.1",
+            "laravel/framework": "v13.45.0",
+            "laravel/prompts": "v0.3.28",
+            "laravel/serializable-closure": "v2.2.0",
+            "league/commonmark": "2.10.11",
+            "league/config": "v1.2.0",
+            "league/flysystem": "3.36.0",
+            "league/flysystem-local": "3.35.3",
+            "league/mime-type-detection": "1.17.0",
+            "league/uri": "7.10.1",
+            "league/uri-interfaces": "7.10.1",
+            "mobiledetect/mobiledetectlib": "2.8.47",
+            "monolog/monolog": "3.13.0",
+            "nesbot/carbon": "3.15.2",
+            "nette/schema": "v1.4.0",
+            "nette/utils": "v4.1.6",
+            "nunomaduro/termwind": "v2.4.1",
+            "phpoption/phpoption": "1.10.0",
+            "psr/clock": "1.0.0",
+            "psr/container": "2.0.2",
+            "psr/event-dispatcher": "1.0.0",
+            "psr/http-client": "1.0.3",
+            "psr/http-factory": "1.1.0",
+            "psr/http-message": "2.0",
+            "psr/log": "3.0.2",
+            "psr/simple-cache": "3.0.0",
+            "ramsey/collection": "2.1.1",
+            "ramsey/uuid": "4.10.0",
+            "riverskies/laravel-mobile-detect": "1.3",
+            "symfony/clock": "v8.0.8",
+            "symfony/console": "v7.4.24",
+            "symfony/css-selector": "v8.0.9",
+            "symfony/deprecation-contracts": "v3.8.1",
+            "symfony/error-handler": "v8.0.15",
+            "symfony/event-dispatcher": "v8.0.15",
+            "symfony/event-dispatcher-contracts": "v3.8.1",
+            "symfony/finder": "v8.0.14",
+            "symfony/http-foundation": "v8.0.15",
+            "symfony/http-kernel": "v8.0.15",
+            "symfony/mailer": "v8.0.15",
+            "symfony/mime": "v8.0.15",
+            "symfony/polyfill-ctype": "v1.37.0",
+            "symfony/polyfill-intl-grapheme": "v1.43.3",
+            "symfony/polyfill-intl-idn": "v1.43.0",
+            "symfony/polyfill-intl-normalizer": "v1.43.0",
+            "symfony/polyfill-mbstring": "v1.43.3",
+            "symfony/polyfill-php80": "v1.43.0",
+            "symfony/polyfill-php82": "v1.43.0",
+            "symfony/polyfill-php84": "v1.43.0",
+            "symfony/polyfill-php85": "v1.44.0",
+            "symfony/polyfill-php86": "v1.43.0",
+            "symfony/polyfill-time": "v1.42.0",
+            "symfony/polyfill-uuid": "v1.43.0",
+            "symfony/process": "v8.0.13",
+            "symfony/routing": "v8.0.15",
+            "symfony/service-contracts": "v3.8.1",
+            "symfony/string": "v8.0.15",
+            "symfony/translation": "v8.0.14",
+            "symfony/translation-contracts": "v3.8.1",
+            "symfony/uid": "v8.0.9",
+            "symfony/var-dumper": "v8.0.15",
+            "tijsverkoyen/css-to-inline-styles": "v2.4.0",
+            "vlucas/phpdotenv": "v5.8.1",
+            "voku/portable-ascii": "2.1.1"
+        }
+    },
+    "group": "directives",
+    "cases": [
+        {
+            "id": "desktop-lines-desktop",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "desktop-lines-iphone",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "desktop-lines-ipad",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "desktop-lines-android-phone",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "desktop-lines-android-tablet",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "desktop-lines-mobile-bot",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "desktop-lines-none",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "handheld-lines-desktop",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "handheld-lines-iphone",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "handheld-lines-ipad",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "handheld-lines-android-phone",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "handheld-lines-android-tablet",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "handheld-lines-mobile-bot",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "handheld-lines-none",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "tablet-lines-desktop",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "tablet-lines-iphone",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "tablet-lines-ipad",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "tablet-lines-android-phone",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "tablet-lines-android-tablet",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "tablet-lines-mobile-bot",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "tablet-lines-none",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "nottablet-lines-desktop",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "nottablet-lines-iphone",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "nottablet-lines-ipad",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "nottablet-lines-android-phone",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "nottablet-lines-android-tablet",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "nottablet-lines-mobile-bot",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "nottablet-lines-none",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "mobile-lines-desktop",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "mobile-lines-iphone",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "mobile-lines-ipad",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "mobile-lines-android-phone",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "mobile-lines-android-tablet",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "mobile-lines-mobile-bot",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "mobile-lines-none",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "notmobile-lines-desktop",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "notmobile-lines-iphone",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "notmobile-lines-ipad",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "notmobile-lines-android-phone",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "notmobile-lines-android-tablet",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "notmobile-lines-mobile-bot",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "notmobile-lines-none",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "android-lines-desktop",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "android-lines-iphone",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "android-lines-ipad",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "android-lines-android-phone",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "android-lines-android-tablet",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "android-lines-mobile-bot",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "android-lines-none",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "ios-lines-desktop",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "ios-lines-iphone",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "ios-lines-ipad",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "ios-lines-android-phone",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "ios-lines-android-tablet",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "ios-lines-mobile-bot",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "ios-lines-none",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "desktop-inline-desktop",
+            "out": {
+                "html": "x  A  y"
+            }
+        },
+        {
+            "id": "desktop-inline-iphone",
+            "out": {
+                "html": "x  B  y"
+            }
+        },
+        {
+            "id": "desktop-inline-ipad",
+            "out": {
+                "html": "x  B  y"
+            }
+        },
+        {
+            "id": "desktop-inline-android-phone",
+            "out": {
+                "html": "x  B  y"
+            }
+        },
+        {
+            "id": "desktop-inline-android-tablet",
+            "out": {
+                "html": "x  B  y"
+            }
+        },
+        {
+            "id": "desktop-inline-mobile-bot",
+            "out": {
+                "html": "x  B  y"
+            }
+        },
+        {
+            "id": "desktop-inline-none",
+            "out": {
+                "html": "x  A  y"
+            }
+        },
+        {
+            "id": "mobile-inline-desktop",
+            "out": {
+                "html": "x  B  y"
+            }
+        },
+        {
+            "id": "mobile-inline-iphone",
+            "out": {
+                "html": "x  A  y"
+            }
+        },
+        {
+            "id": "mobile-inline-ipad",
+            "out": {
+                "html": "x  B  y"
+            }
+        },
+        {
+            "id": "mobile-inline-android-phone",
+            "out": {
+                "html": "x  A  y"
+            }
+        },
+        {
+            "id": "mobile-inline-android-tablet",
+            "out": {
+                "html": "x  B  y"
+            }
+        },
+        {
+            "id": "mobile-inline-mobile-bot",
+            "out": {
+                "html": "x  A  y"
+            }
+        },
+        {
+            "id": "mobile-inline-none",
+            "out": {
+                "html": "x  B  y"
+            }
+        },
+        {
+            "id": "tablet-inline-desktop",
+            "out": {
+                "html": "x  B  y"
+            }
+        },
+        {
+            "id": "tablet-inline-iphone",
+            "out": {
+                "html": "x  B  y"
+            }
+        },
+        {
+            "id": "tablet-inline-ipad",
+            "out": {
+                "html": "x  A  y"
+            }
+        },
+        {
+            "id": "tablet-inline-android-phone",
+            "out": {
+                "html": "x  B  y"
+            }
+        },
+        {
+            "id": "tablet-inline-android-tablet",
+            "out": {
+                "html": "x  A  y"
+            }
+        },
+        {
+            "id": "tablet-inline-mobile-bot",
+            "out": {
+                "html": "x  B  y"
+            }
+        },
+        {
+            "id": "tablet-inline-none",
+            "out": {
+                "html": "x  B  y"
+            }
+        },
+        {
+            "id": "handheld-inline-desktop",
+            "out": {
+                "html": "x  B  y"
+            }
+        },
+        {
+            "id": "handheld-inline-iphone",
+            "out": {
+                "html": "x  A  y"
+            }
+        },
+        {
+            "id": "handheld-inline-ipad",
+            "out": {
+                "html": "x  A  y"
+            }
+        },
+        {
+            "id": "handheld-inline-android-phone",
+            "out": {
+                "html": "x  A  y"
+            }
+        },
+        {
+            "id": "handheld-inline-android-tablet",
+            "out": {
+                "html": "x  A  y"
+            }
+        },
+        {
+            "id": "handheld-inline-mobile-bot",
+            "out": {
+                "html": "x  A  y"
+            }
+        },
+        {
+            "id": "handheld-inline-none",
+            "out": {
+                "html": "x  B  y"
+            }
+        },
+        {
+            "id": "desktop-no-else-desktop",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "desktop-no-else-iphone",
+            "out": {
+                "html": ""
+            }
+        },
+        {
+            "id": "desktop-no-else-ipad",
+            "out": {
+                "html": ""
+            }
+        },
+        {
+            "id": "handheld-no-else-desktop",
+            "out": {
+                "html": ""
+            }
+        },
+        {
+            "id": "handheld-no-else-iphone",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "handheld-no-else-ipad",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "tablet-no-else-desktop",
+            "out": {
+                "html": ""
+            }
+        },
+        {
+            "id": "tablet-no-else-iphone",
+            "out": {
+                "html": ""
+            }
+        },
+        {
+            "id": "tablet-no-else-ipad",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "nottablet-no-else-desktop",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "nottablet-no-else-iphone",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "nottablet-no-else-ipad",
+            "out": {
+                "html": ""
+            }
+        },
+        {
+            "id": "mobile-no-else-desktop",
+            "out": {
+                "html": ""
+            }
+        },
+        {
+            "id": "mobile-no-else-iphone",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "mobile-no-else-ipad",
+            "out": {
+                "html": ""
+            }
+        },
+        {
+            "id": "notmobile-no-else-desktop",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "notmobile-no-else-iphone",
+            "out": {
+                "html": ""
+            }
+        },
+        {
+            "id": "notmobile-no-else-ipad",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "android-no-else-desktop",
+            "out": {
+                "html": ""
+            }
+        },
+        {
+            "id": "android-no-else-iphone",
+            "out": {
+                "html": ""
+            }
+        },
+        {
+            "id": "android-no-else-ipad",
+            "out": {
+                "html": ""
+            }
+        },
+        {
+            "id": "ios-no-else-desktop",
+            "out": {
+                "html": ""
+            }
+        },
+        {
+            "id": "ios-no-else-iphone",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "ios-no-else-ipad",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "nested-handheld-tablet-mobile-iphone",
+            "out": {
+                "html": "H\n  M "
+            }
+        },
+        {
+            "id": "nested-handheld-tablet-mobile-ipad",
+            "out": {
+                "html": "H\n  T "
+            }
+        },
+        {
+            "id": "nested-handheld-tablet-mobile-desktop",
+            "out": {
+                "html": ""
+            }
+        },
+        {
+            "id": "loop-mobile-android-phone",
+            "out": {
+                "html": "M1 M2"
+            }
+        },
+        {
+            "id": "loop-mobile-ipad",
+            "out": {
+                "html": "D1 D2"
+            }
+        },
+        {
+            "id": "crlf-desktop-desktop",
+            "out": {
+                "html": "A\r\n"
+            }
+        },
+        {
+            "id": "crlf-desktop-iphone",
+            "out": {
+                "html": "B\r\n"
+            }
+        },
+        {
+            "id": "crlf-mobile-ipad",
+            "out": {
+                "html": "B\r\n"
+            }
+        },
+        {
+            "id": "generic-else-desktop-desktop",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "generic-else-desktop-iphone",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "generic-elseif-desktop-iphone-true",
+            "out": {
+                "html": "E\n"
+            }
+        },
+        {
+            "id": "generic-elseif-desktop-iphone-false",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "mismatched-end-desktop-tablet-desktop",
+            "out": {
+                "html": "A\nafter"
+            }
+        },
+        {
+            "id": "mismatched-end-desktop-tablet-iphone",
+            "out": {
+                "html": "after"
+            }
+        },
+        {
+            "id": "mismatched-else-tablet-nottablet-ipad",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "escaped-desktop-iphone",
+            "out": {
+                "html": "@desktop A @enddesktop"
+            }
+        },
+        {
+            "id": "escaped-else-iphone",
+            "out": {
+                "html": "@desktop A @elsedesktop B"
+            }
+        },
+        {
+            "id": "eof-without-newline-desktop-iphone",
+            "out": {
+                "html": "B\n"
+            }
+        },
+        {
+            "id": "eof-without-newline-desktop-desktop",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "spaces-around-tags-desktop-iphone",
+            "out": {
+                "html": "B\n "
+            }
+        },
+        {
+            "id": "spaces-around-tags-desktop-desktop",
+            "out": {
+                "html": "A\n  "
+            }
+        },
+        {
+            "id": "two-blocks-one-line-iphone",
+            "out": {
+                "html": "x  y  H  z"
+            }
+        },
+        {
+            "id": "two-blocks-one-line-ipad",
+            "out": {
+                "html": "x  T  y  H  z"
+            }
+        },
+        {
+            "id": "unless-form-stays-literal-iphone",
+            "out": {
+                "html": "@unlessdesktop U @endunlessdesktop"
+            }
+        },
+        {
+            "id": "unless-form-stays-literal-desktop",
+            "out": {
+                "html": "@unlessdesktop U @endunlessdesktop"
+            }
+        },
+        {
+            "id": "blank-lines-desktop-iphone",
+            "out": {
+                "html": "B\n\n\n"
+            }
+        },
+        {
+            "id": "indented-handheld-iphone",
+            "out": {
+                "html": "H\n    "
+            }
+        },
+        {
+            "id": "indented-handheld-desktop",
+            "out": {
+                "html": "N\n    "
+            }
+        },
+        {
+            "id": "facade-in-template-iphone",
+            "out": {
+                "html": "m | n "
+            }
+        },
+        {
+            "id": "facade-in-template-ipad",
+            "out": {
+                "html": "m | n "
+            }
+        },
+        {
+            "id": "facade-in-template-desktop",
+            "out": {
+                "html": "m | n "
+            }
+        },
+        {
+            "id": "facade-is-in-template-android-phone",
+            "out": {
+                "html": "other | iphone "
+            }
+        },
+        {
+            "id": "facade-is-in-template-iphone",
+            "out": {
+                "html": "other | iphone "
+            }
+        }
+    ]
+}

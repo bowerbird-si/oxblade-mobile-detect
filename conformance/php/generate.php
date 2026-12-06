@@ -51,16 +51,22 @@ foreach ($files as $file) {
     $cases = json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
     $out = [];
     foreach ($group === 'soups' ? soups() : $cases['cases'] as $case) {
-        $out[] = ['id' => $case['id'], 'out' => match ($group) {
+        // A soup is an input this generator builds, so the fixture carries the string too.
+        $entry = ['id' => $case['id']];
+        if ($group === 'soups') {
+            $entry['ua'] = $case['ua'];
+        }
+        $entry['out'] = match ($group) {
             'user-agents', 'synthetic' => verdicts(detector($case), $case),
             'soups' => verdicts(detector($case), []),
             'headers' => headers($case),
             'is' => is_calls($case),
             'library' => library(),
-            'directives' => render($case, $cases['devices']),
-            'differences' => differences($case),
+            'directives' => render($case, $cases['devices'][$case['device']] ?? null),
+            'differences' => difference($case),
             default => throw new InvalidArgumentException("unknown group {$group}"),
-        }];
+        };
+        $out[] = $entry;
     }
     $fixture = [
         'generated_by' => [
@@ -94,7 +100,7 @@ function detector(array $case): MobileDetect
     $server = [];
     foreach ($case['headers'] as $name => $value) {
         $key = 'HTTP_' . strtoupper(str_replace('-', '_', $name));
-        $server[$key] = is_array($value) ? pack('H*', $value['hex']) : $value;
+        $server[$key] = header_value($value);
     }
     // Mobile Detect reads $_SERVER for an empty array, as it does in a request.
     foreach (array_keys($_SERVER) as $key) {
@@ -103,6 +109,24 @@ function detector(array $case): MobileDetect
         }
     }
     return new MobileDetect($server);
+}
+
+/**
+ * A header value as a case writes it: text; `{"hex": "..."}` for bytes that are not text; or a list of
+ * parts, where `[text, count]` is `text` repeated `count` times.
+ */
+function header_value(array|string $value): string
+{
+    if (is_string($value)) {
+        return $value;
+    }
+    if (array_is_list($value)) {
+        if (count($value) === 2 && is_string($value[0]) && is_int($value[1])) {
+            return str_repeat($value[0], $value[1]);
+        }
+        return implode('', array_map(header_value(...), $value));
+    }
+    return pack('H*', $value['hex']);
 }
 
 /** `isMobile()`, `isTablet()`, and every rule that matches, in order. */
@@ -149,37 +173,45 @@ function is_calls(array $case): array
 /** What the library reports about itself. */
 function library(): array
 {
+    $detect = new MobileDetect();
     return [
         'script_version' => Mobile_Detect::getScriptVersion(),
         'version' => Mobile_Detect::VERSION,
-        'ua_http_headers' => array_values(Mobile_Detect::getUaHttpHeaders()),
-        'mobile_headers' => Mobile_Detect::getMobileHeaders(),
+        'ua_http_headers' => array_values($detect->getUaHttpHeaders()),
+        'mobile_headers' => $detect->getMobileHeaders(),
     ];
 }
 
-/** The HTML Laravel renders with the package's real provider. */
-function render(array $case, array $devices): array
+/** The HTML Laravel renders with the package's real provider, for a request with this User-Agent. */
+function render(array $case, ?string $userAgent): array
 {
-    if (!isset($devices[$case['device']])) {
+    if (!isset($userAgent)) {
         throw new InvalidArgumentException("unknown device {$case['device']} in {$case['id']}");
     }
-    $app = laravel();
+    laravel();
     foreach (array_keys($_SERVER) as $key) {
         if (str_starts_with($key, 'HTTP_')) {
             unset($_SERVER[$key]);
         }
     }
-    if ($devices[$case['device']] !== '') {
-        $_SERVER['HTTP_USER_AGENT'] = $devices[$case['device']];
+    if ($userAgent !== '') {
+        $_SERVER['HTTP_USER_AGENT'] = $userAgent;
     }
-    $app->forgetInstance('mobile-detect');
-    $app->singleton('mobile-detect', fn () => new MobileDetect());
+    app()->forgetInstance('mobile-detect');
+    app()->singleton('mobile-detect', fn () => new MobileDetect());
     return ['html' => Blade::render($case['php'], $case['data'] ?? [])];
 }
 
-/** Calls on one fresh detector, in the order the case lists them: `is` with a key, or a magic `isXxx()`. */
-function differences(array $case): array
+/**
+ * PHP behaviour the port does not reproduce: calls on one fresh detector, in the order the case lists
+ * them (`is` with a key, or the magic `isXxx()`), or a tag that carries an argument.
+ */
+function difference(array $case): array
 {
+    if (isset($case['template'])) {
+        $case['php'] = $case['template'];
+        return render($case, $case['ua']);
+    }
     $detect = new MobileDetect([], $case['ua']);
     $answers = [];
     foreach ($case['calls'] as [$method, $key]) {
@@ -188,36 +220,50 @@ function differences(array $case): array
     return ['answers' => $answers];
 }
 
-/** A booted Laravel application with the package registered, as `config/app.php` registers it. */
+/**
+ * A booted Laravel application with the package registered, as `config/app.php` registers it. It lives
+ * in a temporary directory, so nothing is written into the repository.
+ */
 function laravel(): Application
 {
     static $app;
     if ($app instanceof Application) {
         return $app;
     }
-    $compiled = sys_get_temp_dir() . '/oxblade-mobile-detect-' . bin2hex(random_bytes(6));
-    if (!mkdir($compiled, 0700) || !mkdir($compiled . '/cache', 0700)) {
-        throw new RuntimeException('could not create the compiled views directory');
-    }
-    register_shutdown_function(static function () use ($compiled): void {
-        foreach (array_merge(glob($compiled . '/cache/*'), glob($compiled . '/*')) ?: [] as $file) {
-            if (is_file($file)) {
-                unlink($file);
-            }
+    $work = sys_get_temp_dir() . '/oxblade-mobile-detect-' . bin2hex(random_bytes(6));
+    foreach (['bootstrap/cache', 'storage/logs', 'storage/framework/views'] as $directory) {
+        if (!mkdir("$work/$directory", 0700, true)) {
+            throw new RuntimeException('could not create the application directory');
         }
-        @rmdir($compiled . '/cache');
-        @rmdir($compiled);
+    }
+    register_shutdown_function(static function () use ($work): void {
+        remove_directory($work);
     });
-    $app = Application::configure(basePath: __DIR__)->withExceptions(fn ($exceptions) => $exceptions)->create();
-    $app->useBootstrapPath($compiled);
+    $app = Application::configure(basePath: $work)->withExceptions(fn ($exceptions) => $exceptions)->create();
     $app->make(Kernel::class)->bootstrap();
-    config(['app.debug' => false, 'view.compiled' => $compiled]);
+    config(['app.debug' => false, 'view.compiled' => "$work/storage/framework/views"]);
     $app->register(MobileDetectServiceProvider::class);
     Illuminate\Foundation\AliasLoader::getInstance()->alias(
         'MobileDetect',
         Riverskies\Laravel\MobileDetect\Facades\MobileDetect::class,
     );
     return $app;
+}
+
+function remove_directory(string $directory): void
+{
+    foreach (scandir($directory) ?: [] as $entry) {
+        if ($entry === '.' || $entry === '..') {
+            continue;
+        }
+        $path = "$directory/$entry";
+        if (is_dir($path)) {
+            remove_directory($path);
+        } else {
+            unlink($path);
+        }
+    }
+    rmdir($directory);
 }
 
 /**

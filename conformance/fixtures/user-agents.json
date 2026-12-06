@@ -1,0 +1,2331 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.4.27",
+        "pcre": "10.44 2024-06-07",
+        "locale": "C",
+        "packages": {
+            "brick/math": "1.0.0",
+            "carbonphp/carbon-doctrine-types": "3.2.1",
+            "dflydev/dot-access-data": "v3.0.3",
+            "doctrine/inflector": "2.1.1",
+            "doctrine/lexer": "3.0.3",
+            "dragonmantank/cron-expression": "v3.6.1",
+            "egulias/email-validator": "4.0.5",
+            "fruitcake/php-cors": "v1.4.0",
+            "graham-campbell/result-type": "v1.2.0",
+            "guzzlehttp/guzzle": "8.6.2",
+            "guzzlehttp/promises": "3.2.0",
+            "guzzlehttp/psr7": "3.6.0",
+            "guzzlehttp/uri-template": "v2.0.1",
+            "laravel/framework": "v13.45.0",
+            "laravel/prompts": "v0.3.28",
+            "laravel/serializable-closure": "v2.2.0",
+            "league/commonmark": "2.10.11",
+            "league/config": "v1.2.0",
+            "league/flysystem": "3.36.0",
+            "league/flysystem-local": "3.35.3",
+            "league/mime-type-detection": "1.17.0",
+            "league/uri": "7.10.1",
+            "league/uri-interfaces": "7.10.1",
+            "mobiledetect/mobiledetectlib": "2.8.47",
+            "monolog/monolog": "3.13.0",
+            "nesbot/carbon": "3.15.2",
+            "nette/schema": "v1.4.0",
+            "nette/utils": "v4.1.6",
+            "nunomaduro/termwind": "v2.4.1",
+            "phpoption/phpoption": "1.10.0",
+            "psr/clock": "1.0.0",
+            "psr/container": "2.0.2",
+            "psr/event-dispatcher": "1.0.0",
+            "psr/http-client": "1.0.3",
+            "psr/http-factory": "1.1.0",
+            "psr/http-message": "2.0",
+            "psr/log": "3.0.2",
+            "psr/simple-cache": "3.0.0",
+            "ramsey/collection": "2.1.1",
+            "ramsey/uuid": "4.10.0",
+            "riverskies/laravel-mobile-detect": "1.3",
+            "symfony/clock": "v8.0.8",
+            "symfony/console": "v7.4.24",
+            "symfony/css-selector": "v8.0.9",
+            "symfony/deprecation-contracts": "v3.8.1",
+            "symfony/error-handler": "v8.0.15",
+            "symfony/event-dispatcher": "v8.0.15",
+            "symfony/event-dispatcher-contracts": "v3.8.1",
+            "symfony/finder": "v8.0.14",
+            "symfony/http-foundation": "v8.0.15",
+            "symfony/http-kernel": "v8.0.15",
+            "symfony/mailer": "v8.0.15",
+            "symfony/mime": "v8.0.15",
+            "symfony/polyfill-ctype": "v1.37.0",
+            "symfony/polyfill-intl-grapheme": "v1.43.3",
+            "symfony/polyfill-intl-idn": "v1.43.0",
+            "symfony/polyfill-intl-normalizer": "v1.43.0",
+            "symfony/polyfill-mbstring": "v1.43.3",
+            "symfony/polyfill-php80": "v1.43.0",
+            "symfony/polyfill-php82": "v1.43.0",
+            "symfony/polyfill-php84": "v1.43.0",
+            "symfony/polyfill-php85": "v1.44.0",
+            "symfony/polyfill-php86": "v1.43.0",
+            "symfony/polyfill-time": "v1.42.0",
+            "symfony/polyfill-uuid": "v1.43.0",
+            "symfony/process": "v8.0.13",
+            "symfony/routing": "v8.0.15",
+            "symfony/service-contracts": "v3.8.1",
+            "symfony/string": "v8.0.15",
+            "symfony/translation": "v8.0.14",
+            "symfony/translation-contracts": "v3.8.1",
+            "symfony/uid": "v8.0.9",
+            "symfony/var-dumper": "v8.0.15",
+            "tijsverkoyen/css-to-inline-styles": "v2.4.0",
+            "vlucas/phpdotenv": "v5.8.1",
+            "voku/portable-ascii": "2.1.1"
+        }
+    },
+    "group": "user-agents",
+    "cases": [
+        {
+            "id": "iphone-17-safari",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "iPhone",
+                    "iOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "iphone-16-chrome",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "iPhone",
+                    "iOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "iphone-15-firefox",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "iPhone",
+                    "iOS",
+                    "Firefox",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "iphone-14-edge",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "iPhone",
+                    "iOS",
+                    "Edge",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "iphone-13-facebook-app",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "iPhone",
+                    "iOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "iphone-12-instagram",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "iPhone",
+                    "iOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "iphone-3gs-old",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "iPhone",
+                    "iOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "iphone-applecoremedia",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "iPhone",
+                    "iOS"
+                ]
+            }
+        },
+        {
+            "id": "ipod-touch",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "iPhone",
+                    "iOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "ipad-safari-16",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "iPad",
+                    "iOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "ipad-ipados-13",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "iPad",
+                    "iOS",
+                    "iPadOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "ipad-old-ios9",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "iPad",
+                    "iOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "ipad-applecoremedia",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "iPad",
+                    "iOS"
+                ]
+            }
+        },
+        {
+            "id": "ipad-desktop-mode",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-pixel-8-chrome",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Pixel",
+                    "HTC",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-pixel-7-pro-chrome",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Pixel",
+                    "HTC",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-pixel-crome",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Pixel",
+                    "HTC",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-samsung-s24-internet",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-samsung-s21-chrome",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-samsung-galaxy-s-old",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Samsung",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "samsung-feature-gt-s5230",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Samsung",
+                    "JavaOS"
+                ]
+            }
+        },
+        {
+            "id": "android-xiaomi-13-mi-browser",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Xiaomi",
+                    "AndroidOS",
+                    "Chrome",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-redmi-note-mi-browser",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Xiaomi",
+                    "AndroidOS",
+                    "Chrome",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-pocophone-f1",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Xiaomi",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "desktop-linux-xiaomi-browser",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-oneplus",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "OnePlus",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-huawei-p40-browser",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Huawei",
+                    "AndroidOS",
+                    "HuaweiBrowser",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-huawei-mediapad-t5",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Huawei",
+                    "HuaweiTablet",
+                    "AndroidOS",
+                    "HuaweiBrowser",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-huawei-harmonyos",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Huawei",
+                    "AndroidOS",
+                    "HarmonyOS",
+                    "HuaweiBrowser",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-firefox",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Firefox"
+                ]
+            }
+        },
+        {
+            "id": "android-firefox-fennec-old",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Firefox"
+                ]
+            }
+        },
+        {
+            "id": "android-opera-mini",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Opera"
+                ]
+            }
+        },
+        {
+            "id": "android-opera-mobile",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Opera"
+                ]
+            }
+        },
+        {
+            "id": "android-opera-desktop-mode",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Pixel",
+                    "HTC",
+                    "AndroidOS",
+                    "Chrome",
+                    "Opera",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-uc-browser",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Safari",
+                    "UCBrowser",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-qq-browser",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Safari",
+                    "GenericBrowser",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-wechat",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Chrome",
+                    "Safari",
+                    "WeChat",
+                    "GenericBrowser",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-baidu-app",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Xiaomi",
+                    "AndroidOS",
+                    "Chrome",
+                    "Safari",
+                    "baiduboxapp",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-webview",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Chrome",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-googlebot-mobile",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Nexus",
+                    "AndroidOS",
+                    "Chrome",
+                    "Bot",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-google-amphtml",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Nexus",
+                    "AndroidOS",
+                    "Chrome",
+                    "Bot",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-nexus-one",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Nexus",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-nexus-5",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Nexus",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-htc-desire",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "HTC",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-htc-one-m8",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "HTC",
+                    "AndroidOS",
+                    "Chrome",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-sony-xperia",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-lg-g2",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "LG",
+                    "AndroidOS",
+                    "Chrome",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-nokia-g50",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "GenericPhone",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-dalvik",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Pixel",
+                    "HTC",
+                    "AndroidOS"
+                ]
+            }
+        },
+        {
+            "id": "android-moto-e",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Motorola",
+                    "AndroidOS",
+                    "Chrome",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-galaxy-tab-s9",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "SamsungTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-galaxy-tab-s7",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "SamsungTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-galaxy-tab-a-2019",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "SamsungTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-galaxy-tab-7-plus-old",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "SamsungTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-galaxy-tab-sch-i800",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "SamsungTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-galaxy-note-10-1",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "SamsungTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-galaxy-tab-unlisted-model",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "SamsungTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-nexus-7",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "NexusTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-nexus-9",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "NexusTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-nexus-10",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "NexusTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-sony-xperia-tablet-z",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "SonyTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-sony-tablet-s",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "SonyTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-lenovo-tab-m10",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-lenovo-ideatab-a2107",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "LenovoTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-asus-transformer",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AsusTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-asus-nexus-7-asus",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "NexusTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-asus-padfone-phone",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Asus",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-asus-padfone-station",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AsusTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-acer-iconia-a100",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AcerTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-acer-iconia-a500",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AcerTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-toshiba-at300",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "ToshibaTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-barnes-noble-nook-hd",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "NookTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-nook-color",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "NookTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-kindle-fire",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Kindle",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-kindle-fire-hd",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Kindle",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-kindle-fire-hdx",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-kindle-fire-silk-sd4930ur",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Kindle",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-kindle-fire-silk-mobile-safari",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "kindle-keyboard-eink",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Kindle",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "kindle-paperwhite-eink",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Kindle",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-motorola-xoom",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Motorola",
+                    "MotorolaTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-lg-g-pad-unlisted",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-lg-v500-tablet",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "LGTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-generic-tablet-sm-t530",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "SamsungTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-micromax-funbook",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "MicromaxTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "windows-surface-rt-ie10",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "SurfaceTablet",
+                    "WindowsPhoneOS"
+                ]
+            }
+        },
+        {
+            "id": "windows-surface-rt-ie11-unlisted",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "WindowsPhoneOS"
+                ]
+            }
+        },
+        {
+            "id": "blackberry-playbook",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "BlackBerryTablet",
+                    "GenericTablet",
+                    "BlackBerryOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "hp-touchpad-webos",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "HPTablet",
+                    "VersusTablet",
+                    "GenericTablet",
+                    "webOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "android-tolino-tab",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "TolinoTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "kobo-touch",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "KoboTablet",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "windows-11-chrome",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "windows-10-edge",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "windows-7-ie11",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "windows-xp-ie8",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "windows-xp-ie6",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "windows-10-firefox",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "windows-10-opera",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "windows-10-vivaldi",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "windows-xp-safari-5",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "windows-surface-pro-edge",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "windows-phone-desktop-mode",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Edge",
+                    "DesktopMode",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "mac-safari",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "mac-chrome",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "mac-firefox",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "mac-old-ppc-safari",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "mac-applebot",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "linux-chrome",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "linux-firefox",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "linux-ubuntu-firefox",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "linux-arm-chromium",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "chromeos-chrome",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "freebsd-firefox",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "linux-maemo-n900",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "GenericPhone",
+                    "MaemoOS",
+                    "Firefox"
+                ]
+            }
+        },
+        {
+            "id": "googlebot-desktop",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "Bot"
+                ]
+            }
+        },
+        {
+            "id": "googlebot-image",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "Bot"
+                ]
+            }
+        },
+        {
+            "id": "adsbot-google",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "Bot"
+                ]
+            }
+        },
+        {
+            "id": "adsbot-google-mobile",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "Bot",
+                    "MobileBot"
+                ]
+            }
+        },
+        {
+            "id": "bingbot",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "Bot"
+                ]
+            }
+        },
+        {
+            "id": "duckduckbot",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "baiduspider",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "yandexbot",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "Bot"
+                ]
+            }
+        },
+        {
+            "id": "facebookexternalhit",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "Bot"
+                ]
+            }
+        },
+        {
+            "id": "meta-externalagent",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "twitterbot",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "Bot"
+                ]
+            }
+        },
+        {
+            "id": "slackbot",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "whatsapp",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "telegrambot",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "Bot"
+                ]
+            }
+        },
+        {
+            "id": "ahrefsbot",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "Bot"
+                ]
+            }
+        },
+        {
+            "id": "semrushbot",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "Bot"
+                ]
+            }
+        },
+        {
+            "id": "gptbot",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "petalbot",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Bot",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "mj12bot",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "Bot"
+                ]
+            }
+        },
+        {
+            "id": "pingdom",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "Bot"
+                ]
+            }
+        },
+        {
+            "id": "ia-archiver",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "Bot"
+                ]
+            }
+        },
+        {
+            "id": "linkedinbot",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "embedly",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "blackberry-bold",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "BlackBerry",
+                    "BlackBerryOS",
+                    "JavaOS"
+                ]
+            }
+        },
+        {
+            "id": "blackberry-z10-bb10",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "BlackBerry",
+                    "BlackBerryOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "blackberry-z10",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "BlackBerry",
+                    "BlackBerryOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "windows-phone-8-ie",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "NokiaLumia",
+                    "GenericPhone",
+                    "WindowsMobileOS",
+                    "WindowsPhoneOS",
+                    "IE"
+                ]
+            }
+        },
+        {
+            "id": "windows-phone-7-ie",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "NokiaLumia",
+                    "GenericPhone",
+                    "WindowsPhoneOS",
+                    "IE"
+                ]
+            }
+        },
+        {
+            "id": "windows-phone-edge-iphone-tokens",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "iPhone",
+                    "AndroidOS",
+                    "WindowsMobileOS",
+                    "WindowsPhoneOS",
+                    "iOS",
+                    "Chrome",
+                    "Edge",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "windows-ce-htc",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "HTC",
+                    "WindowsMobileOS",
+                    "Opera",
+                    "IE"
+                ]
+            }
+        },
+        {
+            "id": "nokia-n95-symbian",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "GenericPhone",
+                    "SymbianOS",
+                    "JavaOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "nokia-n70-java",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "GenericPhone",
+                    "JavaOS"
+                ]
+            }
+        },
+        {
+            "id": "nokia-lumia-2520-tablet",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "NokiaLumia",
+                    "NokiaLumiaTablet",
+                    "WindowsPhoneOS"
+                ]
+            }
+        },
+        {
+            "id": "palm-pre-webos",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "webOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "palm-treo-blazer",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Palm",
+                    "PalmOS",
+                    "Blazer"
+                ]
+            }
+        },
+        {
+            "id": "motorola-razr-v3",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Motorola",
+                    "JavaOS"
+                ]
+            }
+        },
+        {
+            "id": "sony-ericsson-k800i",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Sony",
+                    "GenericPhone",
+                    "JavaOS",
+                    "GenericBrowser"
+                ]
+            }
+        },
+        {
+            "id": "sony-ericsson-xperia-arc",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Sony",
+                    "GenericPhone",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "samsung-feature-d500",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Samsung",
+                    "GenericPhone",
+                    "JavaOS"
+                ]
+            }
+        },
+        {
+            "id": "opera-mini-j2me",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "GenericPhone",
+                    "SymbianOS",
+                    "JavaOS",
+                    "Opera"
+                ]
+            }
+        },
+        {
+            "id": "opera-mini-iphone-proxy",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "iPhone",
+                    "Opera"
+                ]
+            }
+        },
+        {
+            "id": "firefox-os-zte",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Firefox"
+                ]
+            }
+        },
+        {
+            "id": "tizen-samsung-z1",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "sailfish-jolla",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "SailfishOS",
+                    "Chrome",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "bada-samsung-wave",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Samsung",
+                    "badaOS",
+                    "Dolfin",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "psp-playstation-portable",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "GenericPhone",
+                    "PlaystationTablet",
+                    "Console"
+                ]
+            }
+        },
+        {
+            "id": "playstation-vita",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "PlaystationTablet",
+                    "WebKit",
+                    "Console"
+                ]
+            }
+        },
+        {
+            "id": "nintendo-3ds",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Nintendo",
+                    "WebKit",
+                    "Console"
+                ]
+            }
+        },
+        {
+            "id": "nintendo-switch",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Nintendo",
+                    "WebKit",
+                    "Console"
+                ]
+            }
+        },
+        {
+            "id": "nintendo-wiiu",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit",
+                    "Console"
+                ]
+            }
+        },
+        {
+            "id": "playstation-4",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit",
+                    "Console"
+                ]
+            }
+        },
+        {
+            "id": "xbox-one-edge",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit",
+                    "Console"
+                ]
+            }
+        },
+        {
+            "id": "samsung-gear-sm-v700",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Samsung",
+                    "AndroidOS",
+                    "Chrome",
+                    "Safari",
+                    "WebKit",
+                    "Watch"
+                ]
+            }
+        },
+        {
+            "id": "samsung-smart-tv",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "opera-hbbtv",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "TV"
+                ]
+            }
+        },
+        {
+            "id": "panasonic-hbbtv",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "TV",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "chromecast",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "curl",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "wget",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "python-requests",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "go-http-client",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "java-client",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "postman-runtime",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "okhttp",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "httpie",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "headless-chrome",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "phantomjs",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "skype-preview",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "skyfire-android",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Skyfire",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "palemoon-android",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Firefox",
+                    "PaleMoon"
+                ]
+            }
+        },
+        {
+            "id": "bolt-browser",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "BlackBerry",
+                    "BlackBerryOS",
+                    "JavaOS",
+                    "Bolt"
+                ]
+            }
+        },
+        {
+            "id": "teashark",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "TeaShark",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "diigo-browser",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "DiigoBrowser",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "mercury-browser",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "iPhone",
+                    "iOS",
+                    "Mercury",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "mercury-android",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Mercury",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "alcatel-obigo",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Alcatel",
+                    "ObigoBrowser"
+                ]
+            }
+        },
+        {
+            "id": "huawei-browser-tablet",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Huawei",
+                    "HuaweiTablet",
+                    "AndroidOS",
+                    "HuaweiBrowser",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "harmonyos-tablet",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Huawei",
+                    "AndroidOS",
+                    "HarmonyOS",
+                    "HuaweiBrowser",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "empty",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "zero",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "single-space",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "amazon-cloudfront-word",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "amoled-tablet-word",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "GenericTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        }
+    ]
+}
