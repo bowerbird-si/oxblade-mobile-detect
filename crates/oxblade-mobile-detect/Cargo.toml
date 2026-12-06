@@ -3,7 +3,7 @@ name = "oxblade-mobile-detect"
 description = "Rust port of riverskies/laravel-mobile-detect: device detection Blade directives such as @desktop, @mobile, @tablet and @handheld for oxblade and Laravel for Rust. Community package, not affiliated with Laravel."
 documentation = "https://docs.rs/oxblade-mobile-detect"
 readme = "README.md"
-keywords = ["oxblade", "blade", "mobile-detect", "device-detection", "riverskies"]
+keywords = ["laravel", "oxblade", "blade", "mobile-detect", "riverskies"]
 categories = ["web-programming"]
 include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
 version.workspace = true
@@ -14,7 +14,22 @@ repository.workspace = true
 homepage.workspace = true
 authors.workspace = true
 
+[features]
+default = ["blade"]
+blade = ["dep:oxblade"]
+laravel = ["blade", "dep:laravel-rust", "dep:oxblade-laravel", "dep:tokio"]
+
 [dependencies]
+regex = { version = "1", default-features = false, features = ["std", "perf"] }
+laravel-rust = { version = "0.2", default-features = false, optional = true }
+oxblade = { version = "0.3", optional = true }
+oxblade-laravel = { version = "0.3", optional = true }
+tokio = { version = "1", default-features = false, features = ["rt"], optional = true }
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 [lints]
 workspace = true
