@@ -16,6 +16,8 @@ php = "8.4"
 
 [environment.packages]
 "riverskies/laravel-mobile-detect" = "1.3"
+"mobiledetect/mobiledetectlib" = "2.8.47"
+"laravel/framework" = "v13.45.0"
 
 [regenerate]
 setup = "install-php-extensions @composer >/dev/null"
@@ -23,19 +25,641 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 0
+# One `id` per entry across the eight files in conformance/fixtures. See conformance/README.md.
+count = 929
 source = "self"
 
 [parity]
-level = "partial"
-verified = 2026-12-05
+level = "full"
+verified = 2026-12-06
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
+# The package's own abilities. Tests: B = crates/oxblade-mobile-detect/tests/blade.rs,
+# L = crates/oxblade-mobile-detect/tests/laravel.rs, C = crates/oxblade-mobile-detect/tests/conformance.rs.
+
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of riverskies/laravel-mobile-detect"
-status = "planned"
+id = "directive.desktop"
+upstream = "@desktop (DesktopBladeDirective)"
+status = "covered"
 core = true
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#desktop-lines-desktop",
+    "conformance/cases/directives.json#desktop-lines-iphone",
+    "conformance/cases/directives.json#desktop-inline-none",
+    "conformance/cases/directives.json#desktop-no-else-desktop",
+]
+
+[[ability]]
+id = "directive.elsedesktop"
+upstream = "@elsedesktop (DesktopBladeDirective)"
+status = "covered"
+core = true
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#desktop-lines-iphone",
+    "conformance/cases/directives.json#crlf-desktop-iphone",
+]
+
+[[ability]]
+id = "directive.enddesktop"
+upstream = "@enddesktop (DesktopBladeDirective)"
+status = "covered"
+core = true
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#desktop-lines-desktop",
+    "conformance/cases/directives.json#mismatched-end-desktop-tablet-desktop",
+    "conformance/cases/directives.json#eof-without-newline-desktop-iphone",
+]
+
+[[ability]]
+id = "directive.mobile"
+upstream = "@mobile (MobileBladeDirective)"
+status = "covered"
+core = true
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#mobile-lines-android-phone",
+    "conformance/cases/directives.json#mobile-lines-ipad",
+    "conformance/cases/directives.json#mobile-inline-mobile-bot",
+    "conformance/cases/directives.json#loop-mobile-ipad",
+]
+
+[[ability]]
+id = "directive.elsemobile"
+upstream = "@elsemobile (MobileBladeDirective)"
+status = "covered"
+core = true
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#mobile-lines-ipad",
+    "conformance/cases/directives.json#mobile-inline-none",
+]
+
+[[ability]]
+id = "directive.endmobile"
+upstream = "@endmobile (MobileBladeDirective)"
+status = "covered"
+core = true
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#mobile-lines-android-phone",
+    "conformance/cases/directives.json#mobile-no-else-ipad",
+    "conformance/cases/directives.json#nested-handheld-tablet-mobile-ipad",
+]
+
+[[ability]]
+id = "directive.tablet"
+upstream = "@tablet (TabletBladeDirective)"
+status = "covered"
+core = true
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#tablet-lines-ipad",
+    "conformance/cases/directives.json#tablet-lines-iphone",
+    "conformance/cases/directives.json#tablet-inline-android-tablet",
+    "conformance/cases/directives.json#argument-ignored-ipad",
+]
+
+[[ability]]
+id = "directive.elsetablet"
+upstream = "@elsetablet (TabletBladeDirective)"
+status = "covered"
+core = true
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#tablet-lines-iphone",
+    "conformance/cases/directives.json#tablet-lines-android-phone",
+]
+
+[[ability]]
+id = "directive.endtablet"
+upstream = "@endtablet (TabletBladeDirective)"
+status = "covered"
+core = true
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#tablet-lines-ipad",
+    "conformance/cases/directives.json#tablet-no-else-iphone",
+    "conformance/cases/directives.json#two-blocks-one-line-ipad",
+]
+
+[[ability]]
+id = "directive.handheld"
+upstream = "@handheld (HandheldBladeDirective)"
+status = "covered"
+core = true
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#handheld-lines-android-tablet",
+    "conformance/cases/directives.json#handheld-lines-desktop",
+    "conformance/cases/directives.json#handheld-inline-mobile-bot",
+    "conformance/cases/directives.json#indented-handheld-iphone",
+]
+
+[[ability]]
+id = "directive.elsehandheld"
+upstream = "@elsehandheld (HandheldBladeDirective; the README spells it @elsehandheld)"
+status = "covered"
+core = true
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#handheld-lines-desktop",
+    "conformance/cases/directives.json#handheld-inline-none",
+]
+
+[[ability]]
+id = "directive.endhandheld"
+upstream = "@endhandheld (HandheldBladeDirective)"
+status = "covered"
+core = true
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#handheld-lines-iphone",
+    "conformance/cases/directives.json#handheld-no-else-ipad",
+    "conformance/cases/directives.json#nested-handheld-tablet-mobile-desktop",
+]
+
+[[ability]]
+id = "directive.nottablet"
+upstream = "@nottablet (NotTabletBladeDirective)"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#nottablet-lines-ipad",
+    "conformance/cases/directives.json#nottablet-lines-iphone",
+    "conformance/cases/directives.json#nottablet-no-else-desktop",
+]
+
+[[ability]]
+id = "directive.elsenottablet"
+upstream = "@elsenottablet (NotTabletBladeDirective)"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#nottablet-lines-ipad",
+    "conformance/cases/directives.json#mismatched-else-tablet-nottablet-ipad",
+]
+
+[[ability]]
+id = "directive.endnottablet"
+upstream = "@endnottablet (NotTabletBladeDirective)"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#nottablet-lines-iphone",
+    "conformance/cases/directives.json#nottablet-no-else-ipad",
+]
+
+[[ability]]
+id = "directive.notmobile"
+upstream = "@notmobile (NotMobileBladeDirective)"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#notmobile-lines-ipad",
+    "conformance/cases/directives.json#notmobile-lines-android-phone",
+    "conformance/cases/directives.json#notmobile-no-else-desktop",
+]
+
+[[ability]]
+id = "directive.elsenotmobile"
+upstream = "@elsenotmobile (NotMobileBladeDirective)"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#notmobile-lines-android-phone",
+    "conformance/cases/directives.json#notmobile-lines-none",
+]
+
+[[ability]]
+id = "directive.endnotmobile"
+upstream = "@endnotmobile (NotMobileBladeDirective)"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#notmobile-lines-ipad",
+    "conformance/cases/directives.json#notmobile-no-else-iphone",
+]
+
+[[ability]]
+id = "directive.android"
+upstream = "@android (AndroidBladeDirective)"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/conformance.rs::directive_tests_follow_php",
+    "conformance/cases/directives.json#android-lines-android-phone",
+    "conformance/cases/directives.json#android-lines-desktop",
+    "conformance/cases/directives.json#android-no-else-iphone",
+]
+
+[[ability]]
+id = "directive.elseandroid"
+upstream = "@elseandroid (AndroidBladeDirective)"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#android-lines-android-phone",
+    "conformance/cases/directives.json#android-lines-none",
+]
+
+[[ability]]
+id = "directive.endandroid"
+upstream = "@endandroid (AndroidBladeDirective)"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#android-lines-android-phone",
+    "conformance/cases/directives.json#android-no-else-ipad",
+]
+
+[[ability]]
+id = "directive.ios"
+upstream = "@ios (iOSBladeDirective)"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#ios-lines-iphone",
+    "conformance/cases/directives.json#ios-lines-ipad",
+    "conformance/cases/directives.json#ios-lines-android-phone",
+    "conformance/cases/directives.json#argument-ignored-android",
+]
+
+[[ability]]
+id = "directive.elseios"
+upstream = "@elseios (iOSBladeDirective)"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#ios-lines-android-phone",
+    "conformance/cases/directives.json#ios-lines-none",
+]
+
+[[ability]]
+id = "directive.endios"
+upstream = "@endios (iOSBladeDirective)"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#ios-lines-iphone",
+    "conformance/cases/directives.json#ios-no-else-desktop",
+]
+
+[[ability]]
+id = "directive-class.tag-names"
+upstream = "openingTag(), alternatingTag(), closingTag() of the eight BladeDirective classes"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/conformance.rs::the_tag_names_match_the_php_classes",
+    "conformance/cases/library.json#library-facts",
+]
+
+[[ability]]
+id = "directive-class.opening-handler"
+upstream = "openingHandler($expression) of the eight classes: the PHP `if` with its test"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/conformance.rs::directive_tests_follow_php",
+    "conformance/cases/directives.json#mobile-lines-ipad",
+    "conformance/cases/directives.json#notmobile-lines-ipad",
+]
+
+[[ability]]
+id = "directive-class.alternating-handler"
+upstream = "alternatingHandler($expression): a plain `else`"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#desktop-lines-iphone",
+    "conformance/cases/directives.json#mismatched-else-tablet-nottablet-ipad",
+]
+
+[[ability]]
+id = "directive-class.closing-handler"
+upstream = "closingHandler($expression): `endif`"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "conformance/cases/directives.json#desktop-lines-desktop",
+    "conformance/cases/directives.json#mismatched-end-desktop-tablet-iphone",
+    "conformance/cases/directives.json#generic-elseif-desktop-iphone-false",
+]
+
+[[ability]]
+id = "directive-class.constructors"
+upstream = "new <Name>BladeDirective($mobileDetect); the classes can be extended"
+status = "diverged"
+reason = "The eight directive classes take the detector in a constructor and can be subclassed. The port has a unit enum, BladeDirective, whose expansions are fixed; BladeDirective::ALL, opening_tag(), alternating_tag() and closing_tag() are the only surface."
+
+[[ability]]
+id = "directive.arguments"
+upstream = "any expression on a tag is ignored"
+status = "diverged"
+reason = "PHP drops whatever follows a tag. oxblade reads the argument's source: an expression oxblade cannot parse (PHP syntax such as array('a' => 1) or a ternary) is a compile error, where PHP renders the tag. Every argument oxblade can read is ignored, as in PHP."
+
+[[ability]]
+id = "provider.explicit"
+upstream = "MobileDetectServiceProvider in config/app.php: the `mobile-detect` singleton and the 24 Blade::directive calls"
+status = "covered"
+core = true
+tests = [
+    "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::handlers_and_helpers_read_the_request_detector",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::the_checker_knows_the_directives_and_the_helpers",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::a_failed_registration_stops_boot",
+]
+
+[[ability]]
+id = "provider.discovery"
+upstream = "extra.laravel.providers: Composer discovers the provider"
+status = "diverged"
+reason = "Laravel for Rust has no package discovery. The application registers MobileDetectServiceProvider in with_providers, after oxblade_laravel::BladeServiceProvider."
+
+[[ability]]
+id = "binding.mobile-detect"
+upstream = "app('mobile-detect'): the request's Detection\\MobileDetect"
+status = "covered"
+core = true
+tests = [
+    "crates/oxblade-mobile-detect/tests/laravel.rs::handlers_and_helpers_read_the_request_detector",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::cloudfront_and_wap_headers_count",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::without_the_blade_provider_the_middleware_still_shares_the_detector",
+]
+
+[[ability]]
+id = "binding.mutable"
+upstream = "the singleton is shared and mutable: setUserAgent(), setHttpHeaders(), setCfHeaders(), setDetectionType() and the optional arguments of is(), isMobile() and isTablet() replace what it holds, and the magic isXxx() reads its per-key cache"
+status = "diverged"
+reason = "PHP hands every caller the same instance, which the setters and the optional arguments change for everyone, and whose per-key cache makes isXxx() depend on the order of earlier calls (is('Console') then isConsole() is true then true; the other order is false then false). The port's detectors are immutable and have no cache: build a new one with from_user_agent() or from_headers(), and is(key) gives the same answer in any order."
+
+[[ability]]
+id = "facade.mobile-detect"
+upstream = "the MobileDetect alias: isMobile(), isTablet(), is($key) from anywhere, templates included"
+status = "covered"
+core = true
+tests = [
+    "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::handlers_and_helpers_read_the_request_detector",
+    "crates/oxblade-mobile-detect/tests/laravel.rs::the_checker_knows_the_directives_and_the_helpers",
+    "conformance/cases/directives.json#facade-in-template-ipad",
+    "conformance/cases/directives.json#facade-in-template-desktop",
+    "conformance/cases/directives.json#facade-is-in-template-android-phone",
+    "conformance/cases/directives.json#facade-is-in-template-iphone",
+]
+
+# Abilities of Mobile Detect (mobiledetect/mobiledetectlib 2.8.47) that the binding and the facade make
+# reachable. C = crates/oxblade-mobile-detect/tests/conformance.rs.
+
+[[ability]]
+id = "detect.construct"
+upstream = "__construct($headers = null, $userAgent = null)"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/conformance.rs::headers_match_php",
+    "crates/oxblade-mobile-detect/tests/conformance.rs::user_agents_match_php",
+    "conformance/cases/headers.json#fallbacks-joined-in-order",
+    "conformance/cases/headers.json#no-headers",
+]
+
+[[ability]]
+id = "detect.script-version"
+upstream = "getScriptVersion(), VERSION"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/conformance.rs::library_facts_match_php",
+    "conformance/cases/library.json#library-facts",
+]
+
+[[ability]]
+id = "detect.get-user-agent"
+upstream = "getUserAgent()"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/conformance.rs::headers_match_php",
+    "conformance/cases/headers.json#ua-cut-ends-in-lf-opera",
+    "conformance/cases/headers.json#ua-cut-splits-multibyte-character",
+    "conformance/cases/headers.json#fallback-padded-with-nul-and-vt",
+]
+
+[[ability]]
+id = "detect.check-http-headers"
+upstream = "checkHttpHeadersForMobile()"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/conformance.rs::headers_match_php",
+    "conformance/cases/headers.json#accept-blocks-wap-profile",
+    "conformance/cases/headers.json#ua-cpu-blocked-by-accept",
+    "conformance/cases/headers.json#accept-after-byte-500",
+]
+
+[[ability]]
+id = "detect.get-ua-http-headers"
+upstream = "getUaHttpHeaders()"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/conformance.rs::library_facts_match_php",
+    "conformance/cases/library.json#library-facts",
+]
+
+[[ability]]
+id = "detect.get-mobile-headers"
+upstream = "getMobileHeaders()"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/conformance.rs::library_facts_match_php",
+    "conformance/cases/library.json#library-facts",
+]
+
+[[ability]]
+id = "detect.is-mobile"
+upstream = "isMobile()"
+status = "covered"
+core = true
+tests = [
+    "crates/oxblade-mobile-detect/tests/conformance.rs::user_agents_match_php",
+    "crates/oxblade-mobile-detect/tests/conformance.rs::soups_match_php",
+    "crates/oxblade-mobile-detect/tests/conformance.rs::headers_match_php",
+    "conformance/cases/user-agents.json#iphone-17-safari",
+    "conformance/cases/headers.json#cloudfront-mobile-viewer-true",
+    "conformance/cases/headers.json#cloudfront-mobile-viewer-with-desktop",
+]
+
+[[ability]]
+id = "detect.is-tablet"
+upstream = "isTablet()"
+status = "covered"
+core = true
+tests = [
+    "crates/oxblade-mobile-detect/tests/conformance.rs::user_agents_match_php",
+    "crates/oxblade-mobile-detect/tests/conformance.rs::synthetic_witnesses_match_php",
+    "crates/oxblade-mobile-detect/tests/conformance.rs::headers_match_php",
+    "conformance/cases/user-agents.json#android-galaxy-tab-s9",
+    "conformance/cases/headers.json#cloudfront-tablet-viewer-true",
+]
+
+[[ability]]
+id = "detect.is"
+upstream = "is($key)"
+status = "covered"
+tests = [
+    "crates/oxblade-mobile-detect/tests/conformance.rs::is_keys_match_php",
+    "crates/oxblade-mobile-detect/tests/conformance.rs::every_rule_has_a_positive_witness",
+    "conformance/cases/is.json#is-iphone",
+    "conformance/cases/is.json#is-no-ua",
+    "conformance/fixtures/soups.json#soup-000",
+]
+
+[[ability]]
+id = "detect.is.overrides"
+upstream = "is($key, $userAgent = null, $httpHeaders = null)"
+status = "diverged"
+reason = "The optional arguments replace what the shared instance holds, for every later caller. Build a new detector with from_user_agent() or from_headers() instead."
+
+[[ability]]
+id = "detect.is-mobile.overrides"
+upstream = "isMobile($userAgent = null, $httpHeaders = null)"
+status = "diverged"
+reason = "The optional arguments replace what the shared instance holds, for every later caller. Build a new detector with from_user_agent() or from_headers() instead."
+
+[[ability]]
+id = "detect.is-tablet.overrides"
+upstream = "isTablet($userAgent = null, $httpHeaders = null)"
+status = "diverged"
+reason = "The optional arguments replace what the shared instance holds, for every later caller. Build a new detector with from_user_agent() or from_headers() instead."
+
+[[ability]]
+id = "detect.magic-is"
+upstream = "__call(): isXxx() for every rule"
+status = "diverged"
+reason = "isXxx() reads the instance's per-key cache and searches only the phone, tablet, OS and browser rules, so its answer depends on earlier calls. Use is(\"xxx\"): the same rule in any order, and the utility rules too."
+
+[[ability]]
+id = "detect.set-user-agent"
+upstream = "setUserAgent($userAgent = null)"
+status = "diverged"
+reason = "It changes the shared instance. Build a new detector with from_user_agent(), which prepares the value the same way."
+
+[[ability]]
+id = "detect.set-http-headers"
+upstream = "setHttpHeaders($httpHeaders = null)"
+status = "diverged"
+reason = "It changes the shared instance and stores the raw headers. Build a new detector with from_headers(), which keeps only the facts it needs."
+
+[[ability]]
+id = "detect.get-http-headers"
+upstream = "getHttpHeaders()"
+status = "diverged"
+reason = "The port keeps the prepared User-Agent and four facts, not the raw headers."
+
+[[ability]]
+id = "detect.get-http-header"
+upstream = "getHttpHeader($header)"
+status = "diverged"
+reason = "The port keeps the prepared User-Agent and four facts, not the raw headers. Read the header from the request."
+
+[[ability]]
+id = "detect.set-cf-headers"
+upstream = "setCfHeaders($cfHeaders = null)"
+status = "diverged"
+reason = "It changes the shared instance. CloudFront headers count in from_headers() and in the request's detector."
+
+[[ability]]
+id = "detect.get-cf-headers"
+upstream = "getCfHeaders()"
+status = "diverged"
+reason = "The port keeps two booleans (whether each viewer flag is exactly `true`), not the headers."
+
+[[ability]]
+id = "detect.set-detection-type"
+upstream = "setDetectionType($type = null)"
+status = "diverged"
+reason = "The deprecated detection types have no counterpart: is(key) always searches all five rule groups, as is() does."
+
+[[ability]]
+id = "detect.get-detection-rules"
+upstream = "getMobileDetectionRules(), getMobileDetectionRulesExtended(), getRules()"
+status = "diverged"
+reason = "The rule tables are private. matching_rules() names the rules that match a User-Agent."
+
+[[ability]]
+id = "detect.get-rule-lists"
+upstream = "getPhoneDevices(), getTabletDevices(), getUserAgents(), getBrowsers(), getUtilities(), getOperatingSystems()"
+status = "diverged"
+reason = "The rule tables are private, and their patterns are Rust regexes rather than PCRE. Use is(key), or matching_rules()."
+
+[[ability]]
+id = "detect.match"
+upstream = "match($regex, $userAgent = null)"
+status = "diverged"
+reason = "Running an arbitrary PCRE pattern is not ported: the port's engine has no backtracking and takes no pattern from callers."
+
+[[ability]]
+id = "detect.get-matching-regex"
+upstream = "getMatchingRegex()"
+status = "diverged"
+reason = "The last matching pattern is not kept. matching_rules() names every rule that matches a User-Agent."
+
+[[ability]]
+id = "detect.get-matches-array"
+upstream = "getMatchesArray()"
+status = "diverged"
+reason = "The capture groups of the last match are not kept."
+
+[[ability]]
+id = "detect.version"
+upstream = "version($propertyName, $type = 'text')"
+status = "diverged"
+reason = "Version extraction is not ported. It is a separate feature of Mobile Detect that no directive of this package uses."
+
+[[ability]]
+id = "detect.get-properties"
+upstream = "getProperties()"
+status = "diverged"
+reason = "The version patterns are not ported."
+
+[[ability]]
+id = "detect.prepare-version-no"
+upstream = "prepareVersionNo($ver)"
+status = "diverged"
+reason = "Version parsing is not ported."
+
+[[ability]]
+id = "detect.mobile-grade"
+upstream = "mobileGrade()"
+status = "diverged"
+reason = "The letter grade (A, B, C) is not ported. It depends on version() and on the shared instance."
+
+[[ability]]
+id = "detect.constants"
+upstream = "DETECTION_TYPE_MOBILE, DETECTION_TYPE_EXTENDED, VER, MOBILE_GRADE_A, MOBILE_GRADE_B, MOBILE_GRADE_C, VERSION_TYPE_STRING, VERSION_TYPE_FLOAT"
+status = "diverged"
+reason = "They belong to features that are not ported (detection types, version(), mobileGrade()). VERSION is SCRIPT_VERSION."
