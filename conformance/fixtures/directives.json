@@ -910,25 +910,43 @@
         {
             "id": "facade-in-template-ipad",
             "out": {
-                "html": "m | n "
+                "html": "m | t "
             }
         },
         {
             "id": "facade-in-template-desktop",
             "out": {
-                "html": "m | n "
+                "html": "d | n "
             }
         },
         {
             "id": "facade-is-in-template-android-phone",
             "out": {
-                "html": "other | iphone "
+                "html": "android | other "
             }
         },
         {
             "id": "facade-is-in-template-iphone",
             "out": {
                 "html": "other | iphone "
+            }
+        },
+        {
+            "id": "argument-ignored-desktop",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "argument-ignored-ipad",
+            "out": {
+                "html": "A\n"
+            }
+        },
+        {
+            "id": "argument-ignored-android",
+            "out": {
+                "html": "B\n"
             }
         }
     ]

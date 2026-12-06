@@ -121,8 +121,8 @@
         {"id": "nested-handheld-tablet-mobile-iphone", "device": "iphone", "php": "@handheld\nH\n @tablet T @elsemobile M @endmobile\n@endhandheld\n"},
         {"id": "nested-handheld-tablet-mobile-ipad", "device": "ipad", "php": "@handheld\nH\n @tablet T @elsemobile M @endmobile\n@endhandheld\n"},
         {"id": "nested-handheld-tablet-mobile-desktop", "device": "desktop", "php": "@handheld\nH\n @tablet T @elsemobile M @endmobile\n@endhandheld\n"},
-        {"id": "loop-mobile-android-phone", "device": "android-phone", "data": {"items": [1, 2]}, "php": "@foreach ($items as $item)\n@mobile M{{ $item }}@elsemobile D{{ $item }}@endmobile\n@endforeach", "rust": "@foreach (items as item)\n@mobile M{{ item }}@elsemobile D{{ item }}@endmobile\n@endforeach"},
-        {"id": "loop-mobile-ipad", "device": "ipad", "data": {"items": [1, 2]}, "php": "@foreach ($items as $item)\n@mobile M{{ $item }}@elsemobile D{{ $item }}@endmobile\n@endforeach", "rust": "@foreach (items as item)\n@mobile M{{ item }}@elsemobile D{{ item }}@endmobile\n@endforeach"},
+        {"id": "loop-mobile-android-phone", "device": "android-phone", "data": {"items": [1, 2]}, "php": "@foreach ($items as $item)\n@mobile M{{ $item }}@elsemobile D{{ $item }}@endmobile\n@endforeach", "rust": "@foreach (item in items)\n@mobile M{{ item }}@elsemobile D{{ item }}@endmobile\n@endforeach"},
+        {"id": "loop-mobile-ipad", "device": "ipad", "data": {"items": [1, 2]}, "php": "@foreach ($items as $item)\n@mobile M{{ $item }}@elsemobile D{{ $item }}@endmobile\n@endforeach", "rust": "@foreach (item in items)\n@mobile M{{ item }}@elsemobile D{{ item }}@endmobile\n@endforeach"},
         {"id": "crlf-desktop-desktop", "device": "desktop", "php": "@desktop\r\nA\r\n@elsedesktop\r\nB\r\n@enddesktop\r\n"},
         {"id": "crlf-desktop-iphone", "device": "iphone", "php": "@desktop\r\nA\r\n@elsedesktop\r\nB\r\n@enddesktop\r\n"},
         {"id": "crlf-mobile-ipad", "device": "ipad", "php": "@mobile\r\nA\r\n@elsemobile\r\nB\r\n@endmobile\r\n"},
@@ -150,6 +150,9 @@
         {"id": "facade-in-template-ipad", "device": "ipad", "php": "@if(MobileDetect::isMobile()) m @else d @endif|@if(MobileDetect::isTablet()) t @else n @endif", "rust": "@if(mobile_detect::is_mobile()) m @else d @endif|@if(mobile_detect::is_tablet()) t @else n @endif"},
         {"id": "facade-in-template-desktop", "device": "desktop", "php": "@if(MobileDetect::isMobile()) m @else d @endif|@if(MobileDetect::isTablet()) t @else n @endif", "rust": "@if(mobile_detect::is_mobile()) m @else d @endif|@if(mobile_detect::is_tablet()) t @else n @endif"},
         {"id": "facade-is-in-template-android-phone", "device": "android-phone", "php": "@if(MobileDetect::is('AndroidOS')) android @else other @endif|@if(MobileDetect::is('iPhone')) iphone @else other @endif", "rust": "@if(mobile_detect::is(\"AndroidOS\")) android @else other @endif|@if(mobile_detect::is(\"iPhone\")) iphone @else other @endif"},
-        {"id": "facade-is-in-template-iphone", "device": "iphone", "php": "@if(MobileDetect::is('AndroidOS')) android @else other @endif|@if(MobileDetect::is('iPhone')) iphone @else other @endif", "rust": "@if(mobile_detect::is(\"AndroidOS\")) android @else other @endif|@if(mobile_detect::is(\"iPhone\")) iphone @else other @endif"}
+        {"id": "facade-is-in-template-iphone", "device": "iphone", "php": "@if(MobileDetect::is('AndroidOS')) android @else other @endif|@if(MobileDetect::is('iPhone')) iphone @else other @endif", "rust": "@if(mobile_detect::is(\"AndroidOS\")) android @else other @endif|@if(mobile_detect::is(\"iPhone\")) iphone @else other @endif"},
+        {"id": "argument-ignored-desktop", "device": "desktop", "php": "@desktop(true)\nA\n@elsedesktop\nB\n@enddesktop\n"},
+        {"id": "argument-ignored-ipad", "device": "ipad", "php": "@tablet(\"iPad\")\nA\n@elsetablet\nB\n@endtablet\n"},
+        {"id": "argument-ignored-android", "device": "android-phone", "php": "@ios(null)\nA\n@elseios\nB\n@endios\n"}
     ]
 }

@@ -203,8 +203,10 @@ function render(array $case, ?string $userAgent): array
     if ($userAgent !== '') {
         $_SERVER['HTTP_USER_AGENT'] = $userAgent;
     }
+    // One detector per render, as a request has. The facade keeps its resolved instance until it is cleared.
     app()->forgetInstance('mobile-detect');
     app()->singleton('mobile-detect', fn () => new MobileDetect());
+    Illuminate\Support\Facades\Facade::clearResolvedInstance('mobile-detect');
     return ['html' => Blade::render($case['php'], $case['data'] ?? [])];
 }
 

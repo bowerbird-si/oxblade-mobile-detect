@@ -1,8 +1,8 @@
 # Conformance
 
 PHP is the oracle. The pinned PHP project in `php/` runs every case in `cases/` through
-riverskies/laravel-mobile-detect and writes the results to `fixtures/`. The Rust tests compare the package's
-output with those fixtures.
+riverskies/laravel-mobile-detect and Mobile Detect, and writes the results to `fixtures/`. The Rust
+tests compare the package's output with those fixtures.
 
 ```text
 conformance/
@@ -20,3 +20,42 @@ scripts/kit parity check     # fails if the committed fixtures differ from what 
 ```
 
 Never edit a fixture by hand. The php-parity skill describes cases, diffs and differences from PHP.
+
+## Groups
+
+| Group | What a case is | What PHP records |
+| --- | --- | --- |
+| `user-agents` | one User-Agent | `isMobile()`, `isTablet()`, every rule that matches |
+| `synthetic` | one User-Agent built to witness one rule (`rule` names it) | same |
+| `soups` | nothing in `cases/`; the generator builds 400 strings from a fixed token list and a fixed seed | same, and the string itself |
+| `headers` | a set of request headers | `isMobile()`, `isTablet()`, `checkHttpHeadersForMobile()`, `getUserAgent()` as hex |
+| `is` | a User-Agent and a list of keys | `is($key)` for each key |
+| `library` | one case | `getScriptVersion()`, `VERSION`, `getUaHttpHeaders()`, `getMobileHeaders()` and the tag names of the eight directive classes |
+| `directives` | a template and a device | the HTML Laravel renders with the real provider |
+| `differences` | PHP behaviour the port does not reproduce | what PHP answers or renders |
+
+## Counting
+
+`[fixtures] count` in `parity.toml` is the number of `id` entries across the eight files in `fixtures/`.
+
+## Rules the generator enforces
+
+- Every one of Mobile Detect's 193 rules matches at least one User-Agent in `user-agents`, `synthetic` or
+  `soups`. Otherwise it exits with the names of the rules without a witness.
+- A `synthetic` case's `rule` must match its User-Agent.
+- The locale is `C` and the timezone is UTC.
+
+## Header values
+
+In `headers.json` a value is text, `{"hex": "..."}` for bytes that are not text, or a list of parts where
+`[text, count]` is `text` repeated `count` times: `["Mozilla/5.0 ", ["a", 444], "Mobile OPR/12\nzzzzzzzzzz"]`
+makes a User-Agent whose 500th byte is a newline. Names are HTTP field names; PHP sees them as
+`HTTP_` keys with hyphens turned into underscores.
+
+## Templates
+
+A `directives` case has a `device` (a key of `devices`, `none` for no User-Agent), the template PHP
+renders (`php`) and, when the two languages spell the expressions differently, the template the port
+renders (`rust`). The Rust tests use `rust` when it is there and `php` otherwise.
+
+No User-Agent in these files comes from the upstream repositories.
