@@ -350,6 +350,16 @@ impl MobileDetect {
         self.rules_match(|rules, user_agent| rules.matches_key(key, user_agent))
     }
 
+    /// The key of every rule that matches this detector's User-Agent, in Mobile Detect's order; what
+    /// `isMobile()`, `isTablet()` and `is()` decide on. No User-Agent: nothing matches.
+    pub fn matching_rules(&self) -> impl Iterator<Item = &'static str> + '_ {
+        let user_agent = self.user_agent.as_deref().unwrap_or_default();
+        compiled()
+            .map(|rules| rules.matching_keys(user_agent))
+            .into_iter()
+            .flatten()
+    }
+
     /// Whether a directive's test holds: what `@desktop`, `@mobile` and the others branch on.
     pub fn check(&self, directive: BladeDirective) -> bool {
         match directive {

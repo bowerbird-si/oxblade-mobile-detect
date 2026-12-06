@@ -91,9 +91,32 @@ impl Compiled {
             .is_some_and(|rule| self.matches(rule, user_agent))
     }
 
+    /// The key of every rule that matches, in Mobile Detect's order.
+    pub(super) fn matching_keys<'a>(&'a self, user_agent: &'a [u8]) -> MatchingKeys<'a> {
+        MatchingKeys { compiled: self, rules: self.rules.iter(), user_agent }
+    }
+
     fn matches(&self, rule: &CompiledRule, user_agent: &[u8]) -> bool {
         rule.regex.is_match(user_agent)
             || rule.custom.is_some_and(|custom| custom(user_agent, &self.aux))
+    }
+}
+
+/// The keys of the rules that match one User-Agent, in Mobile Detect's order, from [`Compiled::matching_keys`].
+pub(in crate::detect) struct MatchingKeys<'a> {
+    compiled: &'a Compiled,
+    rules: std::slice::Iter<'a, CompiledRule>,
+    user_agent: &'a [u8],
+}
+
+impl Iterator for MatchingKeys<'_> {
+    type Item = &'static str;
+
+    fn next(&mut self) -> Option<Self::Item> {
+        self.rules
+            .by_ref()
+            .find(|rule| self.compiled.matches(rule, self.user_agent))
+            .map(|rule| rule.key)
     }
 }
 

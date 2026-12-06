@@ -170,15 +170,21 @@ function is_calls(array $case): array
     return ['is' => $answers];
 }
 
-/** What the library reports about itself. */
+/** What the library and the package's directive classes report about themselves. */
 function library(): array
 {
     $detect = new MobileDetect();
+    $tags = [];
+    foreach (['Desktop', 'Handheld', 'Tablet', 'NotTablet', 'Mobile', 'NotMobile', 'Android', 'iOS'] as $directive) {
+        $class = "Riverskies\\Laravel\\MobileDetect\\Directives\\{$directive}BladeDirective";
+        $tags[] = array_map(fn ($method) => (new $class($detect))->$method(), ['openingTag', 'alternatingTag', 'closingTag']);
+    }
     return [
         'script_version' => Mobile_Detect::getScriptVersion(),
         'version' => Mobile_Detect::VERSION,
         'ua_http_headers' => array_values($detect->getUaHttpHeaders()),
         'mobile_headers' => $detect->getMobileHeaders(),
+        'directive_tags' => $tags,
     ];
 }
 

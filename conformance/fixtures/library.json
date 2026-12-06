@@ -126,7 +126,49 @@
                             "ARM"
                         ]
                     }
-                }
+                },
+                "directive_tags": [
+                    [
+                        "desktop",
+                        "elsedesktop",
+                        "enddesktop"
+                    ],
+                    [
+                        "handheld",
+                        "elsehandheld",
+                        "endhandheld"
+                    ],
+                    [
+                        "tablet",
+                        "elsetablet",
+                        "endtablet"
+                    ],
+                    [
+                        "nottablet",
+                        "elsenottablet",
+                        "endnottablet"
+                    ],
+                    [
+                        "mobile",
+                        "elsemobile",
+                        "endmobile"
+                    ],
+                    [
+                        "notmobile",
+                        "elsenotmobile",
+                        "endnotmobile"
+                    ],
+                    [
+                        "android",
+                        "elseandroid",
+                        "endandroid"
+                    ],
+                    [
+                        "ios",
+                        "elseios",
+                        "endios"
+                    ]
+                ]
             }
         }
     ]
