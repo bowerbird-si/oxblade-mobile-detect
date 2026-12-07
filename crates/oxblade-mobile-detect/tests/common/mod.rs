@@ -52,6 +52,28 @@ pub fn text(value: &Value) -> String {
     value.as_str().unwrap_or_default().to_owned()
 }
 
+/// The one template a case renders: its own for Rust, else the one PHP rendered.
+pub fn template(case: &Value) -> String {
+    case.get("rust").map(text).unwrap_or_else(|| text(&case["php"]))
+}
+
+/// The views a directive case renders, as `(name, template)`. A case with `views` names them as an
+/// application names its files; any other case is one page with the template it renders.
+pub fn views(case: &Value) -> Vec<(String, String)> {
+    if let Some(named) = case["views"].as_object() {
+        return named
+            .iter()
+            .map(|(name, template)| (name.clone(), text(template)))
+            .collect();
+    }
+    vec![("page".to_owned(), template(case))]
+}
+
+/// The page a directive case renders.
+pub fn page(case: &Value) -> String {
+    case["page"].as_str().unwrap_or("page").to_owned()
+}
+
 /// A header value as a case writes it: text; `{"hex": "..."}` for bytes that are not text; or a list
 /// of parts, where `[text, count]` is `text` repeated `count` times.
 pub fn header_value(value: &Value) -> Vec<u8> {
@@ -66,7 +88,9 @@ pub fn header_value(value: &Value) -> Vec<u8> {
     }
     let parts = value.as_array().expect("text, hex or a list of parts");
     if let [Value::String(text), Value::Number(count)] = parts.as_slice() {
-        return text.repeat(count.as_u64().expect("a count") as usize).into_bytes();
+        return text
+            .repeat(count.as_u64().expect("a count") as usize)
+            .into_bytes();
     }
     parts.iter().flat_map(header_value).collect()
 }

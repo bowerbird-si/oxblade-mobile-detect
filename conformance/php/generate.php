@@ -188,7 +188,13 @@ function library(): array
     ];
 }
 
-/** The HTML Laravel renders with the package's real provider, for a request with this User-Agent. */
+/**
+ * The HTML Laravel renders with the package's real provider, for a request with this User-Agent.
+ *
+ * A case with `php` is one template, rendered from a string. A case with `views` names its templates
+ * as an application names its view files, and `page` is the one that is rendered: the others are
+ * layouts and includes.
+ */
 function render(array $case, ?string $userAgent): array
 {
     if (!isset($userAgent)) {
@@ -207,7 +213,24 @@ function render(array $case, ?string $userAgent): array
     app()->forgetInstance('mobile-detect');
     app()->singleton('mobile-detect', fn () => new MobileDetect());
     Illuminate\Support\Facades\Facade::clearResolvedInstance('mobile-detect');
-    return ['html' => Blade::render($case['php'], $case['data'] ?? [])];
+    $data = $case['data'] ?? [];
+    if (isset($case['views'])) {
+        foreach ($case['views'] as $name => $template) {
+            $path = view_path($name);
+            if (!is_dir(dirname($path)) && !mkdir(dirname($path), 0700, true)) {
+                throw new RuntimeException('could not create the views directory');
+            }
+            file_put_contents($path, $template);
+        }
+        return ['html' => view($case['page'], $data)->render()];
+    }
+    return ['html' => Blade::render($case['php'], $data)];
+}
+
+/** Where the application looks for a view: `layout` is `resources/views/layout.blade.php`. */
+function view_path(string $name): string
+{
+    return laravel()->basePath() . '/resources/views/' . str_replace('.', '/', $name) . '.blade.php';
 }
 
 /**

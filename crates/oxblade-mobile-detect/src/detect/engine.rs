@@ -54,7 +54,12 @@ impl Compiled {
         let mut rules = Vec::with_capacity(
             PHONE.len() + TABLET.len() + OPERATING_SYSTEMS.len() + BROWSERS.len() + UTILITIES.len(),
         );
-        for rule in PHONE.iter().chain(TABLET).chain(OPERATING_SYSTEMS).chain(BROWSERS) {
+        for rule in PHONE
+            .iter()
+            .chain(TABLET)
+            .chain(OPERATING_SYSTEMS)
+            .chain(BROWSERS)
+        {
             rules.push(CompiledRule::compile(rule)?);
         }
         let mobile_rules = rules.len();
@@ -75,12 +80,16 @@ impl Compiled {
 
     /// The phone, tablet, OS and browser rules in order, as `matchDetectionRulesAgainstUA()` tries them.
     pub(super) fn matches_mobile(&self, user_agent: &[u8]) -> bool {
-        self.rules[..self.mobile_rules].iter().any(|rule| self.matches(rule, user_agent))
+        self.rules[..self.mobile_rules]
+            .iter()
+            .any(|rule| self.matches(rule, user_agent))
     }
 
     /// The tablet rules, as `isTablet()` tries them.
     pub(super) fn matches_tablet(&self, user_agent: &[u8]) -> bool {
-        self.rules[self.tablet_rules.clone()].iter().any(|rule| self.matches(rule, user_agent))
+        self.rules[self.tablet_rules.clone()]
+            .iter()
+            .any(|rule| self.matches(rule, user_agent))
     }
 
     /// The rule whose key equals `key`, whatever its case, as `matchUAAgainstKey()` finds it.
@@ -93,12 +102,15 @@ impl Compiled {
 
     /// The key of every rule that matches, in Mobile Detect's order.
     pub(super) fn matching_keys<'a>(&'a self, user_agent: &'a [u8]) -> MatchingKeys<'a> {
-        MatchingKeys { compiled: self, rules: self.rules.iter(), user_agent }
+        MatchingKeys {
+            compiled: self,
+            rules: self.rules.iter(),
+            user_agent,
+        }
     }
 
     fn matches(&self, rule: &CompiledRule, user_agent: &[u8]) -> bool {
-        rule.regex.is_match(user_agent)
-            || rule.custom.is_some_and(|custom| custom(user_agent, &self.aux))
+        rule.regex.is_match(user_agent) || rule.custom.is_some_and(|custom| custom(user_agent, &self.aux))
     }
 }
 
@@ -122,14 +134,17 @@ impl Iterator for MatchingKeys<'_> {
 
 impl CompiledRule {
     fn compile(rule: &Rule) -> Result<Self, regex::Error> {
-        Ok(Self { key: rule.key, regex: Regex::new(rule.regex)?, custom: rule.custom })
+        Ok(Self {
+            key: rule.key,
+            regex: Regex::new(rule.regex)?,
+            custom: rule.custom,
+        })
     }
 }
 
 /// Every position from `from` where `needle` starts in `bytes`, ignoring ASCII case, in increasing order.
 fn starts_from<'a>(bytes: &'a [u8], needle: &'a [u8], from: usize) -> impl Iterator<Item = usize> + 'a {
-    (from..=bytes.len())
-        .filter(move |&start| starts_at(bytes, start, needle))
+    (from..=bytes.len()).filter(move |&start| starts_at(bytes, start, needle))
 }
 
 /// Every position where `needle` starts in `bytes`, ignoring ASCII case, in increasing order.
@@ -144,7 +159,9 @@ fn contains(bytes: &[u8], needle: &[u8]) -> bool {
 
 /// Whether `needle` starts at `bytes[at]`, ignoring ASCII case.
 fn starts_at(bytes: &[u8], at: usize, needle: &[u8]) -> bool {
-    bytes.get(at..at + needle.len()).is_some_and(|window| window.eq_ignore_ascii_case(needle))
+    bytes
+        .get(at..at + needle.len())
+        .is_some_and(|window| window.eq_ignore_ascii_case(needle))
 }
 
 /// The start of the last `needle` in `bytes`, ignoring ASCII case.

@@ -1,8 +1,18 @@
 # oxblade-mobile-detect
 
-Rust port of [`riverskies/laravel-mobile-detect`](https://github.com/riverskies/laravel-mobile-detect): rust port of riverskies/laravel-mobile-detect: device detection Blade directives such as @desktop, @mobile, @tablet and @handheld for oxblade and Laravel for Rust.
+The device directives of riverskies/laravel-mobile-detect for oxblade: `@desktop`, `@mobile`, `@tablet` and `@handheld`, with four more families. Community package, not affiliated with Laravel.
+
+The detection is Mobile Detect 2.8.47, translated from PHP to Rust. For the same request headers the directives render the same HTML as Laravel does: 944 cases that PHP generated in a pinned image are replayed against the port in CI.
 
 | If you want to… | Read |
 | --- | --- |
-| Install the package and use it for the first time | [Getting started](getting-started.md) |
+| Add the package to an application and render a first template | [Getting started](getting-started.md) |
+| Learn the eight directive families and the helpers | [Directives](directives.md) |
+| Detect a device in Rust code, or see which headers count | [Detection](detection.md) |
+| Use the package in a Laravel for Rust application | [Laravel for Rust](laravel.md) |
+| Build a layout, a store link or a cache key with it | [Cookbook](cookbook.md) |
 | Find the Rust equivalent of a PHP call | [Migrating from PHP](migrating-from-php.md) |
+| Fix a template that renders wrong | [Troubleshooting](troubleshooting.md) |
+| Know what the package does with an untrusted header | [Security](security.md) |
+
+The crate has two layers behind Cargo features. `blade` (the default) registers the directives and the helpers on an oxblade environment. `laravel` adds a service provider and a middleware for Laravel for Rust, and turns on `blade`. The detector itself needs no framework.

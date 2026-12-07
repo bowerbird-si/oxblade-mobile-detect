@@ -66,11 +66,7 @@ impl ServiceProvider for MobileDetectServiceProvider {
 pub struct AddMobileDetectToRequest;
 
 impl Middleware for AddMobileDetectToRequest {
-    fn handle(
-        &self,
-        request: Request,
-        next: Next,
-    ) -> impl Future<Output = laravel::Result<Response>> + Send {
+    fn handle(&self, request: Request, next: Next) -> impl Future<Output = laravel::Result<Response>> + Send {
         DETECTOR.scope(Arc::new(MobileDetect::from_request(&request)), async move {
             Ok(next.run(request).await)
         })

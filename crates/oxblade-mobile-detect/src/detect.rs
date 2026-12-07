@@ -49,20 +49,62 @@ pub struct MobileHeader {
 
 /// The headers `checkHttpHeadersForMobile()` looks at (`getMobileHeaders()`), in Mobile Detect's order.
 pub const MOBILE_HEADERS: [MobileHeader; 14] = [
-    MobileHeader { name: "Accept", contains: Some(&ACCEPT_MARKS) },
-    MobileHeader { name: "X-Wap-Profile", contains: None },
-    MobileHeader { name: "X-Wap-Clientid", contains: None },
-    MobileHeader { name: "Wap-Connection", contains: None },
-    MobileHeader { name: "Profile", contains: None },
-    MobileHeader { name: "X-Operamini-Phone-Ua", contains: None },
-    MobileHeader { name: "X-Nokia-Gateway-Id", contains: None },
-    MobileHeader { name: "X-Orange-Id", contains: None },
-    MobileHeader { name: "X-Vodafone-3gpdpcontext", contains: None },
-    MobileHeader { name: "X-Huawei-Userid", contains: None },
-    MobileHeader { name: "Ua-Os", contains: None },
-    MobileHeader { name: "X-Mobile-Gateway", contains: None },
-    MobileHeader { name: "X-Att-Deviceid", contains: None },
-    MobileHeader { name: "Ua-Cpu", contains: Some(&["ARM"]) },
+    MobileHeader {
+        name: "Accept",
+        contains: Some(&ACCEPT_MARKS),
+    },
+    MobileHeader {
+        name: "X-Wap-Profile",
+        contains: None,
+    },
+    MobileHeader {
+        name: "X-Wap-Clientid",
+        contains: None,
+    },
+    MobileHeader {
+        name: "Wap-Connection",
+        contains: None,
+    },
+    MobileHeader {
+        name: "Profile",
+        contains: None,
+    },
+    MobileHeader {
+        name: "X-Operamini-Phone-Ua",
+        contains: None,
+    },
+    MobileHeader {
+        name: "X-Nokia-Gateway-Id",
+        contains: None,
+    },
+    MobileHeader {
+        name: "X-Orange-Id",
+        contains: None,
+    },
+    MobileHeader {
+        name: "X-Vodafone-3gpdpcontext",
+        contains: None,
+    },
+    MobileHeader {
+        name: "X-Huawei-Userid",
+        contains: None,
+    },
+    MobileHeader {
+        name: "Ua-Os",
+        contains: None,
+    },
+    MobileHeader {
+        name: "X-Mobile-Gateway",
+        contains: None,
+    },
+    MobileHeader {
+        name: "X-Att-Deviceid",
+        contains: None,
+    },
+    MobileHeader {
+        name: "Ua-Cpu",
+        contains: Some(&["ARM"]),
+    },
 ];
 
 /// What one request's headers say about its device: PHP's `Detection\MobileDetect` for one request.
@@ -273,9 +315,9 @@ impl MobileDetect {
         let value = |range: (usize, usize)| &values[range.0..range.1];
         // checkHttpHeadersForMobile(): a present Accept decides at once, then any mobile header, then Ua-Cpu.
         let header_mobile = match accept {
-            Some(range) => {
-                ACCEPT_MARKS.iter().any(|mark| contains(value(range), mark.as_bytes()))
-            }
+            Some(range) => ACCEPT_MARKS
+                .iter()
+                .any(|mark| contains(value(range), mark.as_bytes())),
             None if mobile_header => true,
             None => ua_cpu.is_some_and(|range| contains(value(range), b"ARM")),
         };
@@ -419,8 +461,14 @@ impl fmt::Debug for MobileDetect {
 
 /// PHP's `prepareUserAgent()`: trim, then the first 500 bytes.
 fn prepare(bytes: &mut Vec<u8>) {
-    let start = bytes.iter().position(|byte| !TRIM.contains(byte)).unwrap_or(bytes.len());
-    let end = bytes.iter().rposition(|byte| !TRIM.contains(byte)).map_or(start, |end| end + 1);
+    let start = bytes
+        .iter()
+        .position(|byte| !TRIM.contains(byte))
+        .unwrap_or(bytes.len());
+    let end = bytes
+        .iter()
+        .rposition(|byte| !TRIM.contains(byte))
+        .map_or(start, |end| end + 1);
     let len = (end - start).min(USER_AGENT_LIMIT);
     bytes.copy_within(start..start + len, 0);
     bytes.truncate(len);
@@ -447,7 +495,10 @@ fn header(name: &str) -> Option<Header> {
         };
     }
     let name = &upper[..name.len()];
-    if let Some(index) = UA_HEADERS.iter().position(|known| known.as_bytes().eq_ignore_ascii_case(name)) {
+    if let Some(index) = UA_HEADERS
+        .iter()
+        .position(|known| known.as_bytes().eq_ignore_ascii_case(name))
+    {
         return Some(match index {
             1 => Header::UserAgentAndMobile,
             index => Header::UserAgent(index),
@@ -456,9 +507,17 @@ fn header(name: &str) -> Option<Header> {
     match name {
         b"ACCEPT" => Some(Header::Accept),
         b"UA-CPU" => Some(Header::UaCpu),
-        b"X-WAP-PROFILE" | b"X-WAP-CLIENTID" | b"WAP-CONNECTION" | b"PROFILE" | b"X-NOKIA-GATEWAY-ID"
-        | b"X-ORANGE-ID" | b"X-VODAFONE-3GPDPCONTEXT" | b"X-HUAWEI-USERID" | b"UA-OS"
-        | b"X-MOBILE-GATEWAY" | b"X-ATT-DEVICEID" => Some(Header::Mobile),
+        b"X-WAP-PROFILE"
+        | b"X-WAP-CLIENTID"
+        | b"WAP-CONNECTION"
+        | b"PROFILE"
+        | b"X-NOKIA-GATEWAY-ID"
+        | b"X-ORANGE-ID"
+        | b"X-VODAFONE-3GPDPCONTEXT"
+        | b"X-HUAWEI-USERID"
+        | b"UA-OS"
+        | b"X-MOBILE-GATEWAY"
+        | b"X-ATT-DEVICEID" => Some(Header::Mobile),
         b"CLOUDFRONT-IS-MOBILE-VIEWER" => Some(Header::CloudFrontMobile),
         b"CLOUDFRONT-IS-TABLET-VIEWER" => Some(Header::CloudFrontTablet),
         other if other.starts_with(b"CLOUDFRONT-") => Some(Header::CloudFront),
@@ -474,35 +533,69 @@ mod tests {
     fn the_directive_tags_match_the_php_classes() {
         let tags: Vec<_> = BladeDirective::ALL
             .iter()
-            .flat_map(|directive| [directive.opening_tag(), directive.alternating_tag(), directive.closing_tag()])
+            .flat_map(|directive| {
+                [
+                    directive.opening_tag(),
+                    directive.alternating_tag(),
+                    directive.closing_tag(),
+                ]
+            })
             .collect();
         assert_eq!(
             tags,
             [
-                "desktop", "elsedesktop", "enddesktop",
-                "handheld", "elsehandheld", "endhandheld",
-                "tablet", "elsetablet", "endtablet",
-                "nottablet", "elsenottablet", "endnottablet",
-                "mobile", "elsemobile", "endmobile",
-                "notmobile", "elsenotmobile", "endnotmobile",
-                "android", "elseandroid", "endandroid",
-                "ios", "elseios", "endios",
+                "desktop",
+                "elsedesktop",
+                "enddesktop",
+                "handheld",
+                "elsehandheld",
+                "endhandheld",
+                "tablet",
+                "elsetablet",
+                "endtablet",
+                "nottablet",
+                "elsenottablet",
+                "endnottablet",
+                "mobile",
+                "elsemobile",
+                "endmobile",
+                "notmobile",
+                "elsenotmobile",
+                "endnotmobile",
+                "android",
+                "elseandroid",
+                "endandroid",
+                "ios",
+                "elseios",
+                "endios",
             ]
         );
     }
 
     #[test]
     fn a_user_agent_is_trimmed_and_cut_as_php_does() {
-        assert_eq!(MobileDetect::from_user_agent("  x\n ").user_agent(), Some(b"x".as_slice()));
+        assert_eq!(
+            MobileDetect::from_user_agent("  x\n ").user_agent(),
+            Some(b"x".as_slice())
+        );
         assert_eq!(MobileDetect::from_user_agent("0").user_agent(), None);
         assert_eq!(MobileDetect::from_user_agent("").user_agent(), None);
-        assert_eq!(MobileDetect::from_user_agent(" \t ").user_agent(), Some(b"".as_slice()));
+        assert_eq!(
+            MobileDetect::from_user_agent(" \t ").user_agent(),
+            Some(b"".as_slice())
+        );
         // A form feed is not in PHP's list, and the cut can end in LF.
         let long = format!("{}\nbbbbbbbbbb", "a".repeat(499));
-        let cut = MobileDetect::from_user_agent(&long).user_agent().unwrap().to_vec();
+        let cut = MobileDetect::from_user_agent(&long)
+            .user_agent()
+            .unwrap()
+            .to_vec();
         assert_eq!(cut.len(), 500);
         assert_eq!(cut[499], b'\n');
-        assert_eq!(MobileDetect::from_user_agent("\x0Ca").user_agent(), Some(b"\x0Ca".as_slice()));
+        assert_eq!(
+            MobileDetect::from_user_agent("\x0Ca").user_agent(),
+            Some(b"\x0Ca".as_slice())
+        );
     }
 
     #[test]

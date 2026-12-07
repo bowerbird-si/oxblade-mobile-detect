@@ -26,7 +26,7 @@ outputs = ["conformance/fixtures"]
 
 [fixtures]
 # One `id` per entry across the eight files in conformance/fixtures. See conformance/README.md.
-count = 929
+count = 944
 source = "self"
 
 [parity]

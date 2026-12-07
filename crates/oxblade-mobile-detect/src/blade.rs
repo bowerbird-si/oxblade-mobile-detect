@@ -54,12 +54,14 @@ pub fn register<L: Loader>(
             keyed(detector),
             Signature::new(vec![TypeDesc::String], TypeDesc::Bool),
         );
-    BladeDirective::ALL.into_iter().try_fold(builder, |builder, directive| {
-        builder
-            .directive(directive.opening_tag(), directive.opening_template())?
-            .directive(directive.alternating_tag(), "@else")?
-            .directive(directive.closing_tag(), "@endif")
-    })
+    BladeDirective::ALL
+        .into_iter()
+        .try_fold(builder, |builder, directive| {
+            builder
+                .directive(directive.opening_tag(), directive.opening_template())?
+                .directive(directive.alternating_tag(), "@else")?
+                .directive(directive.closing_tag(), "@endif")
+        })
 }
 
 fn flag(detector: Detector, test: fn(&MobileDetect) -> bool) -> Helper {

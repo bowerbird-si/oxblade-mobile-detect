@@ -1,6 +1,52 @@
 # Migrating from PHP
 
-This page lists each riverskies/laravel-mobile-detect call and its Rust equivalent, for code moving from PHP.
+This page lists each call of riverskies/laravel-mobile-detect and of the Mobile Detect methods behind it, with its Rust equivalent, for code that moves from PHP to oxblade.
+
+## Directives
+
+The 24 tags keep their names and meaning, in `.blade.html` views rendered by oxblade. The expressions inside the blocks follow oxblade's rules: `$item` becomes `item`, `@foreach ($items as $item)` becomes `@foreach (item in items)`.
 
 | PHP | Rust |
 | --- | --- |
+| `@desktop … @elsedesktop … @enddesktop` | the same tags |
+| `@handheld … @elsehandheld … @endhandheld` | the same tags |
+| `@tablet … @elsetablet … @endtablet` | the same tags |
+| `@nottablet … @elsenottablet … @endnottablet` | the same tags |
+| `@mobile … @elsemobile … @endmobile` | the same tags |
+| `@notmobile … @elsenotmobile … @endnotmobile` | the same tags |
+| `@android … @elseandroid … @endandroid` | the same tags; never matches, as in PHP |
+| `@ios … @elseios … @endios` | the same tags |
+
+## The facade and the container
+
+| PHP | Rust |
+| --- | --- |
+| `MobileDetect::isMobile()` in a template | `mobile_detect::is_mobile()` |
+| `MobileDetect::isTablet()` in a template | `mobile_detect::is_tablet()` |
+| `MobileDetect::is('AndroidOS')` in a template | `mobile_detect::is("AndroidOS")` |
+| `app('mobile-detect')` | `oxblade_mobile_detect::laravel::mobile_detect()` |
+| `new Detection\MobileDetect` | `MobileDetect::from_headers([…])`, or `MobileDetect::from_request(&request)` |
+| `config/app.php`: `MobileDetectServiceProvider` | `providers.add(oxblade_mobile_detect::laravel::MobileDetectServiceProvider::new())` |
+
+## The detector
+
+| PHP | Rust |
+| --- | --- |
+| `new MobileDetect([], $userAgent)` | `MobileDetect::from_user_agent($userAgent)` |
+| `isMobile()` | `is_mobile()` |
+| `isTablet()` | `is_tablet()` |
+| `is($key)` | `is(key)`: the same rule keys, in any letter case |
+| `isAndroidOS()` and the other magic `isXxx()` methods | `is("AndroidOS")` |
+| `getUserAgent()` | `user_agent()`, as bytes |
+| `checkHttpHeadersForMobile()` | `check_http_headers_for_mobile()` |
+| `getUaHttpHeaders()`, `getMobileHeaders()` | `UA_HEADERS`, `MOBILE_HEADERS` |
+| `Mobile_Detect::VERSION`, `getScriptVersion()` | `SCRIPT_VERSION` |
+
+## What has no equivalent
+
+- `version()`, `getProperties()`, `prepareVersionNo()` and `mobileGrade()`: not ported.
+- The setters (`setUserAgent()`, `setHttpHeaders()`, `setCfHeaders()`, `setDetectionType()`) and the optional arguments of `is()`, `isMobile()` and `isTablet()`. PHP changes one shared instance; here, build a new detector.
+- `match()` with your own pattern, `getMatchingRegex()`, `getMatchesArray()` and the rule getters. `matching_rules()` names the rules that match.
+- The constants of those features (`DETECTION_TYPE_*`, `VER`, `MOBILE_GRADE_*`, `VERSION_TYPE_*`).
+
+The README's "Differences from PHP" lists each one with its reason.

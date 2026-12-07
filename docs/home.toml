@@ -1,0 +1,71 @@
+tagline = "Device detection Blade directives for oxblade: @desktop, @mobile, @tablet and @handheld."
+lead = "Port of riverskies/laravel-mobile-detect 1.3 with Mobile Detect 2.8.47 translated to Rust. Eight directive families and three helpers render the HTML Laravel renders for the same headers. A detector without a framework answers isMobile(), isTablet() and is(key) from request headers, with regexes that never backtrack."
+install = "oxblade-mobile-detect = { git = \"https://github.com/bowerbird-si/oxblade-mobile-detect\" }"
+
+[[feature]]
+title = "The eight directive families"
+text = "`@desktop`, `@handheld`, `@tablet`, `@nottablet`, `@mobile`, `@notmobile`, `@android` and `@ios`, each with an `@else…` and an `@end…` tag, with the meaning they have in the PHP package."
+
+[[feature]]
+title = "A service provider for Laravel for Rust"
+text = "One provider registers the directives and a middleware that reads the request's headers once. Handlers get the same detector with `mobile_detect()`."
+
+[[feature]]
+title = "A detector without a framework"
+text = "`MobileDetect` answers `is_mobile()`, `is_tablet()` and `is(key)` from a User-Agent or a request's headers. The 193 rules of Mobile Detect 2.8.47 are Rust regexes on bytes."
+
+[[feature]]
+title = "Laravel is the oracle"
+text = "PHP generated 944 fixtures in a pinned image: Mobile Detect's own user agents, generated strings, header sets and 159 templates. CI replays them against the port."
+
+[[feature]]
+title = "Typed for blade:check"
+text = "The helpers `mobile_detect::is_mobile()`, `mobile_detect::is_tablet()` and `mobile_detect::is(key)` carry a signature, so the template checker type-checks them."
+
+[[feature]]
+title = "Bounded work on untrusted headers"
+text = "The User-Agent is cut to 500 bytes and the regex engine never backtracks. A fuzz target feeds arbitrary bytes as a header set."
+
+[[example]]
+title = "Branch a template on the device"
+text = "On a phone the page shows the short list and the narrow column; on a tablet and a desktop the other branch."
+lang = "blade"
+code = """
+<main class="@mobile narrow @elsemobile wide @endmobile">
+    <ul>
+    @handheld
+        <li>Nearest five today</li>
+    @elsehandheld
+        <li>This week's list</li>
+    @endhandheld
+    </ul>
+</main>
+"""
+
+[[example]]
+title = "Detect a device in Rust"
+text = "The detector needs no framework. Give it a User-Agent, or a request's headers with `from_headers`."
+lang = "rust"
+code = """
+use oxblade_mobile_detect::MobileDetect;
+
+let phone = MobileDetect::from_user_agent(
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
+);
+
+assert!(phone.is_mobile());
+assert!(!phone.is_tablet());
+assert!(phone.is("iPhone"));
+"""
+
+[[example]]
+title = "Ask for a rule by key"
+text = "`@android` never matches, in PHP as here. Branch on Android with the helper and the rule's key."
+lang = "blade"
+code = """
+@if(mobile_detect::is("AndroidOS"))
+    <a href="{{ play_link }}">Get it on Google Play</a>
+@elseif(mobile_detect::is("iOS"))
+    <a href="{{ app_store_link }}">Download on the App Store</a>
+@endif
+"""

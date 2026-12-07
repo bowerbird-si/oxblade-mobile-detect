@@ -9,14 +9,14 @@ mod common;
 use std::path::Path;
 use std::sync::Arc;
 
-use common::{cases, cases_file, outputs, text};
 use ::laravel::Application;
 use ::laravel::config::{Config, Env};
 use ::laravel::foundation::{Providers, ServiceProvider};
-use ::laravel::http::Request;
 use ::laravel::http::Json;
+use ::laravel::http::Request;
 use ::laravel::testing::{MakesConsoleRequests, MakesHttpRequests};
 use ::laravel::view::view;
+use common::{cases, cases_file, outputs, page, text};
 use oxblade_laravel::{BladeEngine, BladeServiceProvider, try_register_blade_extensions};
 use oxblade_mobile_detect::MobileDetect;
 use oxblade_mobile_detect::laravel::{self, AddMobileDetectToRequest, MobileDetectServiceProvider};
@@ -29,9 +29,20 @@ fn device(id: &str) -> String {
     text(&cases_file("directives")["devices"][id])
 }
 
-/// The template a case renders: its own for Rust, else the one PHP rendered.
-fn template(case: &Value) -> String {
-    case.get("rust").map(text).unwrap_or_else(|| text(&case["php"]))
+/// Every directive case with PHP's HTML for it: `(id, case, html)`.
+fn directive_cases() -> Vec<(String, Value, String)> {
+    let html = outputs("directives");
+    cases("directives")
+        .into_iter()
+        .enumerate()
+        .map(|(at, (id, case))| (id, case, text(&html[at].1["html"])))
+        .collect()
+}
+
+/// Whether a case names several view files. Their names are shared with the other cases of that
+/// kind, so each gets an application of its own.
+fn named(case: &Value) -> bool {
+    case["views"].is_object()
 }
 
 fn engine() -> BladeEngine {
@@ -43,20 +54,29 @@ fn with_blade(providers: &mut Providers) {
     providers.add(MobileDetectServiceProvider::new());
 }
 
-/// Writes every directive case as a view `d<N>` served at `/d/N`.
+/// Writes every case that is one template as a view `d<N>` served at `/d/N`, `N` its index here.
 fn directives_app(root: &Path) -> Application {
     let views = root.join("resources/views");
     std::fs::create_dir_all(&views).expect("views directory");
+    let single: Vec<Value> = directive_cases()
+        .into_iter()
+        .filter(|(_, case, _)| !named(case))
+        .map(|(_, case, _)| case)
+        .collect();
     let data: Arc<Vec<Value>> = Arc::new(
-        cases("directives").iter().map(|(_, case)| case.get("data").cloned().unwrap_or(json!({}))).collect(),
+        single
+            .iter()
+            .map(|case| case.get("data").cloned().unwrap_or(json!({})))
+            .collect(),
     );
     let count = data.len();
-    for (index, (_, case)) in cases("directives").iter().enumerate() {
-        std::fs::write(views.join(format!("d{index}.blade.html")), template(case)).expect("view file");
+    for (index, case) in single.iter().enumerate() {
+        std::fs::write(views.join(format!("d{index}.blade.html")), common::template(case))
+            .expect("view file");
     }
     Application::configure()
         .for_testing(root)
-        .with_providers(|providers| with_blade(providers))
+        .with_providers(with_blade)
         .with_routing(move |routing, _| {
             routing.routes(move |routes| {
                 for index in 0..count {
@@ -66,6 +86,30 @@ fn directives_app(root: &Path) -> Application {
                         async move { view(format!("d{index}.blade.html"), data[index].clone()) }
                     });
                 }
+            });
+        })
+        .create()
+}
+
+/// An application whose view files are the ones a case that names several views describes.
+fn named_app(root: &Path, case: &Value) -> Application {
+    let views = root.join("resources/views");
+    std::fs::create_dir_all(&views).expect("views directory");
+    for (name, template) in common::views(case) {
+        std::fs::write(views.join(format!("{name}.blade.html")), template).expect("view file");
+    }
+    let page = page(case);
+    let data = case.get("data").cloned().unwrap_or(json!({}));
+    Application::configure()
+        .for_testing(root)
+        .with_providers(with_blade)
+        .with_routing(move |routing, _| {
+            routing.routes(move |routes| {
+                routes.get("/page", move || {
+                    let page = page.clone();
+                    let data = data.clone();
+                    async move { view(page, data) }
+                });
             });
         })
         .create()
@@ -82,12 +126,20 @@ async fn get(app: &Application, uri: &str, user_agent: Option<&str>) -> String {
 
 #[tokio::test]
 async fn requests_render_laravels_html() {
+    let all = directive_cases();
     let root = tempfile::tempdir().expect("tempdir");
     let app = directives_app(root.path());
-    for (index, ((id, out), (_, case))) in outputs("directives").iter().zip(&cases("directives")).enumerate() {
-        let user_agent = &device(&text(&case["device"]));
-        let html = get(&app, &format!("/d/{index}"), (!user_agent.is_empty()).then_some(user_agent)).await;
-        assert_eq!(html, text(&out["html"]), "{id}");
+    for (index, (id, case, html)) in all.iter().filter(|(_, case, _)| !named(case)).enumerate() {
+        let user_agent = device(&text(&case["device"]));
+        let sent = (!user_agent.is_empty()).then_some(user_agent.as_str());
+        assert_eq!(get(&app, &format!("/d/{index}"), sent).await, *html, "{id}");
+    }
+    for (id, case, html) in all.iter().filter(|(_, case, _)| named(case)) {
+        let root = tempfile::tempdir().expect("tempdir");
+        let app = named_app(root.path(), case);
+        let user_agent = device(&text(&case["device"]));
+        let sent = (!user_agent.is_empty()).then_some(user_agent.as_str());
+        assert_eq!(get(&app, "/page", sent).await, *html, "{id}");
     }
 }
 
@@ -95,7 +147,13 @@ async fn requests_render_laravels_html() {
 async fn concurrent_requests_keep_their_own_device() {
     let root = tempfile::tempdir().expect("tempdir");
     let app = directives_app(root.path());
-    let index = |id: &str| cases("directives").iter().position(|(case_id, _)| case_id == id).expect("case");
+    let index = |id: &str| {
+        directive_cases()
+            .iter()
+            .filter(|(_, case, _)| !named(case))
+            .position(|(case_id, ..)| case_id == id)
+            .expect("case")
+    };
     let (iphone, desktop) = (index("desktop-lines-iphone"), index("desktop-lines-desktop"));
     let (iphone_page, desktop_page) = (format!("/d/{iphone}"), format!("/d/{desktop}"));
     let (iphone_ua, desktop_ua) = (device("iphone"), device("desktop"));
@@ -120,7 +178,7 @@ fn probe_app(root: &Path, page: &str, middleware: bool) -> Application {
     std::fs::write(views.join("page.blade.html"), page).expect("view file");
     Application::configure()
         .for_testing(root)
-        .with_providers(|providers| with_blade(providers))
+        .with_providers(with_blade)
         .with_middleware(move |global, _| {
             if !middleware {
                 global.remove::<AddMobileDetectToRequest>();
@@ -149,7 +207,11 @@ fn probe_app(root: &Path, page: &str, middleware: bool) -> Application {
 #[tokio::test]
 async fn handlers_and_helpers_read_the_request_detector() {
     let root = tempfile::tempdir().expect("tempdir");
-    let app = probe_app(root.path(), "@desktop D @elsedesktop H @enddesktop|@if(mobile_detect::is_tablet()) t @else n @endif", true);
+    let app = probe_app(
+        root.path(),
+        "@desktop D @elsedesktop H @enddesktop|@if(mobile_detect::is_tablet()) t @else n @endif",
+        true,
+    );
     // As in Blade, the space between a tag and its content belongs to the tag.
     for (user_agent, expected) in [(IPHONE, "H | n "), (DESKTOP, "D | n ")] {
         assert_eq!(get(&app, "/page", Some(user_agent)).await, expected);
@@ -178,7 +240,12 @@ async fn cloudfront_and_wap_headers_count() {
     assert_eq!(tablet["request_tablet"], true);
     assert_eq!(tablet["request_mobile"], false);
     assert_eq!(tablet["user_agent"], "Amazon CloudFront");
-    let wap: Value = app.get("/detect").header("user-agent", DESKTOP).header("x-wap-profile", "").await.json();
+    let wap: Value = app
+        .get("/detect")
+        .header("user-agent", DESKTOP)
+        .header("x-wap-profile", "")
+        .await
+        .json();
     assert_eq!(wap["headers"], true);
     assert_eq!(wap["request_mobile"], true);
     assert_eq!(get(&app, "/page", Some(DESKTOP)).await, "N ");
@@ -189,7 +256,10 @@ async fn cloudfront_and_wap_headers_count() {
         .header("x-wap-profile", "x")
         .await
         .json();
-    assert_eq!(blocked["headers"], false, "a present Accept decides first, as in PHP");
+    assert_eq!(
+        blocked["headers"], false,
+        "a present Accept decides first, as in PHP"
+    );
     assert_eq!(blocked["request_mobile"], false);
 }
 
@@ -218,7 +288,11 @@ async fn the_provider_may_come_before_the_blade_provider() {
     let root = tempfile::tempdir().expect("tempdir");
     let views = root.path().join("resources/views");
     std::fs::create_dir_all(&views).expect("views directory");
-    std::fs::write(views.join("page.blade.html"), "@tablet T @elsetablet N @endtablet").expect("view file");
+    std::fs::write(
+        views.join("page.blade.html"),
+        "@tablet T @elsetablet N @endtablet",
+    )
+    .expect("view file");
     let app = Application::configure()
         .for_testing(root.path())
         .with_providers(|providers| {
@@ -271,7 +345,9 @@ async fn without_the_blade_provider_the_middleware_still_shares_the_detector() {
         })
         .with_routing(|routing, _| {
             routing.routes(|routes| {
-                routes.get("/mobile", || async { laravel::mobile_detect().is_mobile().to_string() });
+                routes.get("/mobile", || async {
+                    laravel::mobile_detect().is_mobile().to_string()
+                });
             });
         })
         .create();
@@ -291,9 +367,12 @@ async fn the_checker_knows_the_directives_and_the_helpers() {
     .expect("view file");
     let app = Application::configure()
         .for_testing(root.path())
-        .with_providers(|providers| with_blade(providers))
+        .with_providers(with_blade)
         .create();
-    app.command("blade:check").await.assert_successful().assert_output_contains("page");
+    app.command("blade:check")
+        .await
+        .assert_successful()
+        .assert_output_contains("page");
     std::fs::write(views.join("page.blade.html"), "{{ mobile_detect::is() }}").expect("view file");
     app.command("blade:check").await.assert_failed();
 }

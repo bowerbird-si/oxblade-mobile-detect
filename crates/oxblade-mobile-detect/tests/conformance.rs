@@ -1,9 +1,11 @@
 //! The port against the fixtures PHP generated in the pinned image.
 
+#![allow(clippy::expect_used)]
+
 mod common;
 
 use common::{cases, fixture, header_value, headers, http_name, outputs, text};
-use oxblade_mobile_detect::{MOBILE_HEADERS, SCRIPT_VERSION, UA_HEADERS, BladeDirective, MobileDetect};
+use oxblade_mobile_detect::{BladeDirective, MOBILE_HEADERS, MobileDetect, SCRIPT_VERSION, UA_HEADERS};
 use serde_json::Value;
 
 /// Every fixture records the pinned image: PHP 8.4, the C locale, Mobile Detect 2.8.47.
@@ -14,8 +16,14 @@ fn fixtures_come_from_the_pinned_image() {
         assert_eq!(by["generator"], "conformance/php/generate.php", "{group}");
         assert_eq!(by["locale"], "C", "{group}");
         assert!(text(&by["php"]).starts_with("8.4."), "{group}: {}", by["php"]);
-        assert_eq!(by["packages"]["mobiledetect/mobiledetectlib"], "2.8.47", "{group}");
-        assert_eq!(by["packages"]["riverskies/laravel-mobile-detect"], "1.3", "{group}");
+        assert_eq!(
+            by["packages"]["mobiledetect/mobiledetectlib"], "2.8.47",
+            "{group}"
+        );
+        assert_eq!(
+            by["packages"]["riverskies/laravel-mobile-detect"], "1.3",
+            "{group}"
+        );
         assert_eq!(by["packages"]["laravel/framework"], "v13.45.0", "{group}");
     }
 }
@@ -32,8 +40,16 @@ const GROUPS: [&str; 8] = [
 ];
 
 fn assert_verdicts(id: &str, detect: &MobileDetect, out: &Value) {
-    assert_eq!(detect.is_mobile(), out["mobile"].as_bool().expect("mobile"), "{id}: is_mobile");
-    assert_eq!(detect.is_tablet(), out["tablet"].as_bool().expect("tablet"), "{id}: is_tablet");
+    assert_eq!(
+        detect.is_mobile(),
+        out["mobile"].as_bool().expect("mobile"),
+        "{id}: is_mobile"
+    );
+    assert_eq!(
+        detect.is_tablet(),
+        out["tablet"].as_bool().expect("tablet"),
+        "{id}: is_tablet"
+    );
     // PHP names the rules as it does; the port's keys are lowercased, as `is()` looks them up.
     let expected: Vec<String> = out["rules"]
         .as_array()
@@ -41,7 +57,11 @@ fn assert_verdicts(id: &str, detect: &MobileDetect, out: &Value) {
         .flatten()
         .map(|rule| rule.as_str().expect("a rule key").to_ascii_lowercase())
         .collect();
-    assert_eq!(detect.matching_rules().map(str::to_owned).collect::<Vec<_>>(), expected, "{id}: matching rules");
+    assert_eq!(
+        detect.matching_rules().map(str::to_owned).collect::<Vec<_>>(),
+        expected,
+        "{id}: matching rules"
+    );
 }
 
 #[test]
@@ -61,7 +81,11 @@ fn synthetic_witnesses_match_php() {
     for ((id, out), (_, case)) in outputs.iter().zip(&cases) {
         let detect = MobileDetect::from_user_agent(text(&case["ua"]));
         assert_verdicts(id, &detect, out);
-        assert!(detect.is(&text(&case["rule"])), "{id}: witnesses {}", text(&case["rule"]));
+        assert!(
+            detect.is(&text(&case["rule"])),
+            "{id}: witnesses {}",
+            text(&case["rule"])
+        );
     }
 }
 
@@ -104,9 +128,21 @@ fn headers_match_php() {
     let cases = cases("headers");
     for ((id, out), (_, case)) in outputs.iter().zip(&cases) {
         let pairs = headers(case);
-        let detect = MobileDetect::from_headers(pairs.iter().map(|(name, value)| (name.as_str(), value.as_slice())));
-        assert_eq!(detect.is_mobile(), out["mobile"].as_bool().expect("mobile"), "{id}: is_mobile");
-        assert_eq!(detect.is_tablet(), out["tablet"].as_bool().expect("tablet"), "{id}: is_tablet");
+        let detect = MobileDetect::from_headers(
+            pairs
+                .iter()
+                .map(|(name, value)| (name.as_str(), value.as_slice())),
+        );
+        assert_eq!(
+            detect.is_mobile(),
+            out["mobile"].as_bool().expect("mobile"),
+            "{id}: is_mobile"
+        );
+        assert_eq!(
+            detect.is_tablet(),
+            out["tablet"].as_bool().expect("tablet"),
+            "{id}: is_tablet"
+        );
         assert_eq!(
             detect.check_http_headers_for_mobile(),
             out["check_http_headers_for_mobile"].as_bool().expect("headers"),
@@ -130,7 +166,10 @@ fn a_header_name_is_matched_without_regard_to_case_or_separator() {
         assert!(detect.is_mobile(), "{name}");
     }
     for name in ["x_wap_profile", "X-WAP-PROFILE"] {
-        assert!(MobileDetect::from_headers([(name, desktop)]).is_mobile(), "{name}");
+        assert!(
+            MobileDetect::from_headers([(name, desktop)]).is_mobile(),
+            "{name}"
+        );
     }
     // A name that occurs twice keeps its last value.
     let detect = MobileDetect::from_headers([("User-Agent", iphone), ("user-agent", desktop)]);
@@ -146,7 +185,11 @@ fn is_keys_match_php() {
         let answers = out["is"].as_object().expect("answers");
         for key in case["keys"].as_array().into_iter().flatten() {
             let key = key.as_str().expect("a rule key");
-            let answer = answers.get(key).expect("PHP answered the key").as_bool().expect("a boolean");
+            let answer = answers
+                .get(key)
+                .expect("PHP answered the key")
+                .as_bool()
+                .expect("a boolean");
             assert_eq!(detect.is(key), answer, "{id}: is({key})");
         }
     }
@@ -170,7 +213,11 @@ fn library_facts_match_php() {
     let mobile = out["mobile_headers"].as_object().expect("mobile headers");
     assert_eq!(mobile.len(), MOBILE_HEADERS.len());
     for ((php, expected), ours) in mobile.iter().zip(MOBILE_HEADERS) {
-        assert!(http_name(php).eq_ignore_ascii_case(ours.name), "{php} vs {}", ours.name);
+        assert!(
+            http_name(php).eq_ignore_ascii_case(ours.name),
+            "{php} vs {}",
+            ours.name
+        );
         let contains: Option<Vec<&str>> = expected["matches"]
             .as_array()
             .map(|marks| marks.iter().map(|mark| mark.as_str().expect("mark")).collect());
@@ -187,10 +234,19 @@ fn the_tag_names_match_the_php_classes() {
         .expect("the eight directive classes");
     assert_eq!(tags.len(), BladeDirective::ALL.len());
     for (php, directive) in tags.iter().zip(BladeDirective::ALL) {
-        let php: Vec<&str> = php.as_array().into_iter().flatten().map(|tag| tag.as_str().expect("tag")).collect();
+        let php: Vec<&str> = php
+            .as_array()
+            .into_iter()
+            .flatten()
+            .map(|tag| tag.as_str().expect("tag"))
+            .collect();
         assert_eq!(
             php,
-            [directive.opening_tag(), directive.alternating_tag(), directive.closing_tag()],
+            [
+                directive.opening_tag(),
+                directive.alternating_tag(),
+                directive.closing_tag()
+            ],
         );
     }
 }

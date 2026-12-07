@@ -18,7 +18,7 @@
 
 mod detect;
 
-pub use detect::{MOBILE_HEADERS, SCRIPT_VERSION, UA_HEADERS, BladeDirective, MobileDetect, MobileHeader};
+pub use detect::{BladeDirective, MOBILE_HEADERS, MobileDetect, MobileHeader, SCRIPT_VERSION, UA_HEADERS};
 
 #[cfg(feature = "blade")]
 pub mod blade;

@@ -88,6 +88,7 @@ def main(source):
         "",
     ]
     for group, member in GROUPS:
+        out.append("#[rustfmt::skip]")
         out.append(f"pub(super) static {member}: &[Rule] = &[")
         for name, pattern in rules[group].items():
             regex, predicate = translate(f"{group}/{name}", pattern)

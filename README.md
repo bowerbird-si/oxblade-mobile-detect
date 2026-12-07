@@ -1,33 +1,68 @@
 # oxblade-mobile-detect
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/oxblade-mobile-detect/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/oxblade-mobile-detect/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](docs/index.md) [![PHP parity: partial](https://img.shields.io/badge/parity-partial%20%C2%B7%200%20fixtures-yellow?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/oxblade-mobile-detect/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/oxblade-mobile-detect/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](docs/index.md) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20944%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
 <!-- /kit:badges -->
 
 Rust port of [`riverskies/laravel-mobile-detect`](https://github.com/riverskies/laravel-mobile-detect): device detection Blade directives such as @desktop, @mobile, @tablet and @handheld for oxblade and Laravel for Rust. Community package, not affiliated with Laravel.
 
-It aims to produce the same output as the PHP package on Rust, and is tested against fixtures
-that PHP itself generates.
+The package brings the eight directive families of the PHP package to oxblade, and translates the detection they use, Mobile Detect 2.8.47, to Rust. For the same request headers a template renders the same HTML as Laravel does. PHP itself generated the fixtures that prove it.
 
 **Status:** in development, not released yet.
 
 ## Quick start
 
+Add the crate next to oxblade:
+
 ```toml
 [dependencies]
+oxblade = "0.3"
 oxblade-mobile-detect = { git = "https://github.com/bowerbird-si/oxblade-mobile-detect" }
+serde_json = "1"
 ```
 
 ```rust
-//! Quick start: the README shows this program, and CI builds and runs it.
+use std::sync::Arc;
 
-fn main() {
-    println!("oxblade-mobile-detect {}", oxblade_mobile_detect::version());
+use oxblade::{engine::Environment, loader::MemoryLoader};
+use oxblade_mobile_detect::{MobileDetect, blade};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let phone = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1";
+    let laptop = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+
+    for user_agent in [phone, laptop] {
+        let detect = MobileDetect::from_user_agent(user_agent);
+        println!("mobile={} tablet={}", detect.is_mobile(), detect.is_tablet());
+    }
+
+    // The PHP package's directives, on a plain oxblade environment.
+    let views = MemoryLoader::new().view("greeting", "@handheld\nphone\n@elsehandheld\nnot a phone\n@endhandheld\n");
+    for user_agent in [phone, laptop] {
+        let detector = Arc::new(MobileDetect::from_user_agent(user_agent));
+        let environment = blade::register(Environment::builder(views.clone()), move || Arc::clone(&detector))?.build();
+        print!("{}", environment.render_json("greeting", &serde_json::json!({}))?);
+    }
+    Ok(())
 }
 ```
 
+It prints `mobile=true tablet=false`, then `mobile=false tablet=false`, then `phone` and `not a phone`.
+
 The same program is [`crates/oxblade-mobile-detect/examples/quickstart.rs`](crates/oxblade-mobile-detect/examples/quickstart.rs);
 CI builds and runs it.
+
+In a Laravel for Rust application one provider does the registration, so a view can write:
+
+```blade
+@handheld
+    <img src="/img/small.jpg" alt="">
+@elsehandheld
+    <img src="/img/large.jpg" alt="">
+@endhandheld
+```
+
+Registering the providers needs an application, so the example that does it, [`laravel_app.rs`](crates/oxblade-mobile-detect/examples/laravel_app.rs), compiles in CI but does not run on its own. The [Laravel for Rust](docs/laravel.md) page shows what to add.
 
 ## PHP parity
 
@@ -36,32 +71,63 @@ Follows [riverskies/laravel-mobile-detect](https://github.com/riverskies/laravel
 
 | Parity level | Abilities | Covered | Diverged | Planned | PHP fixtures | Last verified |
 | --- | --- | --- | --- | --- | --- | --- |
-| partial | 1 | 0 | 0 | 1 | 0 | 2026-12-05 |
+| full | 65 | 40 | 25 | 0 | 944 | 2026-12-06 |
 
-Fixtures are generated by PHP itself: PHP 8.4, riverskies/laravel-mobile-detect 1.3.
+Fixtures are generated by PHP itself: PHP 8.4, laravel/framework v13.45.0, mobiledetect/mobiledetectlib 2.8.47, riverskies/laravel-mobile-detect 1.3.
 
 Every ability is listed in [`parity.toml`](parity.toml), with the tests that cover it or the reason it differs.
 <!-- /kit:parity -->
 
+The 24 tags have full parity: they render Laravel's HTML for 159 templates, on a plain oxblade environment and through Laravel for Rust requests, layouts with `@extends` included. The detector was compared with PHP rule by rule on Mobile Detect's own list of 1 651 user agents and on 100 000 generated strings, without a difference. The 25 diverged abilities are listed below, each with its reason.
+
 ## Differences from PHP
 
-None yet. Every deliberate difference is listed here, with its reason.
+### The package
+
+- **Directive classes** (`directive-class.constructors`). PHP has eight classes that take the detector in a constructor and can be extended. The port has a unit enum, `BladeDirective`, with fixed expansions.
+- **Arguments on a tag** (`directive.arguments`). PHP drops whatever follows a tag. oxblade reads the argument's source, so a PHP expression that is not also a Rust expression, such as `array('a' => 1)` or a ternary, is a compile error where PHP renders the tag. Every argument oxblade can read is ignored, as in PHP.
+- **Package discovery** (`provider.discovery`). Laravel for Rust has no package discovery. The application registers `MobileDetectServiceProvider` after `oxblade_laravel::BladeServiceProvider`.
+- **The shared instance** (`binding.mutable`). PHP hands every caller one instance, which its setters and optional arguments change for everyone. The port's detectors are immutable: build a new one.
+
+### The library behind it
+
+In PHP the `mobile-detect` binding and the `MobileDetect` facade make every public function of Mobile Detect reachable. The port has the detection: construction, `isMobile()`, `isTablet()`, `is($key)`, `getUserAgent()`, `checkHttpHeadersForMobile()`, the two header lists and the version. The rest is not ported:
+
+- **Setters and optional arguments** (`detect.set-user-agent`, `detect.set-http-headers`, `detect.set-cf-headers`, `detect.set-detection-type`, `detect.is.overrides`, `detect.is-mobile.overrides`, `detect.is-tablet.overrides`). They change the shared instance. Build a new detector with `from_user_agent()` or `from_headers()`.
+- **Raw header access** (`detect.get-http-headers`, `detect.get-http-header`, `detect.get-cf-headers`). The port keeps the prepared User-Agent and four facts, not the headers.
+- **The magic `isXxx()` methods** (`detect.magic-is`). They read a per-key cache, so their answer depends on earlier calls: `is('Console')` then `isConsole()` is true then true, and the other order is false then false. Use `is("console")`, which answers the same in any order.
+- **Rule tables and match diagnostics** (`detect.get-rule-lists`, `detect.get-detection-rules`, `detect.match`, `detect.get-matching-regex`, `detect.get-matches-array`). The tables are private and their patterns are Rust regexes, not PCRE. `matching_rules()` names the rules that match a User-Agent.
+- **Versions and the grade** (`detect.version`, `detect.get-properties`, `detect.prepare-version-no`, `detect.mobile-grade`, `detect.constants`). No directive of this package uses them.
 
 ## Installation and configuration
 
-See the [guide](docs/index.md).
+One crate, two Cargo features:
+
+- `blade` (default) registers the directives and the `mobile_detect::` helpers on an oxblade environment.
+- `laravel` adds `MobileDetectServiceProvider` and its middleware for Laravel for Rust, and turns on `blade`.
+
+The detector itself needs no framework and is always there. The package has no configuration. The [guide](docs/index.md) has the rest.
 
 ## Compatibility
 
 <!-- kit:compatibility -->
-| Crate | Framework | MSRV |
-| --- | --- | --- |
-| `oxblade-mobile-detect` | none | 1.99 |
+| Crate | Framework | Lowest supported | Latest tested | MSRV |
+| --- | --- | --- | --- | --- |
+| `oxblade-mobile-detect` | `laravel-rust` 0.2 | 0.2.0 | 0.2.0 | 1.99 |
 <!-- /kit:compatibility -->
 
+Tested with oxblade 0.3.3, oxblade-laravel 0.3.3 and `laravel-rust` 0.2.0. The detection follows Mobile Detect 2.8.47, the version `^2.8` resolves to today.
+
 <!-- kit:counts -->
-1 tests · 0 PHP fixtures (counted by `kit readme`)
+38 tests · 944 PHP fixtures · 1 fuzz target (counted by `kit readme`)
 <!-- /kit:counts -->
+
+## Security
+
+The input is a request header. Every rule runs on bytes with a regex engine that cannot backtrack, the User-Agent is cut to 500 bytes as PHP does, and no header text reaches a log or an error. The [threat model](design/threat-model.md) lists the bounds. Detection is presentation logic: a client can send any User-Agent, so it is never an authorization decision.
+
+<!-- kit:related -->
+<!-- /kit:related -->
 
 ## Contributing
 
@@ -72,7 +138,7 @@ sure, open an issue first.
 
 ## Credits
 
-Based on [riverskies/laravel-mobile-detect](https://github.com/riverskies/laravel-mobile-detect). Its licence notice is in [NOTICE](NOTICE).
+Based on [riverskies/laravel-mobile-detect](https://github.com/riverskies/laravel-mobile-detect). Its detection rules are translated from [Mobile Detect](https://github.com/serbanghita/Mobile-Detect). Both licence notices are in [NOTICE](NOTICE).
 
 ## Status and licence
 

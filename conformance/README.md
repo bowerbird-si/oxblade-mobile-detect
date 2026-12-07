@@ -56,6 +56,8 @@ makes a User-Agent whose 500th byte is a newline. Names are HTTP field names; PH
 
 A `directives` case has a `device` (a key of `devices`, `none` for no User-Agent), the template PHP
 renders (`php`) and, when the two languages spell the expressions differently, the template the port
-renders (`rust`). The Rust tests use `rust` when it is there and `php` otherwise.
+renders (`rust`). The Rust tests use `rust` when it is there and `php` otherwise. `data` is the view's
+data. A case with `views` instead of `php` names its templates as an application names its view files
+(`layout` is `layout.blade.php`); `page` is the one that is rendered, and the others are its layouts.
 
 No User-Agent in these files comes from the upstream repositories.

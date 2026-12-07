@@ -8,6 +8,7 @@
 
 use super::engine::{Rule, asus_tablet, generic_tablet, kindle, safari, xiaomi};
 
+#[rustfmt::skip]
 pub(super) static PHONE: &[Rule] = &[
     Rule { key: r"iphone", regex: r"(?is-u)\biPhone\b|\biPod\b", custom: None },
     Rule { key: r"blackberry", regex: r"(?is-u)BlackBerry|\bBB10\b|rim[0-9]+|\b(BBA100|BBB100|BBD100|BBE100|BBF100|STH100)\b-[0-9]+", custom: None },
@@ -40,6 +41,7 @@ pub(super) static PHONE: &[Rule] = &[
     Rule { key: r"huawei", regex: r"(?is-u)HMSCore|Huawei", custom: None },
 ];
 
+#[rustfmt::skip]
 pub(super) static TABLET: &[Rule] = &[
     Rule { key: r"ipad", regex: r"(?is-u)iPad|iPad.*Mobile", custom: None },
     Rule { key: r"nexustablet", regex: r"(?is-u)Android.*Nexus[\s]+(7|9|10)", custom: None },
@@ -162,6 +164,7 @@ pub(super) static TABLET: &[Rule] = &[
     Rule { key: r"generictablet", regex: r"(?is-u)Android.*\b97D\b|BNTV250A|MID-WCDMA|LogicPD Zoom2|\bA7EB\b|CatNova8|A1_07|CT704|CT1002|\bM721\b|rk30sdk|\bEVOTAB\b|M758A|ET904|ALUMIUM10|Smartfren Tab|Endeavour 1010|Tablet-PC-4|Tagi Tab|\bM6pro\b|CT1020W|arc 10HD|\bTP750\b|\bQTAQZ3\b|WVT101|TM1088|KT107", custom: Some(generic_tablet) },
 ];
 
+#[rustfmt::skip]
 pub(super) static OPERATING_SYSTEMS: &[Rule] = &[
     Rule { key: r"androidos", regex: r"(?is-u)Android", custom: None },
     Rule { key: r"blackberryos", regex: r"(?is-u)blackberry|\bBB10\b|rim tablet os", custom: None },
@@ -181,6 +184,7 @@ pub(super) static OPERATING_SYSTEMS: &[Rule] = &[
     Rule { key: r"harmonyos", regex: r"(?is-u)HarmonyOS", custom: None },
 ];
 
+#[rustfmt::skip]
 pub(super) static BROWSERS: &[Rule] = &[
     Rule { key: r"chrome", regex: r"(?is-u)\bCrMo\b|CriOS.*Mobile|Android.*Chrome/[.0-9]* Mobile", custom: None },
     Rule { key: r"dolfin", regex: r"(?is-u)\bDolfin\b", custom: None },
@@ -206,6 +210,7 @@ pub(super) static BROWSERS: &[Rule] = &[
     Rule { key: r"huaweibrowser", regex: r"(?is-u)HuaweiBrowser", custom: None },
 ];
 
+#[rustfmt::skip]
 pub(super) static UTILITIES: &[Rule] = &[
     Rule { key: r"bot", regex: r"(?is-u)Googlebot|facebookexternalhit|Google-AMPHTML|s~amp-validator|AdsBot-Google|Google Keyword Suggestion|Facebot|YandexBot|YandexMobileBot|bingbot|ia_archiver|AhrefsBot|Ezooms|GSLFbot|WBSearchBot|Twitterbot|TweetmemeBot|Twikle|PaperLiBot|Wotbox|UnwindFetchor|Exabot|MJ12bot|YandexImages|TurnitinBot|Pingdom|contentkingapp|AspiegelBot|Semrush|DotBot|PetalBot|MetadataScraper", custom: None },
     Rule { key: r"mobilebot", regex: r"(?is-u)Googlebot-Mobile|AdsBot-Google-Mobile|YahooSeeker/M1A1-R2D2", custom: None },

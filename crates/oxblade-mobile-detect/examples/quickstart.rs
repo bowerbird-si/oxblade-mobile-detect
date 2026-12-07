@@ -15,11 +15,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     // The PHP package's directives, on a plain oxblade environment.
-    let views = MemoryLoader::new().view("greeting", "@handheld phone@elsehandheld not a phone@endhandheld");
+    let views = MemoryLoader::new().view(
+        "greeting",
+        "@handheld\nphone\n@elsehandheld\nnot a phone\n@endhandheld\n",
+    );
     for user_agent in [phone, laptop] {
         let detector = Arc::new(MobileDetect::from_user_agent(user_agent));
-        let environment = blade::register(Environment::builder(views.clone()), move || Arc::clone(&detector))?.build();
-        println!("{}", environment.render_json("greeting", &serde_json::json!({}))?);
+        let environment =
+            blade::register(Environment::builder(views.clone()), move || Arc::clone(&detector))?.build();
+        print!("{}", environment.render_json("greeting", &serde_json::json!({}))?);
     }
     Ok(())
 }
