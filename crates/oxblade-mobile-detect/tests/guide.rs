@@ -10,6 +10,7 @@ use serde_json::{Value, json};
 use std::sync::Arc;
 
 const IPHONE: &str = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1";
+const IPAD: &str = "Mozilla/5.0 (iPad; CPU OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1";
 const PIXEL: &str = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36";
 const DESKTOP: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
@@ -65,6 +66,17 @@ fn detection_builds_one() {
         ("Accept", &b"text/html"[..]),
     ]);
     assert!(detect.is_tablet());
+
+    // PHP's two-argument constructor: the value wins over the headers' User-Agent.
+    let detect = MobileDetect::from_headers_and_user_agent(
+        [
+            ("User-Agent", &b"Mozilla/5.0 (Windows NT 10.0; Win64; x64)"[..]),
+            ("X-Wap-Profile", &b""[..]),
+        ],
+        &b"Mozilla/5.0 (iPad; CPU OS 16_6 like Mac OS X)"[..],
+    );
+    assert!(detect.is_tablet());
+    assert!(detect.check_http_headers_for_mobile());
 }
 
 /// `docs/directives.md`: the Android branch and the helper that replaces `@android`.
@@ -106,11 +118,13 @@ fn directives_nest_and_take_helpers() {
 /// `docs/cookbook.md`: a layout that follows the device.
 #[test]
 fn cookbook_layout() {
-    let layout = "<!doctype html>\n<html lang=\"en\">\n<head>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>@yield('title')</title>\n</head>\n<body>\n<main class=\"@mobile narrow @elsemobile wide @endmobile\">\n@yield('content')\n</main>\n</body>\n</html>\n";
-    let home = "@extends('layout')\n\n@section('title', 'Bird sightings')\n\n@section('content')\n    <h1>Bird sightings</h1>\n    <ul>\n    @handheld\n        <li>Nearest five today</li>\n    @elsehandheld\n        <li>This week's list</li>\n    @endhandheld\n    </ul>\n@stop\n";
+    let layout = "<!doctype html>\n<html lang=\"en\">\n<head>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>@yield('title')</title>\n</head>\n<body>\n<main class=\"@handheld narrow @elsehandheld wide @endhandheld\">\n@yield('content')\n</main>\n</body>\n</html>\n";
+    let home = "@extends('layout')\n\n@section('title', 'Bird sightings')\n\n@section('content')\n    <h1>Bird sightings</h1>\n    <ul>\n    @mobile\n        <li>Nearest five today</li>\n    @elsemobile\n        <li>This week's list</li>\n    @endmobile\n    </ul>\n@stop\n";
     let views = MemoryLoader::new().view("layout", layout).view("home", home);
+    // `@handheld` holds for a tablet too; `@mobile` is for a phone only.
     for (user_agent, column, line) in [
         (IPHONE, "narrow", "Nearest five today"),
+        (IPAD, "narrow", "This week's list"),
         (DESKTOP, "wide", "This week's list"),
     ] {
         let html = render(views.clone(), "home", user_agent, &json!({})).unwrap();
@@ -119,6 +133,28 @@ fn cookbook_layout() {
         assert!(
             html.contains(&format!("    <ul>\n            <li>{line}</li>\n        </ul>")),
             "{html}"
+        );
+    }
+}
+
+/// `docs/home.toml`: the column and the list in one template.
+#[test]
+fn home_example() {
+    let views = MemoryLoader::new().view(
+        "page",
+        "<main class=\"@handheld narrow @elsehandheld wide @endhandheld\">\n    <ul>\n    @mobile\n        <li>Nearest five today</li>\n    @elsemobile\n        <li>This week's list</li>\n    @endmobile\n    </ul>\n</main>\n",
+    );
+    for (user_agent, column, line) in [
+        (IPHONE, "narrow", "Nearest five today"),
+        (IPAD, "narrow", "This week's list"),
+        (DESKTOP, "wide", "This week's list"),
+    ] {
+        let expected = format!(
+            "<main class=\" {column} \">\n    <ul>\n            <li>{line}</li>\n        </ul>\n</main>\n"
+        );
+        assert_eq!(
+            render(views.clone(), "page", user_agent, &json!({})).unwrap(),
+            expected
         );
     }
 }

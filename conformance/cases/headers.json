@@ -60,6 +60,11 @@
         {"id": "ua-whitespace-only-with-cloudfront", "headers": {"User-Agent": " \t\n ", "CloudFront-Forwarded-Proto": "https"}},
         {"id": "ua-whitespace-only", "headers": {"User-Agent": "  "}},
         {"id": "ua-zero-with-cloudfront", "headers": {"User-Agent": "0", "CloudFront-Forwarded-Proto": "https"}},
-        {"id": "unrelated-headers-only", "headers": {"Accept-Language": "en-US,en;q=0.9", "Referer": "https://example.test/", "Host": "example.test"}}
+        {"id": "unrelated-headers-only", "headers": {"Accept-Language": "en-US,en;q=0.9", "Referer": "https://example.test/", "Host": "example.test"}},
+        {"id": "cloudfront-long-name-only", "headers": {"CloudFront-Viewer-Country-Region-Name": "us-east-1"}},
+        {"id": "explicit-ua-with-wap-profile", "headers": {"X-Wap-Profile": ""}, "ua": "Desktop"},
+        {"id": "explicit-ua-with-cloudfront-tablet-viewer", "headers": {"CloudFront-Is-Tablet-Viewer": "true"}, "ua": "Desktop"},
+        {"id": "explicit-ua-zero-keeps-the-header", "headers": {"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"}, "ua": "0"},
+        {"id": "explicit-ua-with-accept", "headers": {"Accept": "text/html", "X-Wap-Profile": "x"}, "ua": "Desktop"}
     ]
 }

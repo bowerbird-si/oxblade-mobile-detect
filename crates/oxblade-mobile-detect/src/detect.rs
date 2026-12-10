@@ -247,58 +247,61 @@ enum Header {
 }
 
 impl MobileDetect {
-    /// Builds a detector from a User-Agent value (`setUserAgent()`).
+    /// Builds a detector from a User-Agent value (`new MobileDetect([], $userAgent)`).
     ///
     /// An empty value or `"0"` means no User-Agent, as in PHP.
     pub fn from_user_agent(user_agent: impl AsRef<[u8]>) -> Self {
         let user_agent = user_agent.as_ref();
         Self {
-            user_agent: (!user_agent.is_empty() && user_agent != b"0").then(|| {
-                let mut bytes = user_agent.to_vec();
-                prepare(&mut bytes);
-                bytes
-            }),
+            user_agent: given(user_agent).then(|| prepared(user_agent)),
             ..Self::default()
         }
     }
 
-    /// Builds a detector from HTTP headers (`__construct($headers)`).
+    /// Builds a detector from HTTP headers and a User-Agent value (`new MobileDetect($headers,
+    /// $userAgent)`).
+    ///
+    /// The value wins over the headers' User-Agent when it is neither empty nor `"0"`. The headers
+    /// still decide [`Self::check_http_headers_for_mobile`].
+    pub fn from_headers_and_user_agent<'a, V: AsRef<[u8]>>(
+        headers: impl IntoIterator<Item = (&'a str, V)>,
+        user_agent: impl AsRef<[u8]>,
+    ) -> Self {
+        let user_agent = user_agent.as_ref();
+        let mut detect = Self::from_headers(headers);
+        if given(user_agent) {
+            detect.user_agent = Some(prepared(user_agent));
+        }
+        detect
+    }
+
+    /// Builds a detector from HTTP headers (`new MobileDetect($headers)`).
     ///
     /// Names are HTTP field names such as `"User-Agent"`, matched without regard to case; a name that
     /// occurs twice keeps its last value, as in a PHP array. Any number of other headers may be
     /// passed: the ones in [`UA_HEADERS`] and [`MOBILE_HEADERS`] and every `CloudFront-*` header are
-    /// read, the rest are skipped.
+    /// read, the rest are skipped. Reading costs work in proportion to the headers and memory that
+    /// does not: a detector keeps its User-Agent, at most 500 bytes, and four booleans.
     pub fn from_headers<'a, V: AsRef<[u8]>>(headers: impl IntoIterator<Item = (&'a str, V)>) -> Self {
-        // Values wait here in arrival order; each slot says where one User-Agent value starts and ends.
-        let mut values: Vec<u8> = Vec::new();
-        let mut slots: [Option<(usize, usize)>; UA_HEADERS.len()] = [None; UA_HEADERS.len()];
-        let mut accept: Option<(usize, usize)> = None;
-        let mut ua_cpu: Option<(usize, usize)> = None;
+        let mut join = UserAgentJoin::default();
         let mut mobile_header = false;
+        let mut accept = None;
+        let mut arm = false;
         let mut cloudfront = false;
         let mut cloudfront_mobile = false;
         let mut cloudfront_tablet = false;
         for (name, value) in headers {
             let value = value.as_ref();
-            let start = values.len();
             match header(name) {
-                Some(Header::UserAgent(index)) => {
-                    values.extend_from_slice(value);
-                    slots[index] = Some((start, values.len()));
-                }
+                Some(Header::UserAgent(index)) => join.slots[index] = Some(Kept::new(value)),
                 Some(Header::UserAgentAndMobile) => {
-                    values.extend_from_slice(value);
-                    slots[1] = Some((start, values.len()));
+                    join.slots[1] = Some(Kept::new(value));
                     mobile_header = true;
                 }
                 Some(Header::Accept) => {
-                    values.extend_from_slice(value);
-                    accept = Some((start, values.len()));
+                    accept = Some(ACCEPT_MARKS.iter().any(|mark| contains(value, mark.as_bytes())));
                 }
-                Some(Header::UaCpu) => {
-                    values.extend_from_slice(value);
-                    ua_cpu = Some((start, values.len()));
-                }
+                Some(Header::UaCpu) => arm = contains(value, b"ARM"),
                 Some(Header::Mobile) => mobile_header = true,
                 Some(Header::CloudFrontMobile) => {
                     cloudfront = true;
@@ -312,46 +315,17 @@ impl MobileDetect {
                 None => {}
             }
         }
-        let value = |range: (usize, usize)| &values[range.0..range.1];
-        // checkHttpHeadersForMobile(): a present Accept decides at once, then any mobile header, then Ua-Cpu.
-        let header_mobile = match accept {
-            Some(range) => ACCEPT_MARKS
-                .iter()
-                .any(|mark| contains(value(range), mark.as_bytes())),
-            None if mobile_header => true,
-            None => ua_cpu.is_some_and(|range| contains(value(range), b"ARM")),
+        let user_agent = match join.finish() {
+            Some(user_agent) => Some(user_agent),
+            // setUserAgent(): with no User-Agent header, any CloudFront header names the viewer.
+            None if cloudfront => Some(b"Amazon CloudFront".to_vec()),
+            None => None,
         };
-        // setUserAgent(): the eight UA headers in order, each value PHP does not see as empty, plus a space.
-        let given = |slot: Option<(usize, usize)>| {
-            slot.is_some_and(|range| {
-                let value = value(range);
-                !value.is_empty() && value != b"0"
-            })
-        };
-        let mut user_agent = None;
-        if slots.iter().any(|slot| given(*slot)) {
-            let alone = slots[0] == Some((0, values.len())) && slots[1..].iter().all(Option::is_none);
-            let mut joined = if alone {
-                values
-            } else {
-                let mut joined = Vec::with_capacity(values.len() + UA_HEADERS.len());
-                for slot in slots {
-                    if given(slot) {
-                        joined.extend_from_slice(value(slot.unwrap_or_default()));
-                        joined.push(b' ');
-                    }
-                }
-                joined
-            };
-            // A whitespace-only result stays an empty User-Agent: it does not fall back to CloudFront.
-            prepare(&mut joined);
-            user_agent = Some(joined);
-        } else if cloudfront {
-            user_agent = Some(b"Amazon CloudFront".to_vec());
-        }
         Self {
             user_agent,
-            header_mobile,
+            // checkHttpHeadersForMobile(): a present Accept decides at once, then any mobile
+            // header, then Ua-Cpu.
+            header_mobile: accept.unwrap_or(mobile_header || arm),
             cloudfront_mobile,
             cloudfront_tablet,
             ..Self::default()
@@ -459,8 +433,13 @@ impl fmt::Debug for MobileDetect {
     }
 }
 
-/// PHP's `prepareUserAgent()`: trim, then the first 500 bytes.
-fn prepare(bytes: &mut Vec<u8>) {
+/// Whether PHP sees `value` as given (`!empty()`): neither empty nor `"0"`.
+fn given(value: &[u8]) -> bool {
+    !value.is_empty() && value != b"0"
+}
+
+/// PHP's `prepareUserAgent()` on a value: trimmed, then the first 500 bytes, in a vector of that length.
+fn prepared(bytes: &[u8]) -> Vec<u8> {
     let start = bytes
         .iter()
         .position(|byte| !TRIM.contains(byte))
@@ -469,9 +448,96 @@ fn prepare(bytes: &mut Vec<u8>) {
         .iter()
         .rposition(|byte| !TRIM.contains(byte))
         .map_or(start, |end| end + 1);
-    let len = (end - start).min(USER_AGENT_LIMIT);
-    bytes.copy_within(start..start + len, 0);
-    bytes.truncate(len);
+    bytes[start..start + (end - start).min(USER_AGENT_LIMIT)].to_vec()
+}
+
+/// Whether `bytes` holds one PHP's `trim()` would keep.
+fn has_byte(bytes: &[u8]) -> bool {
+    bytes.iter().any(|byte| !TRIM.contains(byte))
+}
+
+/// What is kept of one User-Agent header value while the headers are read: its first 500 bytes, and
+/// the 500 bytes from its first byte that is not whitespace, each with whether more that is not
+/// whitespace follows. The prepared User-Agent is made of these, whatever the length of the value.
+struct Kept {
+    /// Whether PHP sees the value as given: neither empty nor `"0"`.
+    given: bool,
+    /// The value from its first byte: how PHP appends it after another value.
+    head: Vec<u8>,
+    /// The bytes from the value's first byte that is not whitespace: how PHP starts with it when
+    /// no earlier value is given. Empty when every byte is whitespace.
+    core: Vec<u8>,
+    /// Whether a byte that is not whitespace follows `head`.
+    after_head: bool,
+    /// Whether a byte that is not whitespace follows `core`.
+    after_core: bool,
+}
+
+impl Kept {
+    fn new(value: &[u8]) -> Self {
+        let first = value
+            .iter()
+            .position(|byte| !TRIM.contains(byte))
+            .unwrap_or(value.len());
+        let head_end = value.len().min(USER_AGENT_LIMIT);
+        let core_end = first.saturating_add(USER_AGENT_LIMIT).min(value.len());
+        Self {
+            given: given(value),
+            head: value[..head_end].to_vec(),
+            core: value[first..core_end].to_vec(),
+            after_head: has_byte(&value[head_end..]),
+            after_core: has_byte(&value[core_end..]),
+        }
+    }
+}
+
+/// The User-Agent headers as PHP joins them (`setUserAgent()`), built to their first 500 bytes.
+#[derive(Default)]
+struct UserAgentJoin {
+    /// One slot per header in [`UA_HEADERS`], with the last value each arrived with.
+    slots: [Option<Kept>; UA_HEADERS.len()],
+}
+
+impl UserAgentJoin {
+    /// The prepared User-Agent: `None` when no User-Agent header is given, and empty when every one
+    /// given is whitespace, as PHP then answers `""`.
+    fn finish(self) -> Option<Vec<u8>> {
+        if self.slots.iter().flatten().all(|kept| !kept.given) {
+            return None;
+        }
+        let mut out = Vec::with_capacity(USER_AGENT_LIMIT);
+        let mut started = false;
+        // Whether a byte that is not whitespace comes after what `out` holds.
+        let mut after = false;
+        for kept in self.slots.into_iter().flatten().filter(|kept| kept.given) {
+            if !started {
+                // trim() drops what comes before the joined string's first byte that is not whitespace.
+                if kept.core.is_empty() {
+                    continue;
+                }
+                started = true;
+                after = feed(&mut out, &kept.core) || kept.after_core;
+            } else {
+                // Each value PHP appends is followed by a space.
+                after |= feed(&mut out, b" ");
+                after |= feed(&mut out, &kept.head) || kept.after_head;
+            }
+        }
+        let end = out
+            .iter()
+            .rposition(|byte| !TRIM.contains(byte))
+            .map_or(0, |end| end + 1);
+        let len = if after { out.len() } else { end };
+        Some(out[..len].to_vec())
+    }
+}
+
+/// Appends to `out` what fits before its 500 bytes and says whether a byte that is not whitespace
+/// is among those that do not.
+fn feed(out: &mut Vec<u8>, bytes: &[u8]) -> bool {
+    let taken = (USER_AGENT_LIMIT - out.len()).min(bytes.len());
+    out.extend_from_slice(&bytes[..taken]);
+    has_byte(&bytes[taken..])
 }
 
 /// Whether `needle` occurs in `bytes`, as PHP's `strpos() !== false` finds it.
@@ -485,7 +551,9 @@ fn header(name: &str) -> Option<Header> {
     let name = name.as_bytes();
     let mut upper = [0u8; 32];
     if name.len() > upper.len() {
-        return None;
+        // Longer than every name below. PHP reads any `CloudFront-*` header, however long its name.
+        let prefix = &name[..name.len().min(CLOUDFRONT_PREFIX.len())];
+        return is_cloudfront(prefix).then_some(Header::CloudFront);
     }
     upper[..name.len()].copy_from_slice(name);
     for byte in &mut upper[..name.len()] {
@@ -523,6 +591,22 @@ fn header(name: &str) -> Option<Header> {
         other if other.starts_with(b"CLOUDFRONT-") => Some(Header::CloudFront),
         _ => None,
     }
+}
+
+/// The start of every `CloudFront-*` name, as [`header`] compares names.
+const CLOUDFRONT_PREFIX: &[u8] = b"CLOUDFRONT-";
+
+/// Whether `prefix` is a whole [`CLOUDFRONT_PREFIX`], compared as [`header`] compares: without regard
+/// to case and with `-` and `_` alike.
+fn is_cloudfront(prefix: &[u8]) -> bool {
+    prefix.len() == CLOUDFRONT_PREFIX.len()
+        && prefix
+            .iter()
+            .zip(CLOUDFRONT_PREFIX)
+            .all(|(byte, known)| match byte {
+                b'_' => *known == b'-',
+                byte => byte.to_ascii_uppercase() == *known,
+            })
 }
 
 #[cfg(test)]
@@ -602,5 +686,137 @@ mod tests {
     fn debug_output_never_shows_the_user_agent() {
         let text = format!("{:?}", MobileDetect::from_user_agent("Mozilla/5.0 (secret)"));
         assert!(!text.contains("secret"), "{text}");
+    }
+
+    #[test]
+    fn a_detector_keeps_the_prepared_user_agent_and_nothing_larger() {
+        let long = vec![b'a'; 1 << 16];
+        let size = |detect: &MobileDetect| detect.user_agent.as_ref().map(|ua| (ua.len(), ua.capacity()));
+        // A later value replaces an earlier one, and no other header is kept.
+        let detect = MobileDetect::from_headers([
+            ("User-Agent", &long[..]),
+            ("User-Agent", &b"iPhone"[..]),
+            ("Accept", &long[..]),
+            ("Ua-Cpu", &long[..]),
+        ]);
+        assert_eq!(size(&detect), Some((6, 6)));
+        assert_eq!(
+            size(&MobileDetect::from_headers([
+                ("X-Skyfire-Phone", &long[..]),
+                ("Accept", &long[..])
+            ])),
+            Some((500, 500))
+        );
+        assert_eq!(size(&MobileDetect::from_user_agent(&long[..])), Some((500, 500)));
+        assert_eq!(
+            size(&MobileDetect::from_headers_and_user_agent(
+                [("Accept", &long[..])],
+                &long[..]
+            )),
+            Some((500, 500))
+        );
+        assert_eq!(
+            MobileDetect::from_headers([("Accept", &long[..])]).user_agent,
+            None
+        );
+    }
+
+    #[test]
+    fn a_long_cloudfront_name_still_names_the_viewer() {
+        let detect =
+            MobileDetect::from_headers([("CloudFront-Viewer-Country-Region-Name", &b"us-east-1"[..])]);
+        assert_eq!(detect.user_agent(), Some(b"Amazon CloudFront".as_slice()));
+        let other = MobileDetect::from_headers([("CloudFrontish-Viewer-Country-Region-Name", &b"x"[..])]);
+        assert_eq!(other.user_agent(), None);
+    }
+
+    /// PHP's way, written out: join what is given with a space after each, then trim and cut.
+    fn joined(headers: &[(&str, &[u8])]) -> Option<Vec<u8>> {
+        let mut last: [Option<&[u8]>; UA_HEADERS.len()] = [None; UA_HEADERS.len()];
+        for (name, value) in headers {
+            match header(name) {
+                Some(Header::UserAgent(index)) => last[index] = Some(value),
+                Some(Header::UserAgentAndMobile) => last[1] = Some(value),
+                _ => {}
+            }
+        }
+        let mut bytes = Vec::new();
+        for value in last.into_iter().flatten() {
+            if given(value) {
+                bytes.extend_from_slice(value);
+                bytes.push(b' ');
+            }
+        }
+        let start = bytes
+            .iter()
+            .position(|byte| !TRIM.contains(byte))
+            .unwrap_or(bytes.len());
+        let end = bytes
+            .iter()
+            .rposition(|byte| !TRIM.contains(byte))
+            .map_or(start, |end| end + 1);
+        // PHP checks that something was joined before it trims: nothing given is no User-Agent.
+        (!bytes.is_empty()).then(|| bytes[start..start + (end - start).min(USER_AGENT_LIMIT)].to_vec())
+    }
+
+    #[test]
+    fn the_headers_user_agent_is_the_one_php_joins() {
+        let (xs, spaces) = (vec![b'x'; 600], vec![b' '; 700]);
+        let values: [&[u8]; 10] = [
+            b"",
+            b"0",
+            b" ",
+            b"\t\n",
+            b"iPhone",
+            b"Mozilla/5.0 ",
+            b" \0\x0B",
+            b"a",
+            &xs,
+            &spaces,
+        ];
+        let names = [
+            "User-Agent",
+            "user-agent",
+            "X-Operamini-Phone-Ua",
+            "x-operamini-phone-ua",
+            "X-Device-User-Agent",
+            "X-Original-User-Agent",
+            "X-Skyfire-Phone",
+            "X-Bolt-Phone-Ua",
+            "Device-Stock-Ua",
+            "X-Ucbrowser-Device-Ua",
+            "Accept",
+            "Ua-Cpu",
+        ];
+        let mut state = 0x9e37_79b9_7f4a_7c15_u64;
+        let mut next = move || {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            state
+        };
+        for _ in 0..40_000 {
+            let headers: Vec<(String, Vec<u8>)> = (0..next() % 6)
+                .map(|_| {
+                    let name = names[(next() % names.len() as u64) as usize];
+                    let value = values[(next() % values.len() as u64) as usize];
+                    (name.to_owned(), value.to_vec())
+                })
+                .collect();
+            let pairs: Vec<(&str, &[u8])> = headers
+                .iter()
+                .map(|(name, value)| (name.as_str(), value.as_slice()))
+                .collect();
+            // Each value as its length and its first bytes.
+            let shown: Vec<(&str, usize, &[u8])> = pairs
+                .iter()
+                .map(|(name, value)| (*name, value.len(), &value[..value.len().min(8)]))
+                .collect();
+            assert_eq!(
+                MobileDetect::from_headers(pairs.iter().copied()).user_agent(),
+                joined(&pairs).as_deref(),
+                "{shown:?}"
+            );
+        }
     }
 }

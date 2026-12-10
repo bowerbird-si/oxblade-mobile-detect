@@ -26,12 +26,12 @@ outputs = ["conformance/fixtures"]
 
 [fixtures]
 # One `id` per entry across the eight files in conformance/fixtures. See conformance/README.md.
-count = 944
+count = 951
 source = "self"
 
 [parity]
 level = "full"
-verified = 2026-12-06
+verified = 2026-12-10
 
 # The package's own abilities. Tests: B = crates/oxblade-mobile-detect/tests/blade.rs,
 # L = crates/oxblade-mobile-detect/tests/laravel.rs, C = crates/oxblade-mobile-detect/tests/conformance.rs.
@@ -71,7 +71,7 @@ tests = [
     "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
     "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
     "conformance/cases/directives.json#desktop-lines-desktop",
-    "conformance/cases/directives.json#mismatched-end-desktop-tablet-desktop",
+    "conformance/cases/directives.json#desktop-no-else-desktop",
     "conformance/cases/directives.json#eof-without-newline-desktop-iphone",
 ]
 
@@ -212,7 +212,7 @@ tests = [
     "crates/oxblade-mobile-detect/tests/blade.rs::directives_render_laravels_html",
     "crates/oxblade-mobile-detect/tests/laravel.rs::requests_render_laravels_html",
     "conformance/cases/directives.json#nottablet-lines-ipad",
-    "conformance/cases/directives.json#mismatched-else-tablet-nottablet-ipad",
+    "conformance/cases/directives.json#nottablet-lines-desktop",
 ]
 
 [[ability]]
@@ -378,7 +378,7 @@ tests = [
 id = "directive-class.constructors"
 upstream = "new <Name>BladeDirective($mobileDetect); the classes can be extended"
 status = "diverged"
-reason = "The eight directive classes take the detector in a constructor and can be subclassed. The port has a unit enum, BladeDirective, whose expansions are fixed; BladeDirective::ALL, opening_tag(), alternating_tag() and closing_tag() are the only surface."
+reason = "PHP makes eight objects, `new <Name>BladeDirective($mobileDetect)`, but the classes declare no constructor and hold nothing: each is three fixed methods. The port has a unit enum, BladeDirective, with the same fixed expansions; BladeDirective::ALL, opening_tag(), alternating_tag() and closing_tag() are the only surface, and neither can be extended."
 
 [[ability]]
 id = "directive.arguments"
@@ -419,7 +419,7 @@ tests = [
 id = "binding.mutable"
 upstream = "the singleton is shared and mutable: setUserAgent(), setHttpHeaders(), setCfHeaders(), setDetectionType() and the optional arguments of is(), isMobile() and isTablet() replace what it holds, and the magic isXxx() reads its per-key cache"
 status = "diverged"
-reason = "PHP hands every caller the same instance, which the setters and the optional arguments change for everyone, and whose per-key cache makes isXxx() depend on the order of earlier calls (is('Console') then isConsole() is true then true; the other order is false then false). The port's detectors are immutable and have no cache: build a new one with from_user_agent() or from_headers(), and is(key) gives the same answer in any order."
+reason = "PHP hands every caller the same instance: setUserAgent(), setHttpHeaders() and setCfHeaders() change it for everyone, and so do the optional arguments of is() and isMobile(). isTablet($userAgent) uses its User-Agent for that call only and ignores its header argument. The magic isXxx() reads a per-key cache, so it depends on the order of earlier calls (is('Console') then isConsole() is true then true; the other order is false then false). The port's detectors are immutable and have no per-key cache: build a new one with from_user_agent(), from_headers() or from_headers_and_user_agent(), and is(key) gives the same answer in any order."
 
 [[ability]]
 id = "facade.mobile-detect"
@@ -436,6 +436,12 @@ tests = [
     "conformance/cases/directives.json#facade-is-in-template-iphone",
 ]
 
+[[ability]]
+id = "facade.accessor"
+upstream = "MobileDetect::getFacadeAccessor(): the container binding `mobile-detect`"
+status = "diverged"
+reason = "Laravel for Rust has no container binding for the detector. laravel::mobile_detect() reads the request's detector from a task-local and returns a copy of it; nothing resolves under the name mobile-detect."
+
 # Abilities of Mobile Detect (mobiledetect/mobiledetectlib 2.8.47) that the binding and the facade make
 # reachable. C = crates/oxblade-mobile-detect/tests/conformance.rs.
 
@@ -448,6 +454,9 @@ tests = [
     "crates/oxblade-mobile-detect/tests/conformance.rs::user_agents_match_php",
     "conformance/cases/headers.json#fallbacks-joined-in-order",
     "conformance/cases/headers.json#no-headers",
+    "conformance/cases/headers.json#explicit-ua-with-wap-profile",
+    "conformance/cases/headers.json#explicit-ua-zero-keeps-the-header",
+    "conformance/cases/headers.json#explicit-ua-with-cloudfront-tablet-viewer",
 ]
 
 [[ability]]
@@ -468,6 +477,7 @@ tests = [
     "conformance/cases/headers.json#ua-cut-ends-in-lf-opera",
     "conformance/cases/headers.json#ua-cut-splits-multibyte-character",
     "conformance/cases/headers.json#fallback-padded-with-nul-and-vt",
+    "conformance/cases/headers.json#cloudfront-long-name-only",
 ]
 
 [[ability]]
@@ -542,19 +552,19 @@ tests = [
 id = "detect.is.overrides"
 upstream = "is($key, $userAgent = null, $httpHeaders = null)"
 status = "diverged"
-reason = "The optional arguments replace what the shared instance holds, for every later caller. Build a new detector with from_user_agent() or from_headers() instead."
+reason = "The optional arguments call setUserAgent() and setHttpHeaders(), so they replace what the shared instance holds for every later caller. Build a new detector with from_user_agent(), from_headers() or from_headers_and_user_agent() instead."
 
 [[ability]]
 id = "detect.is-mobile.overrides"
 upstream = "isMobile($userAgent = null, $httpHeaders = null)"
 status = "diverged"
-reason = "The optional arguments replace what the shared instance holds, for every later caller. Build a new detector with from_user_agent() or from_headers() instead."
+reason = "The optional arguments call setUserAgent() and setHttpHeaders(), so they replace what the shared instance holds for every later caller. Build a new detector with from_user_agent(), from_headers() or from_headers_and_user_agent() instead."
 
 [[ability]]
 id = "detect.is-tablet.overrides"
 upstream = "isTablet($userAgent = null, $httpHeaders = null)"
 status = "diverged"
-reason = "The optional arguments replace what the shared instance holds, for every later caller. Build a new detector with from_user_agent() or from_headers() instead."
+reason = "The User-Agent argument counts for that call only, the header argument is ignored, and the instance does not change. Build a detector with from_user_agent(), from_headers() or from_headers_and_user_agent() and call is_tablet() on it."
 
 [[ability]]
 id = "detect.magic-is"

@@ -8,7 +8,7 @@ Add the crate with its `laravel` feature, and oxblade's Blade provider before th
 
 ```toml
 [dependencies]
-oxblade-laravel = "0.3"
+oxblade-laravel = "0.5"
 oxblade-mobile-detect = { git = "https://github.com/bowerbird-si/oxblade-mobile-detect", features = ["laravel"] }
 ```
 
@@ -51,7 +51,7 @@ async fn index(request: Request) -> String {
 }
 ```
 
-`laravel::mobile_detect()` returns the request's detector, or the empty one outside a request. It is the equivalent of PHP's `app('mobile-detect')` and of the `MobileDetect` facade.
+`laravel::mobile_detect()` returns a copy of the request's detector, or of the empty one outside a request. It is the equivalent of PHP's `app('mobile-detect')` and of the `MobileDetect` facade; nothing is bound in the container under that name.
 
 ## Without the middleware
 
@@ -68,7 +68,7 @@ Application::configure()
 
 The directives choose a branch from more than the User-Agent: `Accept`, the fallback User-Agent headers, the WAP headers, `Ua-Cpu` and CloudFront's viewer headers all change the verdict. A page that uses them must not be cached by URL alone for everyone, and `Vary: User-Agent` is not enough. Key the cache by every verdict the page uses, or do not share the page.
 
-`CloudFront-Is-Mobile-Viewer` and `CloudFront-Is-Tablet-Viewer` are trusted as any header is. They only matter when the request has no User-Agent.
+`CloudFront-Is-Mobile-Viewer` and `CloudFront-Is-Tablet-Viewer` are trusted as any header is. They count only when the prepared User-Agent is `Amazon CloudFront`: when the request has no User-Agent and a `CloudFront-*` header reached the origin, or when a client sends that User-Agent itself.
 
 ## The checker
 

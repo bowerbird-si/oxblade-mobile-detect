@@ -16,7 +16,7 @@ use ::laravel::http::Json;
 use ::laravel::http::Request;
 use ::laravel::testing::{MakesConsoleRequests, MakesHttpRequests};
 use ::laravel::view::view;
-use common::{cases, cases_file, outputs, page, text};
+use common::{cases_file, page, text};
 use oxblade_laravel::{BladeEngine, BladeServiceProvider, try_register_blade_extensions};
 use oxblade_mobile_detect::MobileDetect;
 use oxblade_mobile_detect::laravel::{self, AddMobileDetectToRequest, MobileDetectServiceProvider};
@@ -31,11 +31,9 @@ fn device(id: &str) -> String {
 
 /// Every directive case with PHP's HTML for it: `(id, case, html)`.
 fn directive_cases() -> Vec<(String, Value, String)> {
-    let html = outputs("directives");
-    cases("directives")
+    common::paired("directives")
         .into_iter()
-        .enumerate()
-        .map(|(at, (id, case))| (id, case, text(&html[at].1["html"])))
+        .map(|(id, case, out)| (id, case, text(&out["html"])))
         .collect()
 }
 

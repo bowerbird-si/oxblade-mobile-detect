@@ -7,7 +7,7 @@ mod common;
 
 use std::sync::Arc;
 
-use common::{cases, cases_file, outputs, page, text, views};
+use common::{cases, cases_file, page, paired, text, views};
 use oxblade::{engine::Environment, error::Error, loader::MemoryLoader};
 use oxblade_mobile_detect::{MobileDetect, blade};
 use serde_json::{Value, json};
@@ -29,13 +29,10 @@ fn render(views: Vec<(String, String)>, page: &str, user_agent: &str, data: &Val
 
 #[test]
 fn directives_render_laravels_html() {
-    let outputs = outputs("directives");
-    let cases = cases("directives");
-    assert_eq!(outputs.len(), 159);
-    for ((id, out), (_, case)) in outputs.iter().zip(&cases) {
+    for (id, case, out) in paired("directives") {
         let html = render(
-            views(case),
-            &page(case),
+            views(&case),
+            &page(&case),
             &device(&text(&case["device"])),
             case.get("data").unwrap_or(&json!({})),
         );

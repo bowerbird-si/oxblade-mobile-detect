@@ -8,7 +8,7 @@ Until the first release, point Cargo at the repository:
 
 ```toml
 [dependencies]
-oxblade = "0.3"
+oxblade = "0.5"
 oxblade-mobile-detect = { git = "https://github.com/bowerbird-si/oxblade-mobile-detect" }
 serde_json = "1"
 ```

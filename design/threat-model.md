@@ -18,16 +18,21 @@ Templates, registrations and configuration are application code and are trusted.
 
 ## What the package does with them
 
-1. The middleware (`AddMobileDetectToRequest`) copies the recognised headers once into a `MobileDetect`.
-   It keeps the prepared User-Agent, at most 500 bytes, and four booleans. Other headers are skipped
-   after their names are compared against a fixed list.
+1. The middleware (`AddMobileDetectToRequest`) reads the recognised headers into a `MobileDetect`.
+   It keeps the prepared User-Agent, at most 500 bytes, and four booleans. While it reads, it holds at
+   most 500 bytes from the start of each User-Agent header value and 500 from the value's first byte
+   that is not whitespace: 8 KB of scratch, dropped when the detector is built (`Kept`,
+   `UserAgentJoin`). `Accept` and `Ua-Cpu` are examined as they arrive and nothing of them is kept.
+   Other headers are skipped after their names are compared against a fixed list.
 2. One detector lives in a task-local for the rest of the request's task. Nothing is written to Laravel's
    `Context` (queued jobs copy it), to logs, to sessions or to error messages. `Debug` prints the length
    of the User-Agent, never its bytes.
 3. `isMobile()` and `isTablet()` are computed once per detector and remembered (`OnceLock`).
 4. Rules run with the Rust `regex` crate on bytes. It has no backreferences and no look-around, and its
-   time is linear in the input. The six PCRE lookaheads were translated into five predicates that make a
-   fixed number of linear scans over the input.
+   matching time is linear in the length of the input: the crate visits no state twice for the same
+   starting position, and the bounded backtracker it may use is capped. The six PCRE lookaheads were
+   translated into five predicates that make a fixed number of linear scans over the input, and one
+   rewritten pattern.
 5. The verdict selects a branch of a template. The package itself never writes header text to the
    response.
 
@@ -35,25 +40,27 @@ Templates, registrations and configuration are application code and are trusted.
 
 | Input | Bound | Where |
 | --- | --- | --- |
-| User-Agent | 500 bytes, as PHP | `prepare()` |
-| Rules per verdict | 193 regexes, short-circuit on the first match; worst case about 96 000 byte steps | `engine.rs` |
-| `Accept`, `Ua-Cpu` | scanned whole: one substring search each, bounded by the HTTP server's header size limit | `from_headers` |
-| Header names | compared in a 32-byte stack buffer; longer names are ignored | `header()` |
-| Duplicate headers | the last value wins; no list grows with the input | `from_headers` |
-| Memory | one detector of at most about 520 bytes per request; no cache keyed by input | `laravel.rs` |
+| User-Agent | 500 bytes, as PHP; the vector that holds it has that capacity and no more | `prepared()`, `UserAgentJoin::finish()` |
+| Rules per verdict | 193 rules, short-circuit on the first match; each match is linear in the 500 bytes (the `regex` crate's guarantee), and each predicate is a fixed number of linear scans | `engine.rs` |
+| `Accept`, `Ua-Cpu` | examined as they arrive, nothing kept: up to four substring searches of `Accept` (one per marker) and one of `Ua-Cpu`, each linear in the header's length times its marker's (at most 27 bytes), so bounded by the HTTP server's header size limit | `from_headers()`, `contains()` |
+| User-Agent header values | 8 KB of scratch while the headers are read, whatever their length; linear scans to find the first byte that is not whitespace | `Kept::new()` |
+| Header names | compared in a 32-byte stack buffer; a longer name counts only when its first 11 bytes are `CloudFront-` | `header()` |
+| Duplicate headers | the last value wins; no list grows with the input | `from_headers()` |
+| Memory | one detector of at most 500 bytes of User-Agent and four booleans per request; no cache keyed by input | `detect.rs`, `laravel.rs` |
 
 ## Attacks and what stops them
 
 | Threat | Result |
 | --- | --- |
-| A User-Agent crafted to make a regex backtrack for ever | Not possible: the engine never backtracks; every predicate is a fixed number of linear scans. |
+| A User-Agent crafted to make a regex backtrack for ever | Not possible: the engine's matching time is linear in the input, and every predicate is a fixed number of linear scans. |
 | Invalid bytes, NUL, control characters, a cut that splits a UTF-8 character | Handled as bytes; no panic, no repair. The fuzz target and the `headers` fixtures cover them. |
 | Thousands of headers, or one repeated | Each costs one name comparison; duplicates replace their predecessor. |
 | A client that claims to be a phone, or sends `CloudFront-Is-Mobile-Viewer: true` straight to the origin | Accepted: detection is presentation logic. It is never an authorization decision, and the docs say so. |
 | A shared cache that stores one device's page for everyone | Not caused by the package. The docs tell applications to key their cache by the verdicts a page uses, or not to share the page; `Vary: User-Agent` is not enough because other headers change the verdict. |
-| A rule table that fails to compile | Every verdict is `false` (not mobile), so a page still renders; `every_rule_compiles` fails first in CI. |
+| A rule table that fails to compile | The rules answer `false`, so `is()` never matches and a page still renders. `checkHttpHeadersForMobile()` and the CloudFront viewer flags still count, as they do not use the rules. `every_rule_compiles` fails first in CI. |
 | A registration that collides with another package's block directive | Boot fails with oxblade's error (`try_register_blade_extensions`); nothing fails at request time. |
 | Work spawned outside the request's task, queued jobs, commands | See the empty detector: not mobile, as PHP outside a request. |
+| A handler that keeps the copy `mobile_detect()` returns | It holds that request's User-Agent, 500 bytes at most, for as long as the handler holds it. Application code decides; the middleware's own detector is dropped with the request's task. |
 
 ## Out of scope
 

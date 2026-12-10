@@ -18,7 +18,7 @@ The layout, `resources/views/layout.blade.html`:
     <title>@yield('title')</title>
 </head>
 <body>
-<main class="@mobile narrow @elsemobile wide @endmobile">
+<main class="@handheld narrow @elsehandheld wide @endhandheld">
 @yield('content')
 </main>
 </body>
@@ -35,11 +35,11 @@ The page, `resources/views/home.blade.html`:
 @section('content')
     <h1>Bird sightings</h1>
     <ul>
-    @handheld
+    @mobile
         <li>Nearest five today</li>
-    @elsehandheld
+    @elsemobile
         <li>This week's list</li>
-    @endhandheld
+    @endmobile
     </ul>
 @stop
 ```
@@ -55,11 +55,11 @@ With an iPhone's User-Agent the page contains:
 </main>
 ```
 
-With a laptop's User-Agent it has `<main class=" wide ">` and the line `This week's list`.
+With a laptop's User-Agent it has `<main class=" wide ">` and the line `This week's list`. With an iPad's it has the narrow column and that line: a tablet is handheld, and not a phone.
 
-How it works: `@mobile` is true for tablets too, and `@handheld` only for phones. Pick the column width with `@mobile` and the phone-only content with `@handheld`.
+How it works: `@handheld` is true for every mobile device, a tablet included, and `@mobile` only for a phone. Pick the column width with `@handheld` and the phone-only content with `@mobile`.
 
-The spaces in `class=" narrow "` are the spaces around the tags on that line, and the indentation of the list follows Blade's rule that a tag takes the newline after it and keeps the spaces before it. Both are the HTML Laravel renders for the same template.
+The spaces in `class=" narrow "` are the spaces around the tags on that line, and the indentation of the list follows Blade's rule that a tag takes the newline after it and keeps the spaces before it. The fixtures `layout-iphone`, `layout-ipad` and `layout-desktop` hold the same HTML from Laravel.
 
 ## A store link per operating system
 

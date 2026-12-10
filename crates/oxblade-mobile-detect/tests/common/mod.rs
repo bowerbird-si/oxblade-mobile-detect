@@ -48,6 +48,30 @@ pub fn fixture(group: &str) -> Value {
     read(root().join(format!("conformance/fixtures/{group}.json")))
 }
 
+/// Every case of a group with PHP's output for it, as `(id, case, out)`. The two are checked to line
+/// up: a test fails here when an output has no case, or comes in another order. For `soups`, whose
+/// inputs the generator builds, the case is the fixture's own.
+pub fn paired(group: &str) -> Vec<(String, Value, Value)> {
+    let cases = if group == "soups" {
+        fixture("soups")["cases"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .map(|case| (text(&case["id"]), case.clone()))
+            .collect()
+    } else {
+        cases(group)
+    };
+    let outputs = outputs(group);
+    assert_eq!(outputs.len(), cases.len(), "{group}: as many outputs as cases");
+    let mut paired = Vec::with_capacity(cases.len());
+    for ((out_id, out), (case_id, case)) in outputs.into_iter().zip(cases) {
+        assert_eq!(out_id, case_id, "{group}: the fixture and the case disagree");
+        paired.push((case_id, case, out));
+    }
+    paired
+}
+
 pub fn text(value: &Value) -> String {
     value.as_str().unwrap_or_default().to_owned()
 }

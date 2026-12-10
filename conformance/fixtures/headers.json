@@ -624,6 +624,51 @@
                 "check_http_headers_for_mobile": false,
                 "user_agent_hex": null
             }
+        },
+        {
+            "id": "cloudfront-long-name-only",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "check_http_headers_for_mobile": false,
+                "user_agent_hex": "416d617a6f6e20436c6f756446726f6e74"
+            }
+        },
+        {
+            "id": "explicit-ua-with-wap-profile",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "check_http_headers_for_mobile": true,
+                "user_agent_hex": "4465736b746f70"
+            }
+        },
+        {
+            "id": "explicit-ua-with-cloudfront-tablet-viewer",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "check_http_headers_for_mobile": false,
+                "user_agent_hex": "4465736b746f70"
+            }
+        },
+        {
+            "id": "explicit-ua-zero-keeps-the-header",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "check_http_headers_for_mobile": false,
+                "user_agent_hex": "4d6f7a696c6c612f352e3020286950686f6e653b20435055206950686f6e65204f532031375f35206c696b65204d6163204f53205829204170706c655765624b69742f3630352e312e313520284b48544d4c2c206c696b65204765636b6f292056657273696f6e2f31372e35204d6f62696c652f313545313438205361666172692f3630342e31"
+            }
+        },
+        {
+            "id": "explicit-ua-with-accept",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "check_http_headers_for_mobile": false,
+                "user_agent_hex": "4465736b746f70"
+            }
         }
     ]
 }

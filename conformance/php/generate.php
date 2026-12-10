@@ -94,9 +94,16 @@ if ($unwitnessed !== []) {
 /** The detector a UA case or a headers case describes. */
 function detector(array $case): MobileDetect
 {
-    if (isset($case['ua'])) {
-        return new MobileDetect([], $case['ua']);
+    if (isset($case['headers'])) {
+        // With an explicit User-Agent, the two-argument constructor: the value wins over the headers'.
+        return new MobileDetect(server_keys($case), $case['ua'] ?? null);
     }
+    return new MobileDetect([], $case['ua']);
+}
+
+/** The headers of a case as a request gives them to PHP: `HTTP_` keys, uppercased, `-` as `_`. */
+function server_keys(array $case): array
+{
     $server = [];
     foreach ($case['headers'] as $name => $value) {
         $key = 'HTTP_' . strtoupper(str_replace('-', '_', $name));
@@ -108,7 +115,7 @@ function detector(array $case): MobileDetect
             unset($_SERVER[$key]);
         }
     }
-    return new MobileDetect($server);
+    return $server;
 }
 
 /**
@@ -184,6 +191,7 @@ function library(): array
         'version' => Mobile_Detect::VERSION,
         'ua_http_headers' => array_values($detect->getUaHttpHeaders()),
         'mobile_headers' => $detect->getMobileHeaders(),
+        'mobile_headers_order' => array_keys($detect->getMobileHeaders()),
         'directive_tags' => $tags,
     ];
 }

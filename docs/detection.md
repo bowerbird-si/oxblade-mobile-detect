@@ -17,7 +17,22 @@ let detect = MobileDetect::from_headers([
 ]);
 ```
 
-A detector is immutable. `is_mobile()` and `is_tablet()` are computed the first time they are asked for and then remembered, so a detector that serves a whole request runs its rules once.
+A detector is immutable and small: it keeps the prepared User-Agent, at most 500 bytes, and four booleans, whatever the size of the headers. `is_mobile()` and `is_tablet()` are computed the first time they are asked for and then remembered, so a detector that serves a whole request runs its rules once.
+
+When PHP's two-argument constructor is what you have, `MobileDetect::from_headers_and_user_agent(headers, user_agent)` lets the value win over the headers' User-Agent, unless it is empty or `"0"`. The headers still count for `check_http_headers_for_mobile()`:
+
+```rust
+let detect = MobileDetect::from_headers_and_user_agent(
+    [
+        ("User-Agent", &b"Mozilla/5.0 (Windows NT 10.0; Win64; x64)"[..]),
+        ("X-Wap-Profile", &b""[..]),
+    ],
+    &b"Mozilla/5.0 (iPad; CPU OS 16_6 like Mac OS X)"[..],
+);
+
+assert!(detect.is_tablet());
+assert!(detect.check_http_headers_for_mobile());
+```
 
 ## What is read
 
@@ -57,12 +72,12 @@ Mobile Detect holds 193 rules in five groups: 29 phones, 119 tablets, 16 operati
 
 ## Where the rules come from
 
-The tables in `src/detect/rules.rs` are generated from Mobile Detect 2.8.47 (commit `28e9045`) by `scripts/dump-rules.php` and `scripts/translate-rules.py`. Each pattern is the PHP pattern prefixed with `(?is-u)`: case-insensitive, `.` also matches a newline, and classes such as `\w` and `\b` mean ASCII, which is how PHP runs them. Six patterns with a look-ahead are five short functions in `src/detect/engine.rs` and one rewritten pattern. The regex engine has no backtracking, so the work for a User-Agent is bounded by its 500 bytes.
+The tables in `src/detect/rules.rs` are generated from Mobile Detect 2.8.47 (commit `28e9045`) by `scripts/dump-rules.php` and `scripts/translate-rules.py`. Each pattern is the PHP pattern prefixed with `(?is-u)`: case-insensitive, `.` also matches a newline, and classes such as `\w` and `\b` mean ASCII, which is how PHP runs them. Six patterns with a look-ahead are five short functions in `src/detect/engine.rs` and one rewritten pattern. The regex engine's matching time is linear in the length of its input, so the work for a User-Agent is bounded by its 500 bytes.
 
 After a re-pin of Mobile Detect, run both scripts and commit the result. A unit test compiles every rule.
 
 ## How good is the detection
 
-It is whatever Mobile Detect 2.8.47 says. The port was compared with PHP on Mobile Detect's own list of 1 651 user agents and on 100 000 generated strings, rule by rule, without a difference; the committed fixtures keep a positive witness for each of the 193 rules. A device the rules do not know is treated as a desktop, and an iPad with "Request Desktop Website" turned on sends a desktop User-Agent and is detected as one.
+It is whatever Mobile Detect 2.8.47 says. The committed fixtures keep a positive witness for each of the 193 rules, and the port answers as PHP on all 951 of them. A device the rules do not know is treated as a desktop, and an iPad with "Request Desktop Website" turned on sends a desktop User-Agent and is detected as one.
 
 Detection is presentation logic. A client can send any User-Agent, so never use it to decide what a user may do.

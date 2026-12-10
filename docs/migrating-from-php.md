@@ -25,6 +25,7 @@ The 24 tags keep their names and meaning, in `.blade.html` views rendered by oxb
 | `MobileDetect::isTablet()` in a template | `mobile_detect::is_tablet()` |
 | `MobileDetect::is('AndroidOS')` in a template | `mobile_detect::is("AndroidOS")` |
 | `app('mobile-detect')` | `oxblade_mobile_detect::laravel::mobile_detect()` |
+| `MobileDetect::getFacadeAccessor()`, the binding name `mobile-detect` | none: `mobile_detect()` is a function that returns a copy, not a container binding |
 | `new Detection\MobileDetect` | `MobileDetect::from_headers([…])`, or `MobileDetect::from_request(&request)` |
 | `config/app.php`: `MobileDetectServiceProvider` | `providers.add(oxblade_mobile_detect::laravel::MobileDetectServiceProvider::new())` |
 
@@ -33,6 +34,7 @@ The 24 tags keep their names and meaning, in `.blade.html` views rendered by oxb
 | PHP | Rust |
 | --- | --- |
 | `new MobileDetect([], $userAgent)` | `MobileDetect::from_user_agent($userAgent)` |
+| `new MobileDetect($headers, $userAgent)` | `MobileDetect::from_headers_and_user_agent(headers, userAgent)`: the value wins over the headers' User-Agent |
 | `isMobile()` | `is_mobile()` |
 | `isTablet()` | `is_tablet()` |
 | `is($key)` | `is(key)`: the same rule keys, in any letter case |

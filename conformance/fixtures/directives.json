@@ -986,13 +986,19 @@
             }
         },
         {
-            "id": "attribute-mobile-iphone",
+            "id": "attribute-handheld-iphone",
             "out": {
                 "html": "<main class=\" narrow \">\n</main>\n"
             }
         },
         {
-            "id": "attribute-mobile-desktop",
+            "id": "attribute-handheld-ipad",
+            "out": {
+                "html": "<main class=\" narrow \">\n</main>\n"
+            }
+        },
+        {
+            "id": "attribute-handheld-desktop",
             "out": {
                 "html": "<main class=\" wide \">\n</main>\n"
             }
@@ -1031,6 +1037,12 @@
             "id": "layout-iphone",
             "out": {
                 "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Bird sightings</title>\n</head>\n<body>\n<main class=\" narrow \">\n    <h1>Bird sightings</h1>\n    <ul>\n            <li>Nearest five today</li>\n        </ul>\n</main>\n</body>\n</html>\n"
+            }
+        },
+        {
+            "id": "layout-ipad",
+            "out": {
+                "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Bird sightings</title>\n</head>\n<body>\n<main class=\" narrow \">\n    <h1>Bird sightings</h1>\n    <ul>\n            <li>This week's list</li>\n        </ul>\n</main>\n</body>\n</html>\n"
             }
         },
         {

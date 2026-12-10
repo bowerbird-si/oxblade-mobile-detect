@@ -13,7 +13,10 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
   `@else…` and `@end…` tag. `@android` never matches, as in PHP.
 - The helpers `mobile_detect::is_mobile()`, `mobile_detect::is_tablet()` and `mobile_detect::is(key)` for
   templates.
-- `MobileDetect`: the detection of Mobile Detect 2.8.47 in Rust, with `isMobile()`, `isTablet()`, `is($key)`
-  and the header logic. The 193 rules run as byte regexes without backtracking.
-- `MobileDetectServiceProvider` and its middleware for Laravel for Rust, and `mobile_detect()` for handlers.
-- 944 fixtures that PHP generated in a pinned image, and a fuzz target with a corpus.
+- `MobileDetect`: the detection of Mobile Detect 2.8.47 in Rust, built with `from_user_agent()`,
+  `from_headers()` or `from_headers_and_user_agent()`, and answering `is_mobile()`, `is_tablet()`,
+  `is(key)`, `user_agent()` and `check_http_headers_for_mobile()`. The 193 rules run as byte regexes
+  and five small functions, in time linear in the input.
+- `MobileDetectServiceProvider` and its middleware for Laravel for Rust, and `mobile_detect()` for
+  handlers.
+- 951 fixtures that PHP generated in a pinned image, and a fuzz target with a corpus.

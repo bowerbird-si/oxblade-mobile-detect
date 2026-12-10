@@ -4,7 +4,7 @@
 
 mod common;
 
-use common::{cases, fixture, header_value, headers, http_name, outputs, text};
+use common::{cases, fixture, header_value, headers, http_name, outputs, paired, text};
 use oxblade_mobile_detect::{BladeDirective, MOBILE_HEADERS, MobileDetect, SCRIPT_VERSION, UA_HEADERS};
 use serde_json::Value;
 
@@ -66,73 +66,66 @@ fn assert_verdicts(id: &str, detect: &MobileDetect, out: &Value) {
 
 #[test]
 fn user_agents_match_php() {
-    let outputs = outputs("user-agents");
-    let cases = cases("user-agents");
-    assert_eq!(outputs.len(), cases.len());
-    for ((id, out), (_, case)) in outputs.iter().zip(&cases) {
-        assert_verdicts(id, &MobileDetect::from_user_agent(text(&case["ua"])), out);
+    for (id, case, out) in paired("user-agents") {
+        assert_verdicts(&id, &MobileDetect::from_user_agent(text(&case["ua"])), &out);
     }
 }
 
 #[test]
 fn synthetic_witnesses_match_php() {
-    let outputs = outputs("synthetic");
-    let cases = cases("synthetic");
-    for ((id, out), (_, case)) in outputs.iter().zip(&cases) {
+    for (id, case, out) in paired("synthetic") {
         let detect = MobileDetect::from_user_agent(text(&case["ua"]));
-        assert_verdicts(id, &detect, out);
-        assert!(
-            detect.is(&text(&case["rule"])),
-            "{id}: witnesses {}",
-            text(&case["rule"])
-        );
+        assert_verdicts(&id, &detect, &out);
+        let rule = text(&case["rule"]);
+        assert!(detect.is(&rule), "{id}: witnesses {rule}");
     }
 }
 
 #[test]
 fn soups_match_php() {
-    for (id, out) in outputs("soups") {
-        let ua = fixture("soups")["cases"]
-            .as_array()
-            .into_iter()
-            .flatten()
-            .find(|case| text(&case["id"]) == id)
-            .map(|case| text(&case["ua"]))
-            .expect("the soup is in the fixture");
-        assert_verdicts(&id, &MobileDetect::from_user_agent(ua), &out);
+    for (id, case, out) in paired("soups") {
+        assert_verdicts(&id, &MobileDetect::from_user_agent(text(&case["ua"])), &out);
     }
 }
 
 #[test]
 fn every_rule_has_a_positive_witness() {
-    let mut seen = std::collections::BTreeSet::new();
-    let mut check = |ua: &str| {
-        for rule in MobileDetect::from_user_agent(ua).matching_rules() {
-            seen.insert(rule);
-        }
-    };
-    for group in ["user-agents", "synthetic"] {
-        for (_, case) in cases(group) {
-            check(&text(&case["ua"]));
+    // The first User-Agent that shows each rule.
+    let mut witnesses: std::collections::BTreeMap<&'static str, String> = Default::default();
+    for group in ["user-agents", "synthetic", "soups"] {
+        for (_, case, _) in paired(group) {
+            let detect = MobileDetect::from_user_agent(text(&case["ua"]));
+            for rule in detect.matching_rules() {
+                witnesses.entry(rule).or_insert_with(|| text(&case["ua"]));
+            }
         }
     }
-    for case in fixture("soups")["cases"].as_array().into_iter().flatten() {
-        check(&text(&case["ua"]));
+    assert_eq!(
+        witnesses.len(),
+        193,
+        "unwitnessed rules are missing from this count"
+    );
+    // `is()` answers for each rule what its witness shows.
+    for (rule, user_agent) in &witnesses {
+        assert!(MobileDetect::from_user_agent(user_agent).is(rule), "{rule}");
     }
-    assert_eq!(seen.len(), 193, "unwitnessed rules are missing from this count");
 }
 
 #[test]
 fn headers_match_php() {
-    let outputs = outputs("headers");
-    let cases = cases("headers");
-    for ((id, out), (_, case)) in outputs.iter().zip(&cases) {
-        let pairs = headers(case);
-        let detect = MobileDetect::from_headers(
+    for (id, case, out) in paired("headers") {
+        let pairs = headers(&case);
+        let all = || {
             pairs
                 .iter()
-                .map(|(name, value)| (name.as_str(), value.as_slice())),
-        );
+                .map(|(name, value)| (name.as_str(), value.as_slice()))
+        };
+        // A case may carry an explicit User-Agent: the two-argument constructor, where the value
+        // wins over the headers'.
+        let detect = match case["ua"].as_str() {
+            Some(user_agent) => MobileDetect::from_headers_and_user_agent(all(), user_agent),
+            None => MobileDetect::from_headers(all()),
+        };
         assert_eq!(
             detect.is_mobile(),
             out["mobile"].as_bool().expect("mobile"),
@@ -210,18 +203,33 @@ fn library_facts_match_php() {
     for (php, ours) in php.iter().zip(UA_HEADERS) {
         assert!(php.eq_ignore_ascii_case(ours), "{php} vs {ours}");
     }
+    // The order comes from the list of keys the generator wrote: a JSON object's order is not a contract.
+    let order: Vec<String> = out["mobile_headers_order"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|key| http_name(key.as_str().expect("key")))
+        .collect();
+    for (php, ours) in order.iter().zip(MOBILE_HEADERS) {
+        assert!(php.eq_ignore_ascii_case(ours.name), "{php} vs {}", ours.name);
+    }
     let mobile = out["mobile_headers"].as_object().expect("mobile headers");
+    assert_eq!(order.len(), MOBILE_HEADERS.len());
     assert_eq!(mobile.len(), MOBILE_HEADERS.len());
-    for ((php, expected), ours) in mobile.iter().zip(MOBILE_HEADERS) {
-        assert!(
-            http_name(php).eq_ignore_ascii_case(ours.name),
-            "{php} vs {}",
-            ours.name
-        );
+    for ours in MOBILE_HEADERS {
+        let (_, expected) = mobile
+            .iter()
+            .find(|(key, _)| http_name(key).eq_ignore_ascii_case(ours.name))
+            .expect("PHP lists the header");
         let contains: Option<Vec<&str>> = expected["matches"]
             .as_array()
             .map(|marks| marks.iter().map(|mark| mark.as_str().expect("mark")).collect());
-        assert_eq!(contains, ours.contains.map(|marks| marks.to_vec()), "{php}");
+        assert_eq!(
+            contains,
+            ours.contains.map(|marks| marks.to_vec()),
+            "{}",
+            ours.name
+        );
     }
 }
 
