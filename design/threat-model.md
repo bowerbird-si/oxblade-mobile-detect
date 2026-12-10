@@ -21,10 +21,10 @@ Templates, registrations and configuration are application code and are trusted.
 1. The middleware (`AddMobileDetectToRequest`) reads the recognised headers into a `MobileDetect`.
    It keeps the prepared User-Agent, at most 500 bytes, and three header facts. While it reads, it
    holds at most 500 bytes from the start of each User-Agent header value and 500 from the value's
-   first byte that is not whitespace: 8,000 bytes of scratch for eight populated slots, and 9,000
-   for a moment when a later value replaces a full slot (`Kept`, `UserAgentJoin`). `Accept` and
-   `Ua-Cpu` are examined as they arrive and nothing of them is kept.
-   Other headers are skipped after their names are compared against a fixed list.
+   first byte that is not whitespace: 8,000 bytes of scratch for eight populated slots, 9,000 for a
+   moment when a later value replaces a full slot, and 9,500 while the join builds its 500-byte result
+   beside them (`Kept`, `UserAgentJoin`). `Accept` and `Ua-Cpu` are examined as they arrive and nothing
+   of them is kept. Other headers are skipped after their names are compared against a fixed list.
 2. One detector lives in a task-local for the rest of the request's task. Nothing is written to Laravel's
    `Context` (queued jobs copy it), to logs, to sessions or to error messages. `Debug` prints the length
    of the User-Agent, never its bytes.
@@ -44,7 +44,7 @@ Templates, registrations and configuration are application code and are trusted.
 | User-Agent | 500 bytes, as PHP; the vector that holds it has that capacity and no more | `prepared()`, `UserAgentJoin::finish()` |
 | Rules per verdict | 193 rules, short-circuit on the first match; each match is linear in the 500 bytes (the `regex` crate's guarantee), and each predicate is a fixed number of linear scans | `engine.rs` |
 | `Accept`, `Ua-Cpu` | examined as they arrive, nothing kept: up to four substring searches of `Accept` (one per marker) and one of `Ua-Cpu`, each linear in the header's length times its marker's (at most 29 bytes), so bounded by the HTTP server's header size limit | `from_headers()`, `contains()` |
-| User-Agent header values | 8,000 bytes of scratch for eight populated slots and 9,000 for a moment while a value replaces a full slot's, whatever their length; linear scans to find the first byte that is not whitespace | `Kept::new()` |
+| User-Agent header values | at most 9,500 bytes of scratch while the headers are read, whatever their length: 8,000 for eight populated slots, 1,000 more for a moment while a value replaces a full slot's, 500 for the result; linear scans to find the first byte that is not whitespace | `Kept::new()`, `UserAgentJoin::finish()` |
 | Header names | compared in a 32-byte stack buffer; a longer name counts only when its first 11 bytes are `CloudFront-` | `header()` |
 | Duplicate headers | the last value wins; no list grows with the input | `from_headers()` |
 | Memory | one detector of at most 500 bytes of User-Agent, three header facts and two cached verdicts per request; no cache keyed by input | `detect.rs`, `laravel.rs` |
