@@ -10,6 +10,8 @@ Cause: Blade skips a tag at that position, but it does not leave it alone. Blade
 
 Fix: put a space, a line break or a bracket before every tag.
 
+Inside a quoted echo the two engines differ: oxblade keeps `{{ \"z @endhandheld\" }}` as written, where Laravel replaces the tag's text with the block's end. The README's "Differences from PHP" has the case.
+
 ## A template does not compile: "expected an expression"
 
 Symptom: rendering fails with oxblade's `Syntax` error, `expected an expression`, at a tag such as `@tablet($x ? 'y' : 'z')`.

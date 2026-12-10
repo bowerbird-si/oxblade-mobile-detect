@@ -15,8 +15,11 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
   templates.
 - `MobileDetect`: the detection of Mobile Detect 2.8.47 in Rust, built with `from_user_agent()`,
   `from_headers()` or `from_headers_and_user_agent()`, and answering `is_mobile()`, `is_tablet()`,
-  `is(key)`, `user_agent()` and `check_http_headers_for_mobile()`. The 193 rules run as byte regexes
-  and five small functions, in time linear in the input.
+  `is(key)`, `user_agent()`, `matching_rules()`, `check_http_headers_for_mobile()`, the header lists
+  `UA_HEADERS` and `MOBILE_HEADERS`, and `SCRIPT_VERSION`. The 193 rules run as byte regexes and
+  five small functions, in time linear in the input.
 - `MobileDetectServiceProvider` and its middleware for Laravel for Rust, and `mobile_detect()` for
   handlers.
-- 951 fixtures that PHP generated in a pinned image, and a fuzz target with a corpus.
+- 952 fixtures that PHP generated in a pinned image, and a fuzz target with a corpus. Seven of the
+  fixtures record intended differences from PHP; the
+  [migration guide](docs/migrating-from-php.md) lists each one.

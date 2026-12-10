@@ -17,7 +17,7 @@ Every family has an opening tag, an alternating tag and a closing tag:
 | `@android` | `@elseandroid` | `@endandroid` | never: see below |
 | `@ios` | `@elseios` | `@endios` | the rule `iOS` matches: iPhone, iPod, iPad |
 
-A tablet counts as mobile and as a tablet at the same time. So an iPad takes the first branch of `@handheld` and of `@tablet`, and the second branch of `@mobile`.
+`@handheld` is `isMobile()`. By the rules a tablet counts as mobile too, so an iPad takes the first branch of `@handheld` and of `@tablet`, and the second branch of `@mobile`. The two verdicts are independent: with only `CloudFront-Is-Tablet-Viewer: true` and no User-Agent, the device is a tablet and not mobile, so `@tablet` and `@notmobile` render their first branch and `@handheld` its second.
 
 ## Writing a block
 

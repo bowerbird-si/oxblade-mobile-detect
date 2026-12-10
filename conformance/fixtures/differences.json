@@ -133,6 +133,12 @@
             "out": {
                 "html": "A\n"
             }
+        },
+        {
+            "id": "closing-tag-inside-echo",
+            "out": {
+                "html": "x z &lt;?php endif; ?&gt;\n"
+            }
         }
     ]
 }

@@ -171,9 +171,7 @@ fn a_header_name_is_matched_without_regard_to_case_or_separator() {
 
 #[test]
 fn is_keys_match_php() {
-    let outputs = outputs("is");
-    let cases = cases("is");
-    for ((id, out), (_, case)) in outputs.iter().zip(&cases) {
+    for (id, case, out) in paired("is") {
         let detect = MobileDetect::from_user_agent(text(&case["ua"]));
         let answers = out["is"].as_object().expect("answers");
         for key in case["keys"].as_array().into_iter().flatten() {

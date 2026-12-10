@@ -26,7 +26,7 @@ outputs = ["conformance/fixtures"]
 
 [fixtures]
 # One `id` per entry across the eight files in conformance/fixtures. See conformance/README.md.
-count = 951
+count = 952
 source = "self"
 
 [parity]
@@ -387,6 +387,12 @@ status = "diverged"
 reason = "PHP drops whatever follows a tag. oxblade reads the argument's source: an expression oxblade cannot parse (PHP syntax such as array('a' => 1) or a ternary) is a compile error, where PHP renders the tag. Every argument oxblade can read is ignored, as in PHP."
 
 [[ability]]
+id = "blade.tag-inside-echo"
+upstream = "Blade replaces each tag it scans at the first place the tag's text occurs, inside a quoted `{{ … }}` echo too"
+status = "diverged"
+reason = "oxblade keeps a quoted echo as written. With `x @desktop`, then `{{ \"z @enddesktop\" }}`, then a real `@enddesktop`, Laravel compiles the tag inside the echo into the block's endif and prints it escaped; the port keeps `z @enddesktop` as text. conformance/cases/differences.json#closing-tag-inside-echo holds both outputs. bowerbird-si/oxblade#174 has the minimal case."
+
+[[ability]]
 id = "provider.explicit"
 upstream = "MobileDetectServiceProvider in config/app.php: the `mobile-detect` singleton and the 24 Blade::directive calls"
 status = "covered"
@@ -402,7 +408,7 @@ tests = [
 id = "provider.discovery"
 upstream = "extra.laravel.providers: Composer discovers the provider"
 status = "diverged"
-reason = "Laravel for Rust has no package discovery. The application registers MobileDetectServiceProvider in with_providers, after oxblade_laravel::BladeServiceProvider."
+reason = "Laravel for Rust has no package discovery. The application registers MobileDetectServiceProvider in with_providers, before or after oxblade_laravel::BladeServiceProvider."
 
 [[ability]]
 id = "binding.mobile-detect"
@@ -630,7 +636,7 @@ reason = "The rule tables are private, and their patterns are Rust regexes rathe
 id = "detect.match"
 upstream = "match($regex, $userAgent = null)"
 status = "diverged"
-reason = "Running an arbitrary PCRE pattern is not ported: the port's engine has no backtracking and takes no pattern from callers."
+reason = "Running an arbitrary PCRE pattern is not ported: the port takes no pattern from callers, and its own rules match in time linear in the input."
 
 [[ability]]
 id = "detect.get-matching-regex"

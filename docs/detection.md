@@ -34,6 +34,8 @@ assert!(detect.is_tablet());
 assert!(detect.check_http_headers_for_mobile());
 ```
 
+PHP's constructor reads `$_SERVER` when it gets no headers. The port takes the headers itself: these constructors with what the request carried, or `MobileDetect::from_request(&request)` with a Laravel for Rust request.
+
 ## What is read
 
 PHP's `new MobileDetect` reads the request's headers the same way:
@@ -78,6 +80,6 @@ After a re-pin of Mobile Detect, run both scripts and commit the result. A unit 
 
 ## How good is the detection
 
-It is whatever Mobile Detect 2.8.47 says. The committed fixtures keep a positive witness for each of the 193 rules, and the port answers as PHP on all 951 of them. A device the rules do not know is treated as a desktop, and an iPad with "Request Desktop Website" turned on sends a desktop User-Agent and is detected as one.
+It is whatever Mobile Detect 2.8.47 says. The committed fixtures keep a positive witness for each of the 193 rules, and the port answers as PHP on every case outside the seven that record intended differences. A device the rules do not know is treated as a desktop, and an iPad with "Request Desktop Website" turned on sends a desktop User-Agent and is detected as one.
 
 Detection is presentation logic. A client can send any User-Agent, so never use it to decide what a user may do.

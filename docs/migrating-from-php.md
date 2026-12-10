@@ -47,7 +47,7 @@ The 24 tags keep their names and meaning, in `.blade.html` views rendered by oxb
 ## What has no equivalent
 
 - `version()`, `getProperties()`, `prepareVersionNo()` and `mobileGrade()`: not ported.
-- The setters (`setUserAgent()`, `setHttpHeaders()`, `setCfHeaders()`, `setDetectionType()`) and the optional arguments of `is()`, `isMobile()` and `isTablet()`. PHP changes one shared instance; here, build a new detector.
+- The setters (`setUserAgent()`, `setHttpHeaders()`, `setCfHeaders()`, `setDetectionType()`) and the optional arguments of `is()` and `isMobile()`. PHP changes one shared instance; here, build a new detector. `isTablet($userAgent)` uses its User-Agent for that call only.
 - `match()` with your own pattern, `getMatchingRegex()`, `getMatchesArray()` and the rule getters. `matching_rules()` names the rules that match.
 - The constants of those features (`DETECTION_TYPE_*`, `VER`, `MOBILE_GRADE_*`, `VERSION_TYPE_*`).
 

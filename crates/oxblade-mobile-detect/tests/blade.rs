@@ -7,7 +7,7 @@ mod common;
 
 use std::sync::Arc;
 
-use common::{cases, cases_file, page, paired, text, views};
+use common::{cases_file, page, paired, text, views};
 use oxblade::{engine::Environment, error::Error, loader::MemoryLoader};
 use oxblade_mobile_detect::{MobileDetect, blade};
 use serde_json::{Value, json};
@@ -60,12 +60,29 @@ fn a_tag_that_closes_a_block_is_rejected() {
 }
 
 #[test]
-fn an_argument_php_ignores_is_a_compile_error_here() {
-    // PHP ignores any argument on a tag. oxblade reads the argument's source, and these two are PHP, not
-    // Rust: the template does not compile, where PHP renders it (see the fixtures).
-    for (id, case) in cases("differences") {
-        if case.get("template").is_some() {
-            let error = render(views(&case), &page(&case), &text(&case["ua"]), &json!({})).expect_err(&id);
+fn the_differences_from_php_hold() {
+    // PHP rendered each of these templates. The port does not compile one whose argument is PHP,
+    // which PHP ignores, and keeps a tag's text inside a quoted echo, which Blade replaces.
+    let templates: Vec<_> = paired("differences")
+        .into_iter()
+        .filter(|(_, case, _)| case.get("template").is_some())
+        .collect();
+    assert_eq!(templates.len(), 3, "the cases with a template");
+    for (id, case, out) in templates {
+        let html = render(views(&case), &page(&case), &text(&case["ua"]), &json!({}));
+        if let Some(expected) = case["rust_html"].as_str() {
+            assert_ne!(
+                expected,
+                text(&out["html"]),
+                "{id}: PHP and the port agree, so it is no difference"
+            );
+            assert_eq!(
+                html.unwrap_or_else(|error| panic!("{id}: {error}")),
+                expected,
+                "{id}"
+            );
+        } else {
+            let error = html.expect_err(&id);
             assert!(error.kind == oxblade::error::ErrorKind::Syntax, "{id}: {error}");
         }
     }

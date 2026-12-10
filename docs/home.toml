@@ -16,7 +16,7 @@ text = "`MobileDetect` answers `is_mobile()`, `is_tablet()` and `is(key)` from a
 
 [[feature]]
 title = "Laravel is the oracle"
-text = "PHP generated 951 fixtures in a pinned image: user agents, generated strings, header sets and 161 templates. CI replays them against the port."
+text = "PHP generated 952 fixtures in a pinned image: user agents, generated strings, header sets and 161 templates. CI replays them against the port."
 
 [[feature]]
 title = "Typed for blade:check"
