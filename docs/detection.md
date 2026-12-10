@@ -17,7 +17,7 @@ let detect = MobileDetect::from_headers([
 ]);
 ```
 
-A detector is immutable and small: it keeps the prepared User-Agent, at most 500 bytes, and four booleans, whatever the size of the headers. `is_mobile()` and `is_tablet()` are computed the first time they are asked for and then remembered, so a detector that serves a whole request runs its rules once.
+A detector is immutable and small: it keeps the prepared User-Agent, at most 500 bytes, and three header facts, whatever the size of the headers. `is_mobile()` and `is_tablet()` are computed the first time they are asked for and then remembered, so a detector that serves a whole request runs its rules once.
 
 When PHP's two-argument constructor is what you have, `MobileDetect::from_headers_and_user_agent(headers, user_agent)` lets the value win over the headers' User-Agent, unless it is empty or `"0"`. The headers still count for `check_http_headers_for_mobile()`:
 

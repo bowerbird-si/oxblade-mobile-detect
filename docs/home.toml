@@ -1,6 +1,6 @@
 tagline = "Device detection Blade directives for oxblade: @desktop, @mobile, @tablet and @handheld."
 lead = "Port of riverskies/laravel-mobile-detect 1.3 with Mobile Detect 2.8.47 translated to Rust. Eight directive families and three helpers render the HTML Laravel rendered for the same cases. A detector without a framework answers isMobile(), isTablet() and is(key) from request headers, with rules whose matching time is linear in the length of the input."
-install = "oxblade-mobile-detect = { git = \"https://github.com/bowerbird-si/oxblade-mobile-detect\" }"
+install = "cargo add oxblade-mobile-detect"
 
 [[feature]]
 title = "The eight directive families"

@@ -9,7 +9,7 @@ Add the crate with its `laravel` feature, and oxblade's Blade provider before th
 ```toml
 [dependencies]
 oxblade-laravel = "0.5"
-oxblade-mobile-detect = { git = "https://github.com/bowerbird-si/oxblade-mobile-detect", features = ["laravel"] }
+oxblade-mobile-detect = { version = "0.1", features = ["laravel"] }
 ```
 
 ```rust

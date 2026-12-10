@@ -594,13 +594,13 @@ reason = "It changes the shared instance and stores the raw headers. Build a new
 id = "detect.get-http-headers"
 upstream = "getHttpHeaders()"
 status = "diverged"
-reason = "The port keeps the prepared User-Agent and four facts, not the raw headers."
+reason = "The port keeps the prepared User-Agent and three header facts, not the raw headers."
 
 [[ability]]
 id = "detect.get-http-header"
 upstream = "getHttpHeader($header)"
 status = "diverged"
-reason = "The port keeps the prepared User-Agent and four facts, not the raw headers. Read the header from the request."
+reason = "The port keeps the prepared User-Agent and three header facts, not the raw headers. Read the header from the request."
 
 [[ability]]
 id = "detect.set-cf-headers"

@@ -19,10 +19,11 @@ Templates, registrations and configuration are application code and are trusted.
 ## What the package does with them
 
 1. The middleware (`AddMobileDetectToRequest`) reads the recognised headers into a `MobileDetect`.
-   It keeps the prepared User-Agent, at most 500 bytes, and four booleans. While it reads, it holds at
-   most 500 bytes from the start of each User-Agent header value and 500 from the value's first byte
-   that is not whitespace: 8 KB of scratch, dropped when the detector is built (`Kept`,
-   `UserAgentJoin`). `Accept` and `Ua-Cpu` are examined as they arrive and nothing of them is kept.
+   It keeps the prepared User-Agent, at most 500 bytes, and three header facts. While it reads, it
+   holds at most 500 bytes from the start of each User-Agent header value and 500 from the value's
+   first byte that is not whitespace: 8,000 bytes of scratch for eight populated slots, and 9,000
+   for a moment when a later value replaces a full slot (`Kept`, `UserAgentJoin`). `Accept` and
+   `Ua-Cpu` are examined as they arrive and nothing of them is kept.
    Other headers are skipped after their names are compared against a fixed list.
 2. One detector lives in a task-local for the rest of the request's task. Nothing is written to Laravel's
    `Context` (queued jobs copy it), to logs, to sessions or to error messages. `Debug` prints the length
@@ -42,11 +43,11 @@ Templates, registrations and configuration are application code and are trusted.
 | --- | --- | --- |
 | User-Agent | 500 bytes, as PHP; the vector that holds it has that capacity and no more | `prepared()`, `UserAgentJoin::finish()` |
 | Rules per verdict | 193 rules, short-circuit on the first match; each match is linear in the 500 bytes (the `regex` crate's guarantee), and each predicate is a fixed number of linear scans | `engine.rs` |
-| `Accept`, `Ua-Cpu` | examined as they arrive, nothing kept: up to four substring searches of `Accept` (one per marker) and one of `Ua-Cpu`, each linear in the header's length times its marker's (at most 27 bytes), so bounded by the HTTP server's header size limit | `from_headers()`, `contains()` |
-| User-Agent header values | 8 KB of scratch while the headers are read, whatever their length; linear scans to find the first byte that is not whitespace | `Kept::new()` |
+| `Accept`, `Ua-Cpu` | examined as they arrive, nothing kept: up to four substring searches of `Accept` (one per marker) and one of `Ua-Cpu`, each linear in the header's length times its marker's (at most 29 bytes), so bounded by the HTTP server's header size limit | `from_headers()`, `contains()` |
+| User-Agent header values | 8,000 bytes of scratch for eight populated slots and 9,000 for a moment while a value replaces a full slot's, whatever their length; linear scans to find the first byte that is not whitespace | `Kept::new()` |
 | Header names | compared in a 32-byte stack buffer; a longer name counts only when its first 11 bytes are `CloudFront-` | `header()` |
 | Duplicate headers | the last value wins; no list grows with the input | `from_headers()` |
-| Memory | one detector of at most 500 bytes of User-Agent and four booleans per request; no cache keyed by input | `detect.rs`, `laravel.rs` |
+| Memory | one detector of at most 500 bytes of User-Agent, three header facts and two cached verdicts per request; no cache keyed by input | `detect.rs`, `laravel.rs` |
 
 ## Attacks and what stops them
 
@@ -54,7 +55,7 @@ Templates, registrations and configuration are application code and are trusted.
 | --- | --- |
 | A User-Agent crafted to make a regex backtrack for ever | Not possible: the engine's matching time is linear in the input, and every predicate is a fixed number of linear scans. |
 | Invalid bytes, NUL, control characters, a cut that splits a UTF-8 character | Handled as bytes; no panic, no repair. The fuzz target and the `headers` fixtures cover them. |
-| Thousands of headers, or one repeated | Each costs one name comparison; duplicates replace their predecessor. |
+| Thousands of headers, or one repeated | Each costs one name comparison, and a repeated `Accept` or `Ua-Cpu` its value searches again; duplicates replace their predecessor. |
 | A client that claims to be a phone, or sends `CloudFront-Is-Mobile-Viewer: true` straight to the origin | Accepted: detection is presentation logic. It is never an authorization decision, and the docs say so. |
 | A shared cache that stores one device's page for everyone | Not caused by the package. The docs tell applications to key their cache by the verdicts a page uses, or not to share the page; `Vary: User-Agent` is not enough because other headers change the verdict. |
 | A rule table that fails to compile | The rules answer `false`, so `is()` never matches and a page still renders. `checkHttpHeadersForMobile()` and the CloudFront viewer flags still count, as they do not use the rules. `every_rule_compiles` fails first in CI. |

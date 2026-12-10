@@ -4,12 +4,12 @@ This page adds oxblade-mobile-detect to a program and renders a first template w
 
 ## Add the crate
 
-Until the first release, point Cargo at the repository:
+Add the crate next to oxblade:
 
 ```toml
 [dependencies]
 oxblade = "0.5"
-oxblade-mobile-detect = { git = "https://github.com/bowerbird-si/oxblade-mobile-detect" }
+oxblade-mobile-detect = "0.1"
 serde_json = "1"
 ```
 

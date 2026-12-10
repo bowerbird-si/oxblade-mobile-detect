@@ -1,7 +1,7 @@
 # oxblade-mobile-detect
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/oxblade-mobile-detect/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/oxblade-mobile-detect/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://github.com/bowerbird-si/oxblade-mobile-detect/blob/main/docs/index.md) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20952%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/oxblade-mobile-detect/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/oxblade-mobile-detect/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/oxblade-mobile-detect?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/oxblade-mobile-detect) [![docs.rs](https://img.shields.io/docsrs/oxblade-mobile-detect?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/oxblade-mobile-detect) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%20952%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
 <!-- /kit:badges -->
 
 Rust port of [`riverskies/laravel-mobile-detect`](https://github.com/riverskies/laravel-mobile-detect): device detection Blade directives such as @desktop, @mobile, @tablet and @handheld for oxblade and Laravel for Rust. Community package, not affiliated with Laravel.
@@ -17,7 +17,7 @@ Add the crate next to oxblade:
 ```toml
 [dependencies]
 oxblade = "0.5"
-oxblade-mobile-detect = { git = "https://github.com/bowerbird-si/oxblade-mobile-detect" }
+oxblade-mobile-detect = "0.1"
 serde_json = "1"
 ```
 
@@ -96,7 +96,7 @@ The 24 tags render Laravel's HTML for 161 templates, on a plain oxblade environm
 In PHP the `mobile-detect` binding and the `MobileDetect` facade make every public function of Mobile Detect reachable. The port has the detection: construction, `isMobile()`, `isTablet()`, `is($key)`, `getUserAgent()`, `checkHttpHeadersForMobile()`, the two header lists and the version. The rest is not ported:
 
 - **Setters and optional arguments** (`detect.set-user-agent`, `detect.set-http-headers`, `detect.set-cf-headers`, `detect.set-detection-type`, `detect.is.overrides`, `detect.is-mobile.overrides`, `detect.is-tablet.overrides`). The setters, and the optional arguments of `is()` and `isMobile()`, change the shared instance; the User-Agent argument of `isTablet()` counts for that call only. Build a new detector with `from_user_agent()`, `from_headers()` or `from_headers_and_user_agent()`.
-- **Raw header access** (`detect.get-http-headers`, `detect.get-http-header`, `detect.get-cf-headers`). The port keeps the prepared User-Agent and four facts, not the headers.
+- **Raw header access** (`detect.get-http-headers`, `detect.get-http-header`, `detect.get-cf-headers`). The port keeps the prepared User-Agent and three header facts, not the headers.
 - **The magic `isXxx()` methods** (`detect.magic-is`). They read a per-key cache, so their answer depends on earlier calls: `is('Console')` then `isConsole()` is true then true, and the other order is false then false. Use `is("console")`, which answers the same in any order.
 - **Rule tables and match diagnostics** (`detect.get-rule-lists`, `detect.get-detection-rules`, `detect.match`, `detect.get-matching-regex`, `detect.get-matches-array`). The tables are private and their patterns are Rust regexes, not PCRE. `matching_rules()` names the rules that match a User-Agent.
 - **Versions and the grade** (`detect.version`, `detect.get-properties`, `detect.prepare-version-no`, `detect.mobile-grade`, `detect.constants`). No directive of this package uses them.

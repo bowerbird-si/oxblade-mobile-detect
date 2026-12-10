@@ -281,7 +281,7 @@ impl MobileDetect {
     /// occurs twice keeps its last value, as in a PHP array. Any number of other headers may be
     /// passed: the ones in [`UA_HEADERS`] and [`MOBILE_HEADERS`] and every `CloudFront-*` header are
     /// read, the rest are skipped. Reading costs work in proportion to the headers and memory that
-    /// does not: a detector keeps its User-Agent, at most 500 bytes, and four booleans.
+    /// does not: a detector keeps its User-Agent, at most 500 bytes, and three header facts.
     pub fn from_headers<'a, V: AsRef<[u8]>>(headers: impl IntoIterator<Item = (&'a str, V)>) -> Self {
         let mut join = UserAgentJoin::default();
         let mut mobile_header = false;
