@@ -1,6 +1,6 @@
 # Laravel for Rust
 
-This page shows how the package plugs into a Laravel for Rust application that renders Blade with oxblade: one provider to add, and the directives work in every view.
+Register `MobileDetectServiceProvider` in Laravel for Rust to enable device directives and `mobile_detect()` in requests.
 
 ## Register the provider
 

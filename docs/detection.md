@@ -1,6 +1,6 @@
 # Detection
 
-This page explains what the detector reads from a request, what it answers, and where its rules come from. `MobileDetect` is Mobile Detect 2.8.47 for one request, translated from PHP.
+How `MobileDetect` inspects request headers and runs Mobile Detect 2.8.47 rules in Rust.
 
 ## Build one
 

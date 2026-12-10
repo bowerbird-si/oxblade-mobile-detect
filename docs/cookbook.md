@@ -1,6 +1,8 @@
 # Cookbook
 
-Three recipes for jobs an application ships with: a layout that follows the device, a store link per operating system, and a cache key per device class. `tests/guide.rs` renders and runs each one.
+Tested recipes for device-aware layouts, OS-specific app store links and device-class cache keys.
+
+`tests/guide.rs` renders and asserts every template and Rust snippet below.
 
 ## A layout that follows the device
 

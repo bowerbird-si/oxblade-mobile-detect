@@ -38,7 +38,29 @@ Symptom: every request renders as a desktop, in tests or in the application.
 
 Cause: the detector is empty. The request carried no User-Agent header, or nothing registered the request's detector: the middleware `AddMobileDetectToRequest` is not in the application, or the view is rendered outside a request.
 
-Fix: send the header in tests, with `app.get("/").header("user-agent", "…")`. Keep the middleware in the application. Where there is no request, such as a queued job, build a detector from the headers you have and pass its answers as view data.
+Fix: send the header in tests, with `app.get("/").header("user-agent", "…")`. Keep the middleware in the application. Where there is no request, such as a queued job, build a detector from the headers you have and pass its answers as view data:
+
+```rust
+use oxblade_mobile_detect::MobileDetect;
+
+let detect = MobileDetect::from_headers([("user-agent", user_agent)]);
+let is_phone = detect.is_mobile() && !detect.is_tablet();
+```
+
+## Quick verdict matrix
+
+If a directive takes an unexpected branch for a tablet or phone, check how the eight families classify each device class:
+
+| Directive | Phone | Tablet | Desktop |
+| --- | --- | --- | --- |
+| `@desktop` | false | false | true |
+| `@handheld` | true | true | false |
+| `@mobile` | true | false | false |
+| `@notmobile` | false | true | true |
+| `@tablet` | false | true | false |
+| `@nottablet` | true | false | true |
+| `@ios` | iPhone/iPod | iPad | false |
+| `@android` | false | false | false |
 
 ## `blade:check` rejects `mobile_detect::is()`
 

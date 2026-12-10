@@ -1,6 +1,6 @@
 # Directives
 
-This page lists the eight directive families of the PHP package, what each one tests, and the helpers that go with them: the same tags, with the same meaning as in PHP.
+Reference for the eight device directive families and `mobile_detect::*` template helpers in oxblade.
 
 ## The eight families
 

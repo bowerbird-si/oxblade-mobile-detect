@@ -1,6 +1,6 @@
 # Security
 
-This page says what the package reads from a request, what it does with it, and what an application must still do itself. Request headers are untrusted: any client can send any bytes.
+How oxblade-mobile-detect bounds untrusted request headers and what applications must enforce themselves.
 
 ## What is read
 

@@ -1,8 +1,32 @@
 # Migrating from PHP
 
-This page lists each call of riverskies/laravel-mobile-detect and of the Mobile Detect methods behind it, with its Rust equivalent, for code that moves from PHP to oxblade.
+Maps every `riverskies/laravel-mobile-detect` directive, facade call and Mobile Detect method to its Rust equivalent.
 
 ## Directives
+
+Side by side, device branching and rule checks move directly from PHP Blade to oxblade:
+
+```blade
+{{-- PHP Blade (riverskies/laravel-mobile-detect) --}}
+@mobile
+    <a href="{{ $appUrl }}">Open mobile view</a>
+@elsemobile
+    @if(\MobileDetect::is('AndroidOS'))
+        <span>Android tablet</span>
+    @endif
+@endmobile
+```
+
+```blade
+{{-- oxblade (oxblade-mobile-detect) --}}
+@mobile
+    <a href="{{ app_url }}">Open mobile view</a>
+@elsemobile
+    @if(mobile_detect::is("AndroidOS"))
+        <span>Android tablet</span>
+    @endif
+@endmobile
+```
 
 The 24 tags keep their names and meaning, in `.blade.html` views rendered by oxblade. The expressions inside the blocks follow oxblade's rules: `$item` becomes `item`, `@foreach ($items as $item)` becomes `@foreach (item in items)`.
 
