@@ -26,5 +26,6 @@ negative lookahead, three use `$`, and the User-Agent is cut at 500 bytes after 
 
 ## Evidence
 
-The port was compared with PHP `match()` per rule on Mobile Detect's own list of 1 651 user agents and on
-100 000 generated strings: no difference. The committed fixtures keep a positive witness for every rule.
+The committed fixtures compare the port with PHP rule by rule on 951 cases, and keep a positive witness
+for every rule. A one-off comparison during development, on a larger list and on generated strings, found
+no difference either; it left nothing committed, so the fixtures are the evidence.

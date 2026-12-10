@@ -2,7 +2,7 @@
 
 The device directives of riverskies/laravel-mobile-detect for oxblade: `@desktop`, `@mobile`, `@tablet` and `@handheld`, with four more families. Community package, not affiliated with Laravel.
 
-The detection is Mobile Detect 2.8.47, translated from PHP to Rust. For the same request headers the directives render the same HTML as Laravel does: 944 cases that PHP generated in a pinned image are replayed against the port in CI.
+The detection is Mobile Detect 2.8.47, translated from PHP to Rust. For the request headers of its 951 fixtures the port answers what Laravel answered: PHP itself generated them in a pinned image, and CI replays them against the port.
 
 | If you want to… | Read |
 | --- | --- |
