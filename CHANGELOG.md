@@ -21,5 +21,4 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 - `MobileDetectServiceProvider` and its middleware for Laravel for Rust, and `mobile_detect()` for
   handlers.
 - 952 fixtures that PHP generated in a pinned image, and a fuzz target with a corpus. Seven of the
-  fixtures record intended differences from PHP; the
-  [migration guide](docs/migrating-from-php.md) lists each one.
+  fixtures record intended differences from PHP, each listed in the README's "Differences from PHP".

@@ -26,6 +26,8 @@ negative lookahead, three use `$`, and the User-Agent is cut at 500 bytes after 
 
 ## Evidence
 
-The committed fixtures compare the port with PHP rule by rule on 951 cases, and keep a positive witness
-for every rule. A one-off comparison during development, on a larger list and on generated strings, found
-no difference either; it left nothing committed, so the fixtures are the evidence.
+The committed fixtures compare the port with PHP on 952 cases: rule by rule on the 703 that list every
+rule that matches, answer by answer on the rest. They keep a positive witness for every rule. Seven of
+them record intended differences. A one-off comparison during development, on a larger list and on
+generated strings, found no difference either; it left nothing committed, so the fixtures are the
+evidence.

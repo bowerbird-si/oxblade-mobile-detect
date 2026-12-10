@@ -390,7 +390,7 @@ reason = "PHP drops whatever follows a tag. oxblade reads the argument's source:
 id = "blade.tag-inside-echo"
 upstream = "Blade replaces each tag it scans at the first place the tag's text occurs, inside a quoted `{{ … }}` echo too"
 status = "diverged"
-reason = "oxblade keeps a quoted echo as written. With `x @desktop`, then `{{ \"z @enddesktop\" }}`, then a real `@enddesktop`, Laravel compiles the tag inside the echo into the block's endif and prints it escaped; the port keeps `z @enddesktop` as text. conformance/cases/differences.json#closing-tag-inside-echo holds both outputs. bowerbird-si/oxblade#174 has the minimal case."
+reason = "oxblade keeps a quoted echo as written. With `x @desktop`, then `{{ \"z @enddesktop\" }}`, then a real `@enddesktop`, Laravel compiles the tag inside the echo into the block's endif and prints it escaped; the port keeps `z @enddesktop` as text. The case conformance/cases/differences.json#closing-tag-inside-echo holds what the port renders, and its fixture what PHP rendered. bowerbird-si/oxblade#174 has the minimal case."
 
 [[ability]]
 id = "provider.explicit"
