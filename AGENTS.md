@@ -2,7 +2,7 @@
 
 Rust port of riverskies/laravel-mobile-detect: device detection Blade directives such as @desktop, @mobile, @tablet and @handheld for oxblade and Laravel for Rust.
 
-This package follows the bowerbird-si [package standards](https://github.com/bowerbird-si/package-kit/blob/11b1c936ea881f3736a2852e7698390dc88f60d9/STANDARDS.md)
+This package follows the bowerbird-si [package standards](https://github.com/bowerbird-si/package-kit/blob/23086d6ac61598f9590b1d93d0cfd0ee86e18a1d/STANDARDS.md)
 at the kit commit pinned in `kit.toml`. The skills in `.agents/skills/` teach the workflows; read the
 matching one before you start:
 

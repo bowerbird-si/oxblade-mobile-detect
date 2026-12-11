@@ -6,6 +6,38 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-11
+
+Requires `oxblade` 0.6 (for the default `blade` feature) and `oxblade-laravel` 0.6 / `laravel-rust` 0.3 (for the `laravel` feature).
+
+### Changed
+
+- **Breaking:** requires `oxblade` 0.6 (was 0.5), `oxblade-laravel` 0.6 (was 0.5) and `laravel-rust` 0.3 (was 0.2). The standalone detector without default features still has no framework dependency.
+
+### Migration from 0.1
+
+Update `oxblade` (and `oxblade-laravel` / `laravel-rust` when using the `laravel` feature) together with `oxblade-mobile-detect`. No changes are needed to provider registration, templates or detector calls.
+
+Before:
+
+```toml
+[dependencies]
+laravel-rust = "0.2"
+oxblade-laravel = "0.5"
+oxblade-mobile-detect = { version = "0.1", features = ["laravel"] }
+```
+
+After:
+
+```toml
+[dependencies]
+laravel-rust = "0.3"
+oxblade-laravel = "0.6"
+oxblade-mobile-detect = { version = "0.2", features = ["laravel"] }
+```
+
+If you use plain `oxblade` without the `laravel` feature, update `oxblade` to `"0.6"` and `oxblade-mobile-detect` to `"0.2"`.
+
 ## [0.1.0] - 2026-12-10
 
 ### Added

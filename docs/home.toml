@@ -1,14 +1,14 @@
-tagline = "Device detection Blade directives for oxblade: @desktop, @mobile, @tablet and @handheld."
+tagline = "Device detection Blade directives for oxblade 0.6: @desktop, @mobile, @tablet and @handheld."
 lead = "Port of riverskies/laravel-mobile-detect 1.3 with Mobile Detect 2.8.47 translated to Rust. Eight directive families and three helpers render the HTML Laravel rendered for the same cases. A detector without a framework answers isMobile(), isTablet() and is(key) from request headers, with rules whose matching time is linear in the length of the input."
-install = "cargo add oxblade-mobile-detect"
+install = "cargo add oxblade-mobile-detect@0.2"
 
 [[feature]]
 title = "The eight directive families"
 text = "`@desktop`, `@handheld`, `@tablet`, `@nottablet`, `@mobile`, `@notmobile`, `@android` and `@ios`, each with an `@else…` and an `@end…` tag, with the meaning they have in the PHP package."
 
 [[feature]]
-title = "A service provider for Laravel for Rust"
-text = "One provider registers the directives and a middleware that reads the request's headers once. Handlers get a copy of the request's detector with `mobile_detect()`."
+title = "A service provider for Laravel for Rust 0.3"
+text = "One provider registers the directives on oxblade 0.6 and a middleware that reads the request's headers once. Handlers get a copy of the request's detector with `mobile_detect()`."
 
 [[feature]]
 title = "A detector without a framework"
