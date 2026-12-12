@@ -5,7 +5,7 @@
 // uses the PHP image pinned in parity.toml.
 //
 // PHP is the oracle: nothing here translates behaviour, it only calls the package and the library and
-// records what they answer. No user agent comes from the upstream repositories.
+// records what they answer, including a sample from Mobile Detect's MIT-licensed test corpus.
 
 declare(strict_types=1);
 
@@ -18,7 +18,7 @@ use Riverskies\Laravel\MobileDetect\MobileDetectServiceProvider;
 require __DIR__ . '/vendor/autoload.php';
 
 const SEED = 20261205;
-const SOUP_COUNT = 400;
+const SOUP_COUNT = 464;
 
 date_default_timezone_set('UTC');
 setlocale(LC_ALL, 'C');
@@ -43,22 +43,31 @@ $rules = array_merge(
     Mobile_Detect::getUtilities(),
 );
 $hits = array_fill_keys(array_keys($rules), 0);
+$witnesses = [];
 
 $files = glob($casesDir . '/*.json') ?: [];
 sort($files);
-foreach ($files as $file) {
-    $group = basename($file, '.json');
-    $cases = json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
+$groups = array_map(fn (string $file) => basename($file, '.json'), $files);
+foreach ([...$groups, 'vendor-agents', 'negative-rules'] as $group) {
+    $cases = in_array($group, $groups, true)
+        ? json_decode((string) file_get_contents("$casesDir/$group.json"), true, flags: JSON_THROW_ON_ERROR)
+        : [];
+    $inputs = match ($group) {
+        'soups' => soups(),
+        'vendor-agents' => vendor_agents(),
+        'negative-rules' => negative_rules(),
+        default => $cases['cases'],
+    };
     $out = [];
-    foreach ($group === 'soups' ? soups() : $cases['cases'] as $case) {
-        // A soup is an input this generator builds, so the fixture carries the string too.
-        $entry = ['id' => $case['id']];
-        if ($group === 'soups') {
-            $entry['ua'] = $case['ua'];
-        }
+    foreach ($inputs as $case) {
+        // Generated groups record their inputs alongside the oracle's output.
+        $entry = in_array($group, ['soups', 'vendor-agents', 'negative-rules'], true)
+            ? $case
+            : ['id' => $case['id']];
         $entry['out'] = match ($group) {
             'user-agents', 'synthetic' => verdicts(detector($case), $case),
-            'soups' => verdicts(detector($case), []),
+            'soups', 'vendor-agents' => verdicts(detector($case), $case),
+            'negative-rules' => ['matches' => detector($case)->is($case['rule'])],
             'headers' => headers($case),
             'is' => is_calls($case),
             'library' => library(),
@@ -139,12 +148,16 @@ function header_value(array|string $value): string
 /** `isMobile()`, `isTablet()`, and every rule that matches, in order. */
 function verdicts(MobileDetect $detect, array $case): array
 {
-    global $rules, $hits;
+    global $rules, $hits, $witnesses;
     $matched = [];
     foreach ($rules as $name => $regex) {
         if ($detect->match($regex)) {
             $matched[] = $name;
             $hits[$name]++;
+            $ua = $case['ua'] ?? '';
+            if ($ua !== '' && (!isset($witnesses[$name]) || strlen($ua) < strlen($witnesses[$name]))) {
+                $witnesses[$name] = $ua;
+            }
         }
     }
     if (isset($case['rule']) && !in_array($case['rule'], $matched, true)) {
@@ -347,6 +360,52 @@ function soups(): array
             $parts[] = $token;
         }
         $cases[] = ['id' => sprintf('soup-%03d', $index), 'ua' => implode($separators[mt_rand(0, count($separators) - 1)], $parts)];
+    }
+    return $cases;
+}
+
+/** Take up to three deterministic examples per vendor from Mobile Detect's own test corpus. */
+function vendor_agents(): array
+{
+    $file = __DIR__ . '/vendor/mobiledetect/mobiledetectlib/tests/UA_List.inc.php';
+    if (!is_file($file)) {
+        return [];
+    }
+    $vendors = require $file;
+    ksort($vendors, SORT_STRING);
+    $cases = [];
+    foreach ($vendors as $vendor => $agents) {
+        $agents = array_filter(array_keys($agents), fn ($ua) => is_string($ua) && preg_match('//u', $ua));
+        usort($agents, fn ($a, $b) => strcmp(hash('sha256', $a), hash('sha256', $b)));
+        foreach (array_slice($agents, 0, 3) as $ua) {
+            $cases[] = [
+                'id' => 'vendor-' . substr(hash('sha256', $vendor . "\0" . $ua), 0, 16),
+                'ua' => $ua,
+            ];
+        }
+    }
+    return $cases;
+}
+
+/** Find a mutation of each rule's shortest positive witness for which PHP answers false. */
+function negative_rules(): array
+{
+    global $rules, $witnesses;
+    $cases = [];
+    foreach (array_keys($rules) as $rule) {
+        $positive = mb_str_split($witnesses[$rule] ?? throw new RuntimeException("no positive witness for $rule"));
+        $count = count($positive);
+        for ($length = 1; $length <= $count; $length++) {
+            for ($start = 0; $start + $length <= $count; $start++) {
+                $ua = implode('', array_slice($positive, 0, $start)) . '!'
+                    . implode('', array_slice($positive, $start + $length));
+                if (!detector(['ua' => $ua])->is($rule)) {
+                    $cases[] = ['id' => 'negative-' . strtolower($rule), 'rule' => $rule, 'ua' => $ua];
+                    continue 3;
+                }
+            }
+        }
+        throw new RuntimeException("no negative witness for $rule");
     }
     return $cases;
 }

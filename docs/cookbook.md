@@ -83,34 +83,23 @@ How it works: `is(key)` asks whether the Mobile Detect rule with that key matche
 
 ## A cache key per device class
 
-A cached page that was rendered for a phone must not be served to a laptop. Key the cache by the class of device instead of by the whole User-Agent:
+Include both mobile and tablet verdicts in the cache key when a page uses the device directives.
+Build the detector from the same request headers the page uses.
 
 ```rust
 use oxblade_mobile_detect::MobileDetect;
 
-/// The class of device a page was rendered for: one input to the key of a cached page.
-fn device_class(user_agent: &str) -> &'static str {
-    let detect = MobileDetect::from_user_agent(user_agent);
-    if detect.is_tablet() {
-        "tablet"
-    } else if detect.is_mobile() {
-        "mobile"
-    } else {
-        "desktop"
-    }
+fn device_cache_key(detect: &MobileDetect) -> String {
+    format!("mobile={}:tablet={}", detect.is_mobile(), detect.is_tablet())
 }
+
+let tablet = MobileDetect::from_headers([("CloudFront-Is-Tablet-Viewer", "true")]);
+assert_eq!(device_cache_key(&tablet), "mobile=false:tablet=true");
 ```
 
-```rust
-assert_eq!(
-    device_class("Mozilla/5.0 (iPad; CPU OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1"),
-    "tablet"
-);
-```
+Append the two flags to your page's usual cache key. CloudFront can mark a request as a tablet
+without marking it as mobile. Keeping both flags lets pages that use `@desktop` and `@tablet`
+cache each combination independently.
 
-How it works: every phone gives the same class, so one cached copy serves them all. A key built from the whole User-Agent would give every browser version its own copy.
-
-Pitfalls:
-
-- Add every verdict the page uses to the key. A page that also branches on `mobile_detect::is("Bot")` needs that answer in the key too.
-- The class comes from one header. The directives also read `Accept`, the fallback User-Agent headers and CloudFront's viewer headers, so a page that renders differently for those needs them in the key. [Laravel for Rust](laravel.md#caching) says why `Vary: User-Agent` is not enough.
+Add any other verdicts the page uses, such as `mobile_detect::is("Bot")`, to the key too.
+[See how request headers affect caching.](laravel.md#caching)

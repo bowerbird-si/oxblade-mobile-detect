@@ -25,13 +25,13 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-# One `id` per entry across the eight files in conformance/fixtures. See conformance/README.md.
-count = 952
+# One `id` per entry across the files in conformance/fixtures. See conformance/README.md.
+count = 1474
 source = "self"
 
 [parity]
 level = "full"
-verified = 2026-12-10
+verified = 2026-12-12
 
 # The package's own abilities. Tests: B = crates/oxblade-mobile-detect/tests/blade.rs,
 # L = crates/oxblade-mobile-detect/tests/laravel.rs, C = crates/oxblade-mobile-detect/tests/conformance.rs.
@@ -549,6 +549,8 @@ status = "covered"
 tests = [
     "crates/oxblade-mobile-detect/tests/conformance.rs::is_keys_match_php",
     "crates/oxblade-mobile-detect/tests/conformance.rs::every_rule_has_a_positive_witness",
+    "crates/oxblade-mobile-detect/tests/conformance.rs::every_rule_has_a_php_negative_witness",
+    "crates/oxblade-mobile-detect/tests/conformance.rs::vendor_user_agents_match_php",
     "conformance/cases/is.json#is-iphone",
     "conformance/cases/is.json#is-no-ua",
     "conformance/fixtures/soups.json#soup-000",

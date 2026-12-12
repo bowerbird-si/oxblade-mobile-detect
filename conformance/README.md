@@ -27,7 +27,9 @@ Never edit a fixture by hand. The php-parity skill describes cases, diffs and di
 | --- | --- | --- |
 | `user-agents` | one User-Agent | `isMobile()`, `isTablet()`, every rule that matches |
 | `synthetic` | one User-Agent built to witness one rule (`rule` names it) | same |
-| `soups` | nothing in `cases/`; the generator builds 400 strings from a fixed token list and a fixed seed | same, and the string itself |
+| `soups` | nothing in `cases/`; the generator builds 464 strings from a fixed token list and a fixed seed | same, and the string itself |
+| `vendor-agents` | a deterministic sample from the pinned library's UA list | PHP verdicts, rule matches and each sampled string |
+| `negative-rules` | a mutation of a positive witness for each rule | PHP's `is($rule)` result and the mutated string |
 | `headers` | a set of request headers | `isMobile()`, `isTablet()`, `checkHttpHeadersForMobile()`, `getUserAgent()` as hex |
 | `is` | a User-Agent and a list of keys | `is($key)` for each key |
 | `library` | one case | `getScriptVersion()`, `VERSION`, `getUaHttpHeaders()`, `getMobileHeaders()` and the tag names of the eight directive classes |
@@ -60,4 +62,6 @@ renders (`rust`). The Rust tests use `rust` when it is there and `php` otherwise
 data. A case with `views` instead of `php` names its templates as an application names its view files
 (`layout` is `layout.blade.php`); `page` is the one that is rendered, and the others are its layouts.
 
-No User-Agent in these files comes from the upstream repositories.
+`vendor-agents` samples up to three User-Agents per vendor from Mobile Detect's MIT-licensed
+`tests/UA_List.inc.php`. `negative-rules` mutates a positive witness for each rule until PHP
+reports a non-match.

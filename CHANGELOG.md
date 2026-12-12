@@ -6,6 +6,15 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-12
+
+### Fixed
+
+- Key cached pages by both mobile and tablet verdicts so requests with different flags get separate entries.
+- Check binary header inputs and all detector constructors in the fuzz target against a reference join and PHP fixtures.
+- Cover sampled Mobile Detect vendor agents and negative witnesses for every translated rule in conformance tests.
+- Upgrade the package kit to 0.3.20.
+
 ## [0.2.0] - 2026-12-11
 
 Requires `oxblade` 0.6 (for the default `blade` feature) and `oxblade-laravel` 0.6 / `laravel-rust` 0.3 (for the `laravel` feature).

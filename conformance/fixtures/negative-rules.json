@@ -1,0 +1,1633 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.4.27",
+        "pcre": "10.44 2024-06-07",
+        "locale": "C",
+        "packages": {
+            "brick/math": "1.0.0",
+            "carbonphp/carbon-doctrine-types": "3.2.1",
+            "dflydev/dot-access-data": "v3.0.3",
+            "doctrine/inflector": "2.1.1",
+            "doctrine/lexer": "3.0.3",
+            "dragonmantank/cron-expression": "v3.6.1",
+            "egulias/email-validator": "4.0.5",
+            "fruitcake/php-cors": "v1.4.0",
+            "graham-campbell/result-type": "v1.2.0",
+            "guzzlehttp/guzzle": "8.6.2",
+            "guzzlehttp/promises": "3.2.0",
+            "guzzlehttp/psr7": "3.6.0",
+            "guzzlehttp/uri-template": "v2.0.1",
+            "laravel/framework": "v13.45.0",
+            "laravel/prompts": "v0.3.28",
+            "laravel/serializable-closure": "v2.2.0",
+            "league/commonmark": "2.10.11",
+            "league/config": "v1.2.0",
+            "league/flysystem": "3.36.0",
+            "league/flysystem-local": "3.35.3",
+            "league/mime-type-detection": "1.17.0",
+            "league/uri": "7.10.1",
+            "league/uri-interfaces": "7.10.1",
+            "mobiledetect/mobiledetectlib": "2.8.47",
+            "monolog/monolog": "3.13.0",
+            "nesbot/carbon": "3.15.2",
+            "nette/schema": "v1.4.0",
+            "nette/utils": "v4.1.6",
+            "nunomaduro/termwind": "v2.4.1",
+            "phpoption/phpoption": "1.10.0",
+            "psr/clock": "1.0.0",
+            "psr/container": "2.0.2",
+            "psr/event-dispatcher": "1.0.0",
+            "psr/http-client": "1.0.3",
+            "psr/http-factory": "1.1.0",
+            "psr/http-message": "2.0",
+            "psr/log": "3.0.2",
+            "psr/simple-cache": "3.0.0",
+            "ramsey/collection": "2.1.1",
+            "ramsey/uuid": "4.10.0",
+            "riverskies/laravel-mobile-detect": "1.3",
+            "symfony/clock": "v8.0.8",
+            "symfony/console": "v7.4.24",
+            "symfony/css-selector": "v8.0.9",
+            "symfony/deprecation-contracts": "v3.8.1",
+            "symfony/error-handler": "v8.0.15",
+            "symfony/event-dispatcher": "v8.0.15",
+            "symfony/event-dispatcher-contracts": "v3.8.1",
+            "symfony/finder": "v8.0.14",
+            "symfony/http-foundation": "v8.0.15",
+            "symfony/http-kernel": "v8.0.15",
+            "symfony/mailer": "v8.0.15",
+            "symfony/mime": "v8.0.15",
+            "symfony/polyfill-ctype": "v1.37.0",
+            "symfony/polyfill-intl-grapheme": "v1.43.3",
+            "symfony/polyfill-intl-idn": "v1.43.0",
+            "symfony/polyfill-intl-normalizer": "v1.43.0",
+            "symfony/polyfill-mbstring": "v1.43.3",
+            "symfony/polyfill-php80": "v1.43.0",
+            "symfony/polyfill-php82": "v1.43.0",
+            "symfony/polyfill-php84": "v1.43.0",
+            "symfony/polyfill-php85": "v1.44.0",
+            "symfony/polyfill-php86": "v1.43.0",
+            "symfony/polyfill-time": "v1.42.0",
+            "symfony/polyfill-uuid": "v1.43.0",
+            "symfony/process": "v8.0.13",
+            "symfony/routing": "v8.0.15",
+            "symfony/service-contracts": "v3.8.1",
+            "symfony/string": "v8.0.15",
+            "symfony/translation": "v8.0.14",
+            "symfony/translation-contracts": "v3.8.1",
+            "symfony/uid": "v8.0.9",
+            "symfony/var-dumper": "v8.0.15",
+            "tijsverkoyen/css-to-inline-styles": "v2.4.0",
+            "vlucas/phpdotenv": "v5.8.1",
+            "voku/portable-ascii": "2.1.1"
+        }
+    },
+    "group": "negative-rules",
+    "cases": [
+        {
+            "id": "negative-iphone",
+            "rule": "iPhone",
+            "ua": "!Pod) GoAnna",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-blackberry",
+            "rule": "BlackBerry",
+            "ua": "BNTV400; !lackBerry",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-pixel",
+            "rule": "Pixel",
+            "ua": "Dalvik/2.1.0 (Linux; U; Android 14! Pixel 8 Build/UQ1A.240105.002)",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-htc",
+            "rule": "HTC",
+            "ua": "BRew) !TC",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-nexus",
+            "rule": "Nexus",
+            "ua": "kai-!exus One",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-dell",
+            "rule": "Dell",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.2; en-us; !ell Streak Build/FRF91) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-motorola",
+            "rule": "Motorola",
+            "ua": "ipAD(!ROIDX",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-samsung",
+            "rule": "Samsung",
+            "ua": "!M-g950F",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-lg",
+            "rule": "LG",
+            "ua": "!G-P500",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-sony",
+            "rule": "Sony",
+            "ua": "rk30sdk !onyEricsson",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-asus",
+            "rule": "Asus",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1; en-gb; !adFone 2 Build/JZO54K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-xiaomi",
+            "rule": "Xiaomi",
+            "ua": "!iaomi",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-nokialumia",
+            "rule": "NokiaLumia",
+            "ua": "Nokia) ARMBJS) !umia 2520",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-micromax",
+            "rule": "Micromax",
+            "ua": "Mozilla/5.0 (Linux; Android 4.1.1; !icromax A110 Build/JRO03C) AppleWebKit/537.22 (KHTML, like Gecko) Chrome/25.0.1364.169 Mobile Safari/537.22",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-palm",
+            "rule": "Palm",
+            "ua": "pocket(!AlmsOurCe",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-vertu",
+            "rule": "Vertu",
+            "ua": "!ertu-crios-xiaomi",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-pantech",
+            "rule": "Pantech",
+            "ua": "PANTEC!790/JAUS08312009 Browser/Obigo/Q05A Profile/MIDP-2.0 Configuration/CLDC-1.1",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-fly",
+            "rule": "Fly",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.3.6; ru-ru; FLY !Q256 Build/GRK39F) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-wiko",
+            "rule": "Wiko",
+            "ua": "pdA; !OA KFOT",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-imobile",
+            "rule": "iMobile",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.3; en-us; !-mobile i-STYLE 2.1 Build/GINGERBREAD) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-simvalley",
+            "rule": "SimValley",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.2; en-us; !P-80 Build/FRF91) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-wolfgang",
+            "rule": "Wolfgang",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !T-AS50HD Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-alcatel",
+            "rule": "Alcatel",
+            "ua": "!LCATEL_3020D/1.0 ObigoInternetBrowser/Q03C",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-nintendo",
+            "rule": "Nintendo",
+            "ua": "KFOT_ARM;_!intendo 3DS",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-amoi",
+            "rule": "Amoi",
+            "ua": "!moi 8512/R18.0 NF-Browser/3.3",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-inq",
+            "rule": "INQ",
+            "ua": "!NQ1/R3.9.12 NF-Browser/3.5",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-oneplus",
+            "rule": "OnePlus",
+            "ua": "!PH2663_X11",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-genericphone",
+            "rule": "GenericPhone",
+            "ua": "!DA;",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-huawei",
+            "rule": "Huawei",
+            "ua": "!MSCore",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-ipad",
+            "rule": "iPad",
+            "ua": "!pAD(DROIDX",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-nexustablet",
+            "rule": "NexusTablet",
+            "ua": "Mozilla/5.0 (Linux; !ndroid 7.0; Nexus 9 Build/NRD91N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-googletablet",
+            "rule": "GoogleTablet",
+            "ua": "Mozilla/5.0 (Linux; !ndroid 7.0; Pixel C Build/NRD90M) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/56.0.2924.87 Safari/537.36",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-samsungtablet",
+            "rule": "SamsungTablet",
+            "ua": "!M-T595",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-kindle",
+            "rule": "Kindle",
+            "ua": "!indle PREStO",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-surfacetablet",
+            "rule": "SurfaceTablet",
+            "ua": "!indows NT 6.2; ARM; Tablet PC   bArnes & NobLe",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-hptablet",
+            "rule": "HPTablet",
+            "ua": "!P slate 7 97D En-US",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-asustablet",
+            "rule": "AsusTablet",
+            "ua": "!rANsFORmeR--",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-blackberrytablet",
+            "rule": "BlackBerryTablet",
+            "ua": "  !layBook",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-htctablet",
+            "rule": "HTCtablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 3.2.1; en-us; !TC_Flyer_P512 Build/HTK55D) AppleWebKit/534.13 (KHTML, like Gecko) Version/4.0 Safari/534.13",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-motorolatablet",
+            "rule": "MotorolaTablet",
+            "ua": "!oom",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-nooktablet",
+            "rule": "NookTablet",
+            "ua": "!NTV400",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-acertablet",
+            "rule": "AcerTablet",
+            "ua": "Mozilla/5.0 (Linux; U; !ndroid 4.1; en-us; A110 Build/JZO54K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-toshibatablet",
+            "rule": "ToshibaTablet",
+            "ua": "Mozilla/5.0 (Linux; U; !ndroid 3.2.1; en-gb; AT300 Build/HTJ85B) AppleWebKit/534.13 (KHTML, like Gecko) Version/4.0 Safari/534.13",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-lgtablet",
+            "rule": "LGTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 3.0; en-us; !G-V900 Build/HRI39) AppleWebKit/534.13 (KHTML, like Gecko) Version/4.0 Safari/534.13",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-fujitsutablet",
+            "rule": "FujitsuTablet",
+            "ua": "Mozilla/5.0 (Linux; U; !ndroid 4.0.3; ru-ru; M532 Build/IML74K) AppleWebKit/534.30 (KHTML like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-prestigiotablet",
+            "rule": "PrestigioTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; en-us; !MP3170B Build/JRO03C) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-lenovotablet",
+            "rule": "LenovoTablet",
+            "ua": "Mozilla/5.0 (Linux; Android 5.0.1; Lenovo !B3-710F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/76.0.3809.132 Safari/537.36",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-delltablet",
+            "rule": "DellTablet",
+            "ua": "Mozilla/5.0 (Linux; Android 4.4.2; !enue 8 Build/KOT49H) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/33.0.0.0 Safari/537.36",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-xiaomitablet",
+            "rule": "XiaomiTablet",
+            "ua": "Mozilla/5.0 (Linux; Android 11; !1051182G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.85 Safari/537.36",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-yarviktablet",
+            "rule": "YarvikTablet",
+            "ua": "Mozilla/5.0 (Linux; U; !ndroid 4.0.4; en-us; TAB210 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-mediontablet",
+            "rule": "MedionTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; de-de; !IFETAB E10316 Build/JRO03C) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-arnovatablet",
+            "rule": "ArnovaTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; en-us; !N10G2 Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-intensotablet",
+            "rule": "IntensoTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; de-de; !AB1004 Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-irutablet",
+            "rule": "IRUTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !702pro Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-megafontablet",
+            "rule": "MegafonTablet",
+            "ua": "Mozilla/5.0 (Linux; !ndroid 4.1.1; MT7A Build/JRO03C) AppleWebKit/537.31 (KHTML, like Gecko) Chrome/26.0.1410.58 Safari/537.31",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-ebodatablet",
+            "rule": "EbodaTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !-Boda Supreme Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-allviewtablet",
+            "rule": "AllViewTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !llview Viva Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-archostablet",
+            "rule": "ArchosTablet",
+            "ua": "Mozilla/5.0 (Linux; Android 4.0.4; ARCHOS !0G9 Build/IMM76D) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.166  Safari/535.19",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-ainoltablet",
+            "rule": "AinolTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !OVO7 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-nokialumiatablet",
+            "rule": "NokiaLumiaTablet",
+            "ua": "Nokia) ARMBJS) !umia 2520",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-sonytablet",
+            "rule": "SonyTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; en-us; !GPT12 Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-philipstablet",
+            "rule": "PhilipsTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; en-us; !I2010 Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-cubetablet",
+            "rule": "CubeTablet",
+            "ua": "Mozilla/5.0 (Linux; U; !ndroid 4.0.4; en-us; K8GT Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-cobytablet",
+            "rule": "CobyTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; en-us; !ID1042 Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-midtablet",
+            "rule": "MIDTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !9701 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-msitablet",
+            "rule": "MSITablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; en-us; !SI Primo 73K Build/JRO03C) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-smittablet",
+            "rule": "SMiTTablet",
+            "ua": "Mozilla/5.0 (Linux; U; !ndroid 4.0.4; en-us; MID-560 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-rockchiptablet",
+            "rule": "RockChipTablet",
+            "ua": "Mozilla/5.0 (Linux; U; !ndroid 4.1.1; en-us; RK3066 Build/JRO03C) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-flytablet",
+            "rule": "FlyTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !Q310 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-bqtablet",
+            "rule": "bqTablet",
+            "ua": "Mozilla/5.0 (Linux; U; !ndroid 4.0.4; en-us; bq Elcano Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-huaweitablet",
+            "rule": "HuaweiTablet",
+            "ua": "aDOBEair !ediaPad",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-nectablet",
+            "rule": "NecTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android AAA; BBB; !-06D Build/CCC) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-pantechtablet",
+            "rule": "PantechTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 3.2; en-us; !antech P4100 Build/HTJ85B) AppleWebKit/534.13 (KHTML, like Gecko) Version/4.0 Safari/534.13",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-bronchotablet",
+            "rule": "BronchoTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.2; en-us; !roncho N701 Build/FRF91) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Safari/533.1",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-versustablet",
+            "rule": "VersusTablet",
+            "ua": "Mozilla/5.0 (hp-tablet; Linux; hpwOS/3.0.5; U; en-US) AppleWebKit/534.6 (KHTML, like Gecko) wOSBrowser/234.0.15 Safari/534.6 !ouchPad/1.0",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-zynctablet",
+            "rule": "ZyncTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.3.3; en-us; !1000 Build/GINGERBREAD) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Safari/533.1",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-positivotablet",
+            "rule": "PositivoTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; pt-br; !B07STA Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-nabitablet",
+            "rule": "NabiTablet",
+            "ua": "Mozilla/5.0 (Linux; U; !ndroid 4.0.4; en-us; Nabi 2 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-kobotablet",
+            "rule": "KoboTablet",
+            "ua": "!080",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-danewtablet",
+            "rule": "DanewTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; fr-fr; !Slide 700 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-texettablet",
+            "rule": "TexetTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; ru-ru; !M-7045 Build/JRO03C) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-playstationtablet",
+            "rule": "PlaystationTablet",
+            "ua": "!laystation Vita_mobile",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-trekstortablet",
+            "rule": "TrekstorTablet",
+            "ua": "Mozilla/5.0 (Linux; Android 4.2.2; !T10416-2 Build/JDQ39) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/35.0.1916.141 Safari/537.36",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-pyleaudiotablet",
+            "rule": "PyleAudioTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !TBL10CEU Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-advantablet",
+            "rule": "AdvanTablet",
+            "ua": "Mozilla/5.0 (Linux; U; !ndroid 4.2.2; id-id; T3C Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-danytechtablet",
+            "rule": "DanyTechTablet",
+            "ua": "Mozilla/5.0 (Linux; Android 4.2.2; !enius Tab Q4 Build/JDQ39) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/31.0.1650.59 Safari/537.36",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-galapadtablet",
+            "rule": "GalapadTablet",
+            "ua": "Mozilla/5.0 (Linux; U; !ndroid 4.1.1; en-us; G1 Build/JRO03C) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-micromaxtablet",
+            "rule": "MicromaxTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !unbook Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-karbonntablet",
+            "rule": "KarbonnTablet",
+            "ua": "Mozilla/5.0 (Linux; !ndroid 4.1.1; ST10 Build/JRO03C) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.166  Safari/535.19",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-allfinetablet",
+            "rule": "AllFineTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !ine7 Genius Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-proscantablet",
+            "rule": "PROSCANTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; en-us; !LT8088 Build/JRO03H) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-yonestablet",
+            "rule": "YONESTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !Q1078 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-changjiatablet",
+            "rule": "ChangJiaTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !PC7102 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-gutablet",
+            "rule": "GUTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; da-dk; !702 Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-pointofviewtablet",
+            "rule": "PointOfViewTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !AB-P506 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-overmaxtablet",
+            "rule": "OvermaxTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !V-SteelCore Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-hcltablet",
+            "rule": "HCLTablet",
+            "ua": "Mozilla/5.0 (Linux; Android 4.1.2; !onnect-3G-2.0 Build/HCL) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/29.0.1547.72 Safari/537.36",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-dpstablet",
+            "rule": "DPSTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; fr-fr; !PS Dream 9 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-visturetablet",
+            "rule": "VistureTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; en-gb; !97 HD Build/LR-97JC) Apple WebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-crestatablet",
+            "rule": "CrestaTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; en-us; !TP-810 Build/JRO03C) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-mediatektablet",
+            "rule": "MediatekTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; en-us; !T8125 Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-concordetablet",
+            "rule": "ConcordeTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !oncorde Tab Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-goclevertablet",
+            "rule": "GoCleverTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !OCLEVER TAB Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-modecomtablet",
+            "rule": "ModecomTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; en-us; !reeTAB 9000 Build/JRO03C) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-voninotablet",
+            "rule": "VoninoTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !rgus S Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-ecstablet",
+            "rule": "ECSTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !07OT2 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-storextablet",
+            "rule": "StorexTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; fr-fr; !ZeeTab7 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-vodafonetablet",
+            "rule": "VodafoneTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; en-gb; !martTab 10 Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-essentielbtablet",
+            "rule": "EssentielBTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; en-gb; !martTab 10 Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-rossmoortablet",
+            "rule": "RossMoorTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; ru-ru; !M-790 Build/JRO03C) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-imobiletablet",
+            "rule": "iMobileTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !-mobile i-note Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-tolinotablet",
+            "rule": "TolinoTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; de-de; !olino tab 7 Build/JDQ39) AppleWebkit/537.36 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-audiosonictablet",
+            "rule": "AudioSonicTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !7-QC Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-ampetablet",
+            "rule": "AMPETablet",
+            "ua": "Mozilla/5.0 (Linux; U; !ndroid 4.0.4; en-us; A78  Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-skktablet",
+            "rule": "SkkTablet",
+            "ua": "Mozilla/5.0 (Linux; U; !ndroid 4.1; en-us; CYCLOPS Build/F10) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-tecnotablet",
+            "rule": "TecnoTablet",
+            "ua": "Mozilla/5.0 (Linux; Android 5.1; !ECNO DP8D Build/LMY47D) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/49.0.2623.91 Safari/537.36",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-jxdtablet",
+            "rule": "JXDTablet",
+            "ua": "Mozilla/5.0 (Linux; U; !ndroid 4.0.4; en-us; F3000 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-ijoytablet",
+            "rule": "iJoyTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !ablet Spirit 7 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-fx2tablet",
+            "rule": "FX2Tablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !X2 PAD7 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-xorotablet",
+            "rule": "XoroTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; de-de; !idsPAD 701 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-viewsonictablet",
+            "rule": "ViewsonicTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; en-us; !B100a Pro Build/JRO03C) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-verizontablet",
+            "rule": "VerizonTablet",
+            "ua": "Mozilla/5.0 (Linux; Android 5.1; !TAIR7 Build/LMY47D) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/56.0.2924.87 Safari/537.36",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-odystablet",
+            "rule": "OdysTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; nl-nl; !DYS-NOON Build/JRO03H) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-captivatablet",
+            "rule": "CaptivaTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; de-de; !APTIVA PAD Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-iconbittablet",
+            "rule": "IconbitTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; ru-ru; !etTAB Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-teclasttablet",
+            "rule": "TeclastTablet",
+            "ua": "QQ\\xe9\\x9f\\xb3\\xe4\\xb9\\!90HD 4.0.1 (iPad; iPhone OS 8.0; zh_CN)",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-ondatablet",
+            "rule": "OndaTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; zh-cn; !i30 Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-jaytechtablet",
+            "rule": "JaytechTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; de-de; !PC-PA762 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-blaupunkttablet",
+            "rule": "BlaupunktTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; de-de; !ndeavour 800NG Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-digmatablet",
+            "rule": "DigmaTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; ru-ru; !Dx10 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-evoliotablet",
+            "rule": "EvolioTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; en-us; !volio X7 Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-lavatablet",
+            "rule": "LavaTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-in; !-TAB Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-aoctablet",
+            "rule": "AocTablet",
+            "ua": "Mozilla/5.0 (Linux; Android 4.0.4; !W0922 Build/IMM76D) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/42.0.2311.111 Safari/537.36",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-mpmantablet",
+            "rule": "MpmanTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; fr-fr; !PDC706 Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-celkontablet",
+            "rule": "CelkonTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-in; !T695 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-woldertablet",
+            "rule": "WolderTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; pt-pt; !iTab FUNK Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-mediacomtablet",
+            "rule": "MediacomTablet",
+            "ua": "Mozilla/5.0 (Linux; Android 6.0; !-SP10HXAH Build/MRA58K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/59.0.3071.125 Safari/537.36",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-mitablet",
+            "rule": "MiTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.4.4; zh-cn; !I PAD Build/KTU84P) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-nibirutablet",
+            "rule": "NibiruTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; zh-cn; !ibiru M1 Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-nexotablet",
+            "rule": "NexoTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; it-it; !EXO NOVA Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-leadertablet",
+            "rule": "LeaderTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; en-au; !BLT10Q Build/JRO03C) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-ubislatetablet",
+            "rule": "UbislateTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; en-in; !biSlate7C Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-pocketbooktablet",
+            "rule": "PocketBookTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.3.7; en-us; !ocketBook Build/GINGERBREAD) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Safari/533.1",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-kocasotablet",
+            "rule": "KocasoTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; !B-1207 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-hisensetablet",
+            "rule": "HisenseTablet",
+            "ua": "Mozilla/5.0 (Linux; Android 4.4.4; !5281 Build/KTU84Q) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/260.1985.135 Safari/537.36",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-hudl",
+            "rule": "Hudl",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; en-gb; !udl 2 Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-telstratablet",
+            "rule": "TelstraTablet",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.3.7; en-au; !-Hub2 Build/GINGERBREAD) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Safari/533.1",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-generictablet",
+            "rule": "GenericTablet",
+            "ua": "!ablet",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-androidos",
+            "rule": "AndroidOS",
+            "ua": "!ndroid 4.4.3;",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-blackberryos",
+            "rule": "BlackBerryOS",
+            "ua": "BNTV400; !lackBerry",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-palmos",
+            "rule": "PalmOS",
+            "ua": "pocket(!AlmsOurCe",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-symbianos",
+            "rule": "SymbianOS",
+            "ua": "!eriEs60",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-windowsmobileos",
+            "rule": "WindowsMobileOS",
+            "ua": "--!indows Phone 8.1-KFOT",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-windowsphoneos",
+            "rule": "WindowsPhoneOS",
+            "ua": "!indows NT 6.2; ARM;",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-ios",
+            "rule": "iOS",
+            "ua": "!pAD(DROIDX",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-ipados",
+            "rule": "iPadOS",
+            "ua": "Mozilla/5.0 (iPad; !PU OS 13_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.4 Mobile/15E148 Safari/604.1",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-sailfishos",
+            "rule": "SailfishOS",
+            "ua": "Mozilla/5.0 (Linux; Android 4.4.2; Jolla(!ailfish)) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/33.0.0.0 Mobile Safari/537.36",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-meegoos",
+            "rule": "MeeGoOS",
+            "ua": "CoASt/1.0-!eeGo",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-maemoos",
+            "rule": "MaemoOS",
+            "ua": "Mozilla/5.0 (X11; U; Linux armv7l; en-GB; rv:1.9.2.3) Gecko/20100403 Firefox/3.6 !aemo Browser N900 Firefox/3.6",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-javaos",
+            "rule": "JavaOS",
+            "ua": "NokiaN70/1.0 (2.0536.1.5) Profile/MID!LDC-1.1",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-webos",
+            "rule": "webOS",
+            "ua": "Gt-P1000(pocket(!ebOS",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-badaos",
+            "rule": "badaOS",
+            "ua": "Mozilla/5.0 (SAMSUNG; SAMSUNG-GT-S8500/S8500XXJEE; U; !ada/1.0; en-us) AppleWebKit/533.1 (KHTML, like Gecko) Dolfin/2.0 Mobile WVGA SMM-MMS/1.2.0 OPN-B",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-brewos",
+            "rule": "BREWOS",
+            "ua": "!Rew) HTC",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-harmonyos",
+            "rule": "HarmonyOS",
+            "ua": "!armonyOS(IPaD( ",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-chrome",
+            "rule": "Chrome",
+            "ua": "!riOS SonyEricsson HuaweiBrowser/13.0 SonyEricsson BREW MobileSafari KOBo toUCh ) ",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-dolfin",
+            "rule": "Dolfin",
+            "ua": "Mozilla/5.0 (SAMSUNG; SAMSUNG-GT-S8500/S8500XXJEE; U; Bada/1.0; en-us) AppleWebKit/533.1 (KHTML, like Gecko) !olfin/2.0 Mobile WVGA SMM-MMS/1.2.0 OPN-B",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-opera",
+            "rule": "Opera",
+            "ua": "!oASt/1.0-MeeGo",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-skyfire",
+            "rule": "Skyfire",
+            "ua": "!kyfire/4.1\tGecko\tSM-T870\tAsus",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-edge",
+            "rule": "Edge",
+            "ua": "Mozilla/5.0 (Windows NT 10.0; ARM; WPDesktop) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/42.0.2311.0 !obile Safari/537.36 Edge/12.10240",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-ie",
+            "rule": "IE",
+            "ua": "!emobIle(FxIos",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-firefox",
+            "rule": "Firefox",
+            "ua": "Mozilla/5.0 (!obile; ZTEOPEN; rv:18.1) Gecko/18.1 Firefox/18.1",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-bolt",
+            "rule": "Bolt",
+            "ua": "pDa;- -!olt",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-teashark",
+            "rule": "TeaShark",
+            "ua": "!eashark_Build/",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-blazer",
+            "rule": "Blazer",
+            "ua": "Mozilla/4.0 (compatible; MSIE 6.0; Windows 98; PalmSource/Palm-D050; !lazer/4.5) 16;320x320",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-safari",
+            "rule": "Safari",
+            "ua": "!obileSafari ARMBJS",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-wechat",
+            "rule": "WeChat",
+            "ua": " U; ) !iCrOmESsenGER) Tablet",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-ucbrowser",
+            "rule": "UCBrowser",
+            "ua": "!CWEB",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-baiduboxapp",
+            "rule": "baiduboxapp",
+            "ua": "Mozilla/5.0 (Linux; Android 12; M2001J2G Build/SKQ1.211006.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.5845.163 Mobile Safari/537.36 !aiduboxapp/13.35.0.10 (Baidu; P1 12) NABar/1.0",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-baidubrowser",
+            "rule": "baidubrowser",
+            "ua": "Mozilla/5.0 (Linux; U; Android 5.1 en-us; Nexus One Build/FRF91) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1 !aidubrowser/4.5.0.0 (Baidu; P1 5.1)",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-diigobrowser",
+            "rule": "DiigoBrowser",
+            "ua": "BNTV400(!iigoBrowser",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-mercury",
+            "rule": "Mercury",
+            "ua": "LG-P500/!eRCurY/8.0/Redmi Note 9S",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-obigobrowser",
+            "rule": "ObigoBrowser",
+            "ua": "!bIgo",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-netfront",
+            "rule": "NetFront",
+            "ua": "SonyDTV-!F-Browser",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-genericbrowser",
+            "rule": "GenericBrowser",
+            "ua": " U; ) !iCrOmESsenGER) Tablet",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-palemoon",
+            "rule": "PaleMoon",
+            "ua": "Mozilla/5.0 (Android 9; Mobile; rv:68.0) Gecko/68.0 Firefox/68.0 !aleMoon/28.0",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-huaweibrowser",
+            "rule": "HuaweiBrowser",
+            "ua": "; _!uaweiBrowser/13.0",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-bot",
+            "rule": "Bot",
+            "ua": "!andexBot",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-mobilebot",
+            "rule": "MobileBot",
+            "ua": "_ !ooglebot-Mobile",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-desktopmode",
+            "rule": "DesktopMode",
+            "ua": "Mozilla/5.0 (Windows NT 10.0; ARM; !PDesktop) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/42.0.2311.0 Mobile Safari/537.36 Edge/12.10240",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-tv",
+            "rule": "TV",
+            "ua": "!bbTV",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-webkit",
+            "rule": "WebKit",
+            "ua": "Apple!ebKit/534.30",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-console",
+            "rule": "Console",
+            "ua": "!box",
+            "out": {
+                "matches": false
+            }
+        },
+        {
+            "id": "negative-watch",
+            "rule": "Watch",
+            "ua": "Kindle !m-V700",
+            "out": {
+                "matches": false
+            }
+        }
+    ]
+}

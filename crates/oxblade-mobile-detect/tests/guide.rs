@@ -184,36 +184,29 @@ fn cookbook_store_link() {
 /// `docs/cookbook.md`: a cache key per device class.
 #[test]
 fn cookbook_cache_key() {
-    /// The class of device a page was rendered for: one input to the key of a cached page.
-    fn device_class(user_agent: &str) -> &'static str {
-        let detect = MobileDetect::from_user_agent(user_agent);
-        if detect.is_tablet() {
-            "tablet"
-        } else if detect.is_mobile() {
-            "mobile"
-        } else {
-            "desktop"
-        }
+    fn device_cache_key(detect: &MobileDetect) -> String {
+        format!("mobile={}:tablet={}", detect.is_mobile(), detect.is_tablet())
     }
 
-    assert_eq!(
-        device_class(
-            "Mozilla/5.0 (iPad; CPU OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1"
-        ),
-        "tablet"
-    );
-    assert_eq!(
-        device_class(
-            "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"
-        ),
-        "mobile"
-    );
-    assert_eq!(
-        device_class(
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-        ),
-        "desktop"
-    );
+    for (mobile, tablet) in [(false, false), (false, true), (true, false), (true, true)] {
+        let detect = MobileDetect::from_headers([
+            (
+                "CloudFront-Is-Mobile-Viewer",
+                if mobile { "true" } else { "false" },
+            ),
+            (
+                "CloudFront-Is-Tablet-Viewer",
+                if tablet { "true" } else { "false" },
+            ),
+        ]);
+        assert_eq!(
+            device_cache_key(&detect),
+            format!("mobile={mobile}:tablet={tablet}")
+        );
+    }
+
+    let tablet = MobileDetect::from_headers([("CloudFront-Is-Tablet-Viewer", "true")]);
+    assert_eq!(device_cache_key(&tablet), "mobile=false:tablet=true");
 }
 
 /// `docs/troubleshooting.md`: a tag glued to a word, an argument oxblade can read, and a PHP

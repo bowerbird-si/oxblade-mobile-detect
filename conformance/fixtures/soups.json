@@ -4751,6 +4751,784 @@
                     "Motorola"
                 ]
             }
+        },
+        {
+            "id": "soup-400",
+            "ua": "DIIGObRowseRPalmSourceBNTV400",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Palm",
+                    "NookTablet",
+                    "PalmOS",
+                    "DiigoBrowser"
+                ]
+            }
+        },
+        {
+            "id": "soup-401",
+            "ua": "ipAD(DROIDX",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Motorola",
+                    "iPad",
+                    "iOS"
+                ]
+            }
+        },
+        {
+            "id": "soup-402",
+            "ua": "OpR/108.0.0.0",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "soup-403",
+            "ua": "Nexus 7_DuckDuckBot",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "soup-404",
+            "ua": "WvWindows Phone 8.1x11XiaoMi",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Xiaomi",
+                    "WindowsMobileOS",
+                    "WindowsPhoneOS"
+                ]
+            }
+        },
+        {
+            "id": "soup-405",
+            "ua": "hBBTV Series60",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "GenericPhone",
+                    "SymbianOS",
+                    "TV"
+                ]
+            }
+        },
+        {
+            "id": "soup-406",
+            "ua": "SM-G950F/Mobile Safari/537.36/Silk/2.8",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Samsung"
+                ]
+            }
+        },
+        {
+            "id": "soup-407",
+            "ua": "tApAtALK/Symbian/Googlebot-Mobile/Tablet/Nexus 7",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "GenericPhone",
+                    "GenericTablet",
+                    "SymbianOS",
+                    "Bot",
+                    "MobileBot"
+                ]
+            }
+        },
+        {
+            "id": "soup-408",
+            "ua": "goanna kOBO touCh BNTV400 _",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "NookTablet",
+                    "KoboTablet"
+                ]
+            }
+        },
+        {
+            "id": "soup-409",
+            "ua": "silK/2.8-A100-SonyEricsson",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Sony",
+                    "GenericPhone"
+                ]
+            }
+        },
+        {
+            "id": "soup-410",
+            "ua": "HbbTV",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "TV"
+                ]
+            }
+        },
+        {
+            "id": "soup-411",
+            "ua": "PadFone Lumia 2520 MID-WCDMA",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "NokiaLumia",
+                    "AsusTablet",
+                    "NokiaLumiaTablet",
+                    "GenericTablet"
+                ]
+            }
+        },
+        {
+            "id": "soup-412",
+            "ua": "teashark\tXiaoMi",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Xiaomi",
+                    "TeaShark"
+                ]
+            }
+        },
+        {
+            "id": "soup-413",
+            "ua": "SonyEricsson(rk30sdk(pLAYboOK(Asus",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Sony",
+                    "GenericPhone",
+                    "BlackBerryTablet",
+                    "GenericTablet"
+                ]
+            }
+        },
+        {
+            "id": "soup-414",
+            "ua": "ARM PlAYstAtiOn vitA  ( ) ",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "PlaystationTablet",
+                    "Console"
+                ]
+            }
+        },
+        {
+            "id": "soup-415",
+            "ua": "bingbot HP Slate 7 MobileSafari",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "HPTablet",
+                    "Safari",
+                    "Bot"
+                ]
+            }
+        },
+        {
+            "id": "soup-416",
+            "ua": "Mobile/SM-V700",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "Watch"
+                ]
+            }
+        },
+        {
+            "id": "soup-417",
+            "ua": "BREW DuckDuckBot",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "BREWOS"
+                ]
+            }
+        },
+        {
+            "id": "soup-418",
+            "ua": "Twitterbot; LogicPD Zoom2; BNtv400; Tablet",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "NookTablet",
+                    "GenericTablet",
+                    "Bot"
+                ]
+            }
+        },
+        {
+            "id": "soup-419",
+            "ua": "Android-arm-_-pda;",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "GenericPhone",
+                    "AndroidOS"
+                ]
+            }
+        },
+        {
+            "id": "soup-420",
+            "ua": "reDMi Note 9s",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Xiaomi"
+                ]
+            }
+        },
+        {
+            "id": "soup-421",
+            "ua": "Windows NT 6.2; ARM;",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "WindowsPhoneOS"
+                ]
+            }
+        },
+        {
+            "id": "soup-422",
+            "ua": "DrOIDX Cph2663 Playstation Vita",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Motorola",
+                    "OnePlus",
+                    "PlaystationTablet",
+                    "Console"
+                ]
+            }
+        },
+        {
+            "id": "soup-423",
+            "ua": "DuckDuckBot wv  ",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "soup-424",
+            "ua": "Googlebot\t (\tSafari\tmObilESafaRI\tAsus",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Safari",
+                    "Bot"
+                ]
+            }
+        },
+        {
+            "id": "soup-425",
+            "ua": "DuckDuckBot\tSM-V700\tsM-t595",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "SamsungTablet",
+                    "Watch"
+                ]
+            }
+        },
+        {
+            "id": "soup-426",
+            "ua": "Amazon CloudFront-Redmi Note 9S-bolt-DuckDuckBot",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Xiaomi",
+                    "Bolt"
+                ]
+            }
+        },
+        {
+            "id": "soup-427",
+            "ua": "AdobeAir xiaomi Kobo Touch",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Xiaomi",
+                    "KoboTablet"
+                ]
+            }
+        },
+        {
+            "id": "soup-428",
+            "ua": "Symbian PlayStation 4",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "GenericPhone",
+                    "SymbianOS",
+                    "Console"
+                ]
+            }
+        },
+        {
+            "id": "soup-429",
+            "ua": "Windows NT 6.2; ARM; Tablet PC   bArnes & NobLe",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "SurfaceTablet",
+                    "WindowsPhoneOS"
+                ]
+            }
+        },
+        {
+            "id": "soup-430",
+            "ua": "PDA;-/-AdobeAir",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "GenericPhone"
+                ]
+            }
+        },
+        {
+            "id": "soup-431",
+            "ua": "PLayStAtiOn vita; LogicPD Zoom2; Xbox",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "NookTablet",
+                    "PlaystationTablet",
+                    "GenericTablet",
+                    "Console"
+                ]
+            }
+        },
+        {
+            "id": "soup-432",
+            "ua": "BlackBerryTablet\tlike Mac OS X)\tAmazon CloudFront",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "BlackBerry",
+                    "GenericTablet",
+                    "BlackBerryOS"
+                ]
+            }
+        },
+        {
+            "id": "soup-433",
+            "ua": "BREW-Build",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "BREWOS"
+                ]
+            }
+        },
+        {
+            "id": "soup-434",
+            "ua": "POCket_mobile_x11",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "GenericPhone"
+                ]
+            }
+        },
+        {
+            "id": "soup-435",
+            "ua": "FxiOS) Barnes & Noble",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "soup-436",
+            "ua": "Coast/1.0 sM-T595",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "SamsungTablet",
+                    "Opera"
+                ]
+            }
+        },
+        {
+            "id": "soup-437",
+            "ua": "MotorolaBREWSM-V700VersionARM",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Motorola",
+                    "BREWOS",
+                    "Watch"
+                ]
+            }
+        },
+        {
+            "id": "soup-438",
+            "ua": "iPad GT-P1000 SM-T595 sonyDTv HuaweiBrowser/13.0",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Huawei",
+                    "iPad",
+                    "SamsungTablet",
+                    "iOS",
+                    "HuaweiBrowser",
+                    "TV"
+                ]
+            }
+        },
+        {
+            "id": "soup-439",
+            "ua": "zh-cn HMSCore",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Huawei"
+                ]
+            }
+        },
+        {
+            "id": "soup-440",
+            "ua": "Nexus One-97D-HUaweI",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Nexus",
+                    "Huawei"
+                ]
+            }
+        },
+        {
+            "id": "soup-441",
+            "ua": "WAP POCOPHONE F1 bolt PaleMoon/28.0 like Gecko",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Xiaomi",
+                    "GenericPhone",
+                    "Bolt"
+                ]
+            }
+        },
+        {
+            "id": "soup-442",
+            "ua": "sMarTPHONE sAfaRI/604.1 iPhone; CPU iPhone OS 17_5 like Mac OS X) GOoGlEBOt-MoBiLe x11",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "iPhone",
+                    "GenericPhone",
+                    "iOS",
+                    "Safari",
+                    "Bot",
+                    "MobileBot"
+                ]
+            }
+        },
+        {
+            "id": "soup-443",
+            "ua": "aNdroId\tliKe Gecko",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS"
+                ]
+            }
+        },
+        {
+            "id": "soup-444",
+            "ua": "Xbox/AppleWebKit/534.30",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit",
+                    "Console"
+                ]
+            }
+        },
+        {
+            "id": "soup-445",
+            "ua": "VertU(BlackBerryTablet(SM-V700(NINTENDo 3ds( U; ",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "BlackBerry",
+                    "Vertu",
+                    "Nintendo",
+                    "GenericTablet",
+                    "BlackBerryOS",
+                    "Console",
+                    "Watch"
+                ]
+            }
+        },
+        {
+            "id": "soup-446",
+            "ua": "97D\tPixel C\tEn-us",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "soup-447",
+            "ua": "YandexBot(sM-T595",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "SamsungTablet",
+                    "Bot"
+                ]
+            }
+        },
+        {
+            "id": "soup-448",
+            "ua": "HbbTV/nokiAn95",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "GenericPhone",
+                    "TV"
+                ]
+            }
+        },
+        {
+            "id": "soup-449",
+            "ua": "GT-P1000) XIaOMI) K080) Linux; ) Obigo",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Xiaomi",
+                    "SamsungTablet",
+                    "KoboTablet",
+                    "ObigoBrowser"
+                ]
+            }
+        },
+        {
+            "id": "soup-450",
+            "ua": "AppleWebKit/534.30\tPaleMoon/28.0\txoom\tGooglebot",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "MotorolaTablet",
+                    "Bot",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "soup-451",
+            "ua": "BAIDusPiDER) CriOS",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "soup-452",
+            "ua": "ARMBJS\t \tAsus",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "soup-453",
+            "ua": "iPod HuaweiBrowser/13.0 mobile",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "iPhone",
+                    "Huawei",
+                    "iOS",
+                    "HuaweiBrowser"
+                ]
+            }
+        },
+        {
+            "id": "soup-454",
+            "ua": "KFOT Build",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "soup-455",
+            "ua": "Googlebot-Mobile_SaFAri/604.1_CPH2663_BlackBerry_X11;",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "BlackBerry",
+                    "OnePlus",
+                    "BlackBerryOS",
+                    "Bot",
+                    "MobileBot"
+                ]
+            }
+        },
+        {
+            "id": "soup-456",
+            "ua": "EdgiOS) HbbTV) Android",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "TV"
+                ]
+            }
+        },
+        {
+            "id": "soup-457",
+            "ua": "rk30sdk-Pixel C",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "GenericTablet"
+                ]
+            }
+        },
+        {
+            "id": "soup-458",
+            "ua": "DuckDuckBot; PadFone 2",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AsusTablet"
+                ]
+            }
+        },
+        {
+            "id": "soup-459",
+            "ua": "HuaweiBrowser/13.0MOT-BNtv400Coast/1.0DiigoBrowser",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Motorola",
+                    "Huawei",
+                    "NookTablet",
+                    "Opera",
+                    "DiigoBrowser",
+                    "HuaweiBrowser"
+                ]
+            }
+        },
+        {
+            "id": "soup-460",
+            "ua": "Transformer) AppleWebKit/537.36 (KHTML, like Gecko)",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AsusTablet",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "soup-461",
+            "ua": "POCOPHONE F1/Wv/Series60/Pixel C",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Xiaomi",
+                    "GenericPhone",
+                    "SymbianOS"
+                ]
+            }
+        },
+        {
+            "id": "soup-462",
+            "ua": "bAIDUSPIDEr/BlackBerry/CriOS/GT-P1000/xoOM",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "BlackBerry",
+                    "SamsungTablet",
+                    "MotorolaTablet",
+                    "BlackBerryOS"
+                ]
+            }
+        },
+        {
+            "id": "soup-463",
+            "ua": " ",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
         }
     ]
 }

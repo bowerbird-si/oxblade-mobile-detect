@@ -4,7 +4,7 @@
 
 mod common;
 
-use common::{cases, fixture, header_value, headers, http_name, outputs, paired, text};
+use common::{cases, fixture, header_value, headers, http_name, paired, text};
 use oxblade_mobile_detect::{BladeDirective, MOBILE_HEADERS, MobileDetect, SCRIPT_VERSION, UA_HEADERS};
 use serde_json::Value;
 
@@ -28,13 +28,15 @@ fn fixtures_come_from_the_pinned_image() {
     }
 }
 
-const GROUPS: [&str; 8] = [
+const GROUPS: [&str; 10] = [
     "user-agents",
     "synthetic",
     "soups",
     "headers",
     "is",
     "library",
+    "negative-rules",
+    "vendor-agents",
     "directives",
     "differences",
 ];
@@ -92,7 +94,7 @@ fn soups_match_php() {
 fn every_rule_has_a_positive_witness() {
     // The first User-Agent that shows each rule.
     let mut witnesses: std::collections::BTreeMap<&'static str, String> = Default::default();
-    for group in ["user-agents", "synthetic", "soups"] {
+    for group in ["user-agents", "synthetic", "soups", "vendor-agents"] {
         for (_, case, _) in paired(group) {
             let detect = MobileDetect::from_user_agent(text(&case["ua"]));
             for rule in detect.matching_rules() {
@@ -109,6 +111,31 @@ fn every_rule_has_a_positive_witness() {
     for (rule, user_agent) in &witnesses {
         assert!(MobileDetect::from_user_agent(user_agent).is(rule), "{rule}");
     }
+}
+
+#[test]
+fn vendor_user_agents_match_php() {
+    for (id, case, out) in paired("vendor-agents") {
+        assert_verdicts(&id, &MobileDetect::from_user_agent(text(&case["ua"])), &out);
+    }
+}
+
+#[test]
+fn every_rule_has_a_php_negative_witness() {
+    let cases = paired("negative-rules");
+    let mut rules = std::collections::BTreeSet::new();
+    for (id, case, out) in cases {
+        let rule = text(&case["rule"]);
+        let detect = MobileDetect::from_user_agent(text(&case["ua"]));
+        assert_eq!(
+            out["matches"].as_bool(),
+            Some(false),
+            "{id}: PHP negative witness"
+        );
+        assert!(!detect.is(&rule), "{id}: {rule}");
+        assert!(rules.insert(rule), "{id}: repeated rule");
+    }
+    assert_eq!(rules.len(), 193);
 }
 
 #[test]
@@ -188,7 +215,7 @@ fn is_keys_match_php() {
 
 #[test]
 fn library_facts_match_php() {
-    let out = outputs("library")[0].1.clone();
+    let [(_, _, out)] = paired("library").try_into().expect("one library case");
     assert_eq!(SCRIPT_VERSION, text(&out["script_version"]));
     assert_eq!(SCRIPT_VERSION, text(&out["version"]));
     let php: Vec<String> = out["ua_http_headers"]
@@ -234,7 +261,7 @@ fn library_facts_match_php() {
 /// The PHP classes' `openingTag()`, `alternatingTag()` and `closingTag()`, next to this port's.
 #[test]
 fn the_tag_names_match_the_php_classes() {
-    let out = outputs("library")[0].1.clone();
+    let [(_, _, out)] = paired("library").try_into().expect("one library case");
     let tags = out["directive_tags"]
         .as_array()
         .expect("the eight directive classes");

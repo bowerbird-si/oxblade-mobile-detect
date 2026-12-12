@@ -1,0 +1,3620 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.4.27",
+        "pcre": "10.44 2024-06-07",
+        "locale": "C",
+        "packages": {
+            "brick/math": "1.0.0",
+            "carbonphp/carbon-doctrine-types": "3.2.1",
+            "dflydev/dot-access-data": "v3.0.3",
+            "doctrine/inflector": "2.1.1",
+            "doctrine/lexer": "3.0.3",
+            "dragonmantank/cron-expression": "v3.6.1",
+            "egulias/email-validator": "4.0.5",
+            "fruitcake/php-cors": "v1.4.0",
+            "graham-campbell/result-type": "v1.2.0",
+            "guzzlehttp/guzzle": "8.6.2",
+            "guzzlehttp/promises": "3.2.0",
+            "guzzlehttp/psr7": "3.6.0",
+            "guzzlehttp/uri-template": "v2.0.1",
+            "laravel/framework": "v13.45.0",
+            "laravel/prompts": "v0.3.28",
+            "laravel/serializable-closure": "v2.2.0",
+            "league/commonmark": "2.10.11",
+            "league/config": "v1.2.0",
+            "league/flysystem": "3.36.0",
+            "league/flysystem-local": "3.35.3",
+            "league/mime-type-detection": "1.17.0",
+            "league/uri": "7.10.1",
+            "league/uri-interfaces": "7.10.1",
+            "mobiledetect/mobiledetectlib": "2.8.47",
+            "monolog/monolog": "3.13.0",
+            "nesbot/carbon": "3.15.2",
+            "nette/schema": "v1.4.0",
+            "nette/utils": "v4.1.6",
+            "nunomaduro/termwind": "v2.4.1",
+            "phpoption/phpoption": "1.10.0",
+            "psr/clock": "1.0.0",
+            "psr/container": "2.0.2",
+            "psr/event-dispatcher": "1.0.0",
+            "psr/http-client": "1.0.3",
+            "psr/http-factory": "1.1.0",
+            "psr/http-message": "2.0",
+            "psr/log": "3.0.2",
+            "psr/simple-cache": "3.0.0",
+            "ramsey/collection": "2.1.1",
+            "ramsey/uuid": "4.10.0",
+            "riverskies/laravel-mobile-detect": "1.3",
+            "symfony/clock": "v8.0.8",
+            "symfony/console": "v7.4.24",
+            "symfony/css-selector": "v8.0.9",
+            "symfony/deprecation-contracts": "v3.8.1",
+            "symfony/error-handler": "v8.0.15",
+            "symfony/event-dispatcher": "v8.0.15",
+            "symfony/event-dispatcher-contracts": "v3.8.1",
+            "symfony/finder": "v8.0.14",
+            "symfony/http-foundation": "v8.0.15",
+            "symfony/http-kernel": "v8.0.15",
+            "symfony/mailer": "v8.0.15",
+            "symfony/mime": "v8.0.15",
+            "symfony/polyfill-ctype": "v1.37.0",
+            "symfony/polyfill-intl-grapheme": "v1.43.3",
+            "symfony/polyfill-intl-idn": "v1.43.0",
+            "symfony/polyfill-intl-normalizer": "v1.43.0",
+            "symfony/polyfill-mbstring": "v1.43.3",
+            "symfony/polyfill-php80": "v1.43.0",
+            "symfony/polyfill-php82": "v1.43.0",
+            "symfony/polyfill-php84": "v1.43.0",
+            "symfony/polyfill-php85": "v1.44.0",
+            "symfony/polyfill-php86": "v1.43.0",
+            "symfony/polyfill-time": "v1.42.0",
+            "symfony/polyfill-uuid": "v1.43.0",
+            "symfony/process": "v8.0.13",
+            "symfony/routing": "v8.0.15",
+            "symfony/service-contracts": "v3.8.1",
+            "symfony/string": "v8.0.15",
+            "symfony/translation": "v8.0.14",
+            "symfony/translation-contracts": "v3.8.1",
+            "symfony/uid": "v8.0.9",
+            "symfony/var-dumper": "v8.0.15",
+            "tijsverkoyen/css-to-inline-styles": "v2.4.0",
+            "vlucas/phpdotenv": "v5.8.1",
+            "voku/portable-ascii": "2.1.1"
+        }
+    },
+    "group": "vendor-agents",
+    "cases": [
+        {
+            "id": "vendor-b17b79aa78ab0cc8",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; en-au; TBLT10Q-32GB Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "LeaderTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-565ba4753e05544a",
+            "ua": "Mozilla/5.0 (Linux; Android 4.0.4; MW0922 Build/IMM76D) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/42.0.2311.111 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AocTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-792f64f10ed6e8fb",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; es-us; MW0831Plus Build/JRO03H) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AocTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-944312aa73eb8d3e",
+            "ua": "Mozilla/5.0 (Linux; Android 4.2.1; ME301T Build/JOP40D) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/28.0.1500.94 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AsusTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-2db3026703787a7f",
+            "ua": "Mozilla/5.0 (Linux; Android 4.4.2; K010 Build/KOT49H) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/42.0.2311.111 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AsusTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-d60ab3d1639ba1e4",
+            "ua": "Mozilla/5.0 (Linux; Android 5.0.2; K01E Build/LRX22G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/39.0.2171.93 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AsusTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-738e196d9980917d",
+            "ua": "Mozilla/5.0 (Linux; Android 4.1.2; B1-A71 Build/JZO54K) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.166  Safari/535.19",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AcerTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-2f81bb97db60a7dd",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1; en-us; A110 Build/JZO54K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AcerTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-90bcf715bf720495",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; en-us; A501 Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AcerTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-ceb34adbab03f10b",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; id-id; T3C Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AdvanTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-b20f08dd74c2b1c0",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; en-us; E1C Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AdvanTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-4c87aef9c7b6065f",
+            "ua": "Mozilla/5.0 (Linux; Android 4.1.1; Novo10 Hero Build/20121115) AppleWebKit/535.19 (KHTML like Gecko) Chrome/18.0.1025.166 Safari/535.19",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AinolTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-beefe74f124cef38",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; es-es; novo9-Spark Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AinolTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-60d7f295594221bc",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.3.4; en-us; Ainol Novo8 Advanced Build/GRJ22) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AinolTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-ebf49894555acbaf",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; th-th; ALCATEL ONE TOUCH 7040D Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.2 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Alcatel",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-5ecd4d34a2e5f1ea",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.3.5; it-it; ALCATEL ONE TOUCH 918D Build/GRJ90) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Alcatel",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-cb6706a791ff341a",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; en-us; ALCATEL ONE TOUCH 5037E Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.2 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Alcatel",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-7a35d59d3fb657fc",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; en-gb; FINE7 GENIUS Build/JRO03C) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AllFineTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-3b6999feb85fd75e",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; en-us; AllviewCity Build/JRO03C) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AllViewTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-b82d540e42fddda9",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; en-us; ALLVIEWSPEED Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AllViewTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-3b510abf92036771",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us ; ALLVIEW SPEEDI Build/IMM76D) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1/UCBrowser/8.5.3.246/145/355",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AllViewTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "UCBrowser",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-fed595480bb0558d",
+            "ua": "Mozilla/5.0 (Linux; Android 5.1.1; KFGIWI Build/LVY48F) AppleWebKit/537.36 (KHTML, like Gecko) Silk/56.2.4 like Chrome/56.0.2924.87 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Kindle",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-95713ddb4f89d650",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; en-us; WFJWAE Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Kindle",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-64fb34df60f68ad9",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; en-us; KFOTE Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Kindle",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-788a99196d5b08bb",
+            "ua": "Amoi 8512/R18.0 NF-Browser/3.3",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Amoi",
+                    "NetFront"
+                ]
+            }
+        },
+        {
+            "id": "vendor-5792c94de550a667",
+            "ua": "Mozilla/5.0 (iPad; CPU OS 13_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/92.0.4515.90 Mobile/15E148 Safari/604.1",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "iPad",
+                    "iOS",
+                    "iPadOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-b9c02a3a1d4f026c",
+            "ua": "Mozilla/5.0 (iPad; CPU OS 9_0 like Mac OS X) AppleWebKit/601.1.17 (KHTML, like Gecko) Version/8.0 Mobile/13A175 Safari/600.1.4",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "iPad",
+                    "iOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-3179b59ef0c5a9a9",
+            "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 8_0_2 like Mac OS X) AppleWebKit/600.1.4 (KHTML, like Gecko) CriOS/38.0.2125.59 Mobile/12A405 Safari/600.1.4",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "iPhone",
+                    "iOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-8a874f963a5fca79",
+            "ua": "Mozilla/5.0 (Linux; Android 4.0.4; ARCHOS 80G9 Build/IMM76D) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.166  Safari/535.19",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "ArchosTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-a48fe7538beda6f2",
+            "ua": "Mozilla/5.0 (Linux; Android 4.1.2; Archos 50 Platinum Build/JZO54K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/28.0.1500.94 Mobile Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-e07b228b8ff0b424",
+            "ua": "Mozilla/5.0 (Linux; Android 4.2.2; Archos 90 Neon Build/JDQ39) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/35.0.1916.141 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "ArchosTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-52708346a7f5d4e0",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; fr-fr; AN9G2I Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "ArnovaTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-68df95b106b2b424",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; en-au; T-17B Build/JRO03H) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AudioSonicTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-8218ca773242b671",
+            "ua": "Mozilla/5.0 (Windows NT 5.1; rv:27.0; Avant TriCore) Gecko/20100101 Firefox/27.0",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "vendor-b5a3f3377df63f40",
+            "ua": "Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; Avant Browser; rv:11.0) like Gecko",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "vendor-8f6c1d0ec5c19163",
+            "ua": "Mozilla/5.0 (Windows NT 6.1; WOW64; Avant TriCore) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/30.0.1599.101 Safari/537.36",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-5d02be149a01b22c",
+            "ua": "Mozilla/5.0 (Linux; Android 7.1.1; BBB100-3 Build/NMF26F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/56.0.2924.87 Mobile Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "BlackBerry",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-1dd626882dfa9fe7",
+            "ua": "Mozilla/5.0 (Linux; Android 4.1.2; B1-A71 Build/JZO54K) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.166  Safari/535.19",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "AcerTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-b2e48d07779400d2",
+            "ua": "Mozilla/5.0 (Linux; Android 6.0.1; BBA100-1 Build/6.0.1_0.223.0.064) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.83 Mobile Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "BlackBerry",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-82cf4650dfefb57a",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; de-de; Endeavour 800NG Build/JRO03C) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "BlaupunktTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-462535c1d9cc183b",
+            "ua": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "Bot"
+                ]
+            }
+        },
+        {
+            "id": "vendor-abb92e62dd941e58",
+            "ua": "Mozilla/5.0 (Linux; Android 7.0;) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; AspiegelBot)",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Bot",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-6f835b8857437af7",
+            "ua": "facebookexternalhit/1.0 (+http://www.facebook.com/externalhit_uatext.php)",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "Bot"
+                ]
+            }
+        },
+        {
+            "id": "vendor-b1c17fae966a033a",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.2; es-es; Broncho N701 Build/FRF91) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "BronchoTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-eb10620274622b2c",
+            "ua": "Opera/9.80 (X11; Linux zvav; U; de) Presto/2.8.119 Version/11.10 Mozilla/5.0 (Linux; U; Android 4.1.1; de-de; CAPTIVA PAD 10.1 Build/JRO03H) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "CaptivaTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-1c312afb9547168e",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.3.3; en-us; C771 Build/C771M120) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-1b65a095589bee93",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.2; en-us; Celkon CT 910+ Build/JZO54K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "CelkonTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-6d1a60b74f8b8114",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.3.6; en-US; Celkon*A86 Build/Celkon_A86) AppleWebKit/528.5+ (KHTML, like Gecko) Version/3.1.2 Mobile Safari/525.20.1 UCBrowser/8.7.0.315 Mobile",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Safari",
+                    "UCBrowser",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-e2f0a23fd62c478f",
+            "ua": "CELKON.C64/R2AE SEMC-Browser/4.0.3 Profile/MIDP-2.0 Configuration/CLDC-1.1",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "JavaOS",
+                    "GenericBrowser"
+                ]
+            }
+        },
+        {
+            "id": "vendor-e217b204e3558395",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; pt-br; TPC97113 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "ChangJiaTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-bdd7c2756d02d0a4",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; TPC7102 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "ChangJiaTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-71e12af1d319e5c4",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; en-us; MID8042 Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "CobyTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-51aecca6f7b44274",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.2; en-us; MID7010 Build/FRF85B) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "CobyTablet",
+                    "MIDTablet",
+                    "MpmanTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-1debb8fdd3c79c45",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; en-us; MID7048 Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "CobyTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-5e6c6874952581bc",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; hu-hu; ConCorde tab PLAY Build/JRO03H) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "ConcordeTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-fbeb602f1784a4a5",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; hu-hu; ConCorde Tab T10 Build/JRO03H) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "ConcordeTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-996015af872d708b",
+            "ua": "Mozilla/5.0 (Nintendo WiiU) AppleWebKit/534.52 (KHTML, like Gecko) NX/{Version No} NintendoBrowser/{Version No}.US",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit",
+                    "Console"
+                ]
+            }
+        },
+        {
+            "id": "vendor-86df35113c39e8d6",
+            "ua": "Mozilla/5.0 (Nintendo 3DS; U; ; en) Version/1.7567.US",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Nintendo",
+                    "Console"
+                ]
+            }
+        },
+        {
+            "id": "vendor-4e63b1afb2921084",
+            "ua": "Mozilla/5.0 (Nintendo 3DS; U; ; en) Version/1.7498.US",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Nintendo",
+                    "Console"
+                ]
+            }
+        },
+        {
+            "id": "vendor-906864a018f6e27a",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; nl-nl; CRESTA.CTP888 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "CrestaTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-2112e7418f5eb0f4",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; ru-ru; CUBE U9GT 2 Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "CubeTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-d2707da8004d5f7d",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; en-us; DPS Dream 9 Build/JRO03C) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "DPSTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-a5362d0bb8333d5b",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; es-es; Dslide 700 Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Wiko",
+                    "DanewTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-3afe46ed3dc35c21",
+            "ua": "Mozilla/5.0 (Linux; Android 4.2.2; Genius Tab Q4 Build/JDQ39) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/31.0.1650.59 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "DanyTechTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-fd4717b4850eb0f1",
+            "ua": "Mozilla/5.0 (Linux; Android 4.4.2; Venue 8 3830 Build/KOT49H) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/32.0.1700.99 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "DellTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-1ad9962b8e0aad38",
+            "ua": "Mozilla/5.0 (Linux; Android 4.4.2; Venue 7 HSPA+ Build/KOT49H) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/37.0.2062.117 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "DellTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-9b56dbf427785e49",
+            "ua": "Mozilla/5.0 (Linux; Android 4.4.2; Venue 7 3730 Build/KOT49H) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "DellTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-a3393711772927cd",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; ru-ru; iDx10 3G Build/ICS.b02ref.20120331) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "DigmaTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-e60a412434015ef0",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; it-it; TM105A Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "ECSTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-476e2d7f3ba2d88b",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; ro-ro; E-Boda Supreme XL200IPS Build/JRO03C) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "EbodaTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-8705ae809c014029",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; ro-ro; E-Boda Supreme Dual Core X190 Build/JRO03C) AppleWebKit/534.30 (KHTML like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "EbodaTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-18eb8cfae750d7ae",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; ro-ro; E-boda essential smile Build/JRO03C) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "EbodaTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-f4d3e3290fe9a411",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; en-us; Evolio X7 Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "EvolioTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-56d76067e02824d8",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; ro-ro; ARIA_Mini_wifi Build/JRO03H) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "EvolioTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-3b312c9232f9ed39",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; de-de; FX2 PAD7 RK Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "FX2Tablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-4bd4e7039fcfba3e",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; ru-ru; Fly IQ440; Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Fly",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-2bf684a521e6e057",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.3.6; ru-ru; FLY IQ256 Build/GRK39F) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Fly",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-8c85ab2a1fbbd2c2",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; ja-jp; F-10D Build/V21R48A) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "FujitsuTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-7179c647b946c919",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; ru-ru; M532 Build/IML74K) AppleWebKit/534.30 (KHTML like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "FujitsuTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-2512d2499ca484d1",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; vi-vn; TX-A1301 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "GUTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-df73f7ce3944e83b",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; da-dk; Q702 Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "GUTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-d88852c1e62848e0",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; zh-tw; G1 Build/JRO03C) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "GalapadTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-188708f4673f9bbb",
+            "ua": "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/535.12 (KHTML, like Gecko) Maxthon/3.0 Chrome/18.0.966.0 Safari/535.12",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-a2ca80f2ea93afdb",
+            "ua": "Opera/9.80 (Series 60; Opera Mini/7.0.29482/28.2859; U; ru) Presto/2.8.119 Version/11.10",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Opera"
+                ]
+            }
+        },
+        {
+            "id": "vendor-73a7a3242660eb7b",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; en-us; sdk Build/JRO03E) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-99fd02e5b7793652",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; lv-lv; GOCLEVER TAB A972BK Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "GoCleverTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-17a92355208d55a6",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; pt-pt; GOCLEVER TAB T76 Build/MID) AppleWebKit/534.30 (KHTML like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "SMiTTablet",
+                    "GoCleverTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-cd9af1b9e5d281d9",
+            "ua": "Mozilla/5.0 (Linux; Android 4.0.4; GOCLEVER TAB A104 Build/IMM76D) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.166 Safari/535.19",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "GoCleverTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-0f132d7576852ef3",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; en-us; Google Nexus 4 - 4.1.1 - API 16 - 768x1280 Build/JRO03S) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Nexus",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-9bf9a470c2ee3614",
+            "ua": "Mozilla/5.0 (Linux; Android 5.1; Nexus 5 Build/LMY47D) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/39.0.0.0 Mobile Safari/537.36 momoWebView/6.3.1 android/404(Nexus 5;android 5.1;zh_CN;10;netType/1)",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Nexus",
+                    "AndroidOS",
+                    "Chrome",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-0f133ac33ae9f66e",
+            "ua": "Mozilla/5.0 (Linux; Android 4.2.2; Nexus 4 Build/JDQ39) AppleWebKit/537.31 (KHTML, like Gecko) Chrome/26.0.1410.58 Mobile Safari/537.31",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Nexus",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-dc144395b8d38617",
+            "ua": "Mozilla/5.0 (Linux; Android 4.1.2; Connect-3G-2.0 Build/HCL) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/29.0.1547.72 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "HCLTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-6451b1e19bab4050",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; en-us; U1 Build/HCL ME Tablet U1) AppleWebKit/534.30 (KHTML like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "HCLTablet",
+                    "GenericTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-796512ec8d62be7c",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; en-us; U1 Build/HCL ME Tablet U1) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "HCLTablet",
+                    "GenericTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-0c9b0620e2588894",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; en-gb; HP Slate 7 Build/JRO03H) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "HPTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-105dc8eb2d27333c",
+            "ua": "Mozilla/5.0 (Linux; Android 4.4.2; HP Slate 8 Pro Build/KOT49H) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/35.0.1916.141 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "HPTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-0b3f659503ed25d3",
+            "ua": "Mozilla/5.0 (Linux; Android 4.2.2; Slate 21 Build/JDQ39) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/35.0.1916.138 Safari/537.36 OPR/22.0.1485.78487",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "HPTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-c1ec6fb07b54d148",
+            "ua": "Mozilla/5.0 (Linux; Android 4.4.2; HTC One Build/KOT49H) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/37.0.2062.117 Mobile Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "HTC",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-70dd4754b976ddf8",
+            "ua": "Mozilla/5.0 (Linux; Android 4.4.2; HTC One Build/KOT49H) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/40.0.2214.89 Mobile Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "HTC",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-5fff5b04b3f7e877",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.3.5; en-gb; HTC_ChaCha_A810e Build/GRJ90) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "HTC",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-e7cebec2b6d9465e",
+            "ua": "Mozilla/5.0 (Linux; Android 4.4.4; F5281 Build/KTU84Q) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/260.1985.135 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "HisenseTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-220162e825af6125",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; cs-cz; HUAWEI G510-0200 Build/HuaweiG510-0200) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Huawei",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-59ae27f77b7941ee",
+            "ua": "Mozilla/5.0 (Linux; Android 7.0; WAS-LX3 Build/HUAWEIWAS-LX3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/63.0.3239.111 Mobile Safari/537.36 [FB_IAB/Orca-Android;FBAV/162.0.0.19.90;]",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Huawei",
+                    "AndroidOS",
+                    "Chrome",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-47ad263280abe4dc",
+            "ua": "HUAWEI_T8951_TD/1.0 Android/4.0.4 (Linux; U; Android 4.0.4; zh-cn) Release/05.31.2012 Browser/WAP2.0 (AppleWebKit/534.30) Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Huawei",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-7772bb1a3a653799",
+            "ua": "Mozilla/5.0 (Linux; Android 4.2.2; Hudl HT7S3 Build/JDQ39) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/30.0.1599.82 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Hudl",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-cdcfbc645d8a95f8",
+            "ua": "INQ1/R3.9.12 NF-Browser/3.5",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "INQ",
+                    "NetFront"
+                ]
+            }
+        },
+        {
+            "id": "vendor-7f8463f29cd81401",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; ru-ru; M702pro Build/JRO03C) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "IRUTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-1f29230d2ba5c2fb",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; ru-ru; NetTAB SPACE II Build/JRO03H) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "IconbitTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-835b6ae4eba6042b",
+            "ua": "Mozilla/5.0 (Linux; Android 4.1.1; NT-3702M Build/JRO03C) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/29.0.1547.72 Safari/537.36 OPR/16.0.1212.65583",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "IconbitTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-3bb1be81dca979ab",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; de-de; TAB1004 Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "IntensoTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-5609f8a1178b5d6a",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1.;de-de; INM8002KP Build/JR003H) AppleWebKit/534.30 (KHTML, like Gecko)Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "IntensoTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-9b660beea368f99a",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; en-us; Cloud Y2 Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-2f3201cd9ee8af94",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.3; en-US; Cloud_X2 Build/MocorDroid4.0.1) AppleWebKit/528.5+ (KHTML, like Gecko) Version/3.1.2 Mobile Safari/525.20.1 UCBrowser/9.2.0.419 Mobile",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Safari",
+                    "UCBrowser",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-fd6aad0b50259878",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; en-in; Cloud X5 Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-730f6261f8e0625b",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; F3000 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "JXDTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-cce53869f0a2e611",
+            "ua": "Mozilla/5.0 (Linux; Android 6.0; KT107 Build/LMY47I) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/64.0.3282.137 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "GenericTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-f081bc3cbaffe826",
+            "ua": "Mozilla/5.0 (Linux; Android 4.1.1; ST10 Build/JRO03C) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.166  Safari/535.19",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "KarbonnTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-3bc59b7207a047ca",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.0; en-us;) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1 (Kobo Touch)",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "KoboTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-b0bb9c92f7184f26",
+            "ua": "Mozilla/5.0 (compatible; MSIE 9.0; Windows Phone OS 7.5; Trident/5.0; IEMobile/9.0; LG; LG-E900)",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "LG",
+                    "WindowsPhoneOS",
+                    "IE"
+                ]
+            }
+        },
+        {
+            "id": "vendor-b501c6d16adc39e5",
+            "ua": "Mozilla/5.0 (Linux; U; Android 3.0; en-us; LG-V900 Build/HRI39) AppleWebKit/534.13 (KHTML, like Gecko) Version/4.0 Safari/534.13",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Motorola",
+                    "LGTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-7c0b4dbbbac409d9",
+            "ua": "Mozilla/5.0 (Linux; Android 8.0.0; LM-G710 AppleWebKit/537.36 (KHTML, like Gecko) Chrome/74.0.3729.157 Mobile Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "LG",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-766c9ca2254ec17b",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; en-us; iris402+ Build/iris402+) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-75bb91235d04644c",
+            "ua": "UCWEB/2.0 (Linux; U; Opera Mini/7.1.32052/30.3697; en-US; IRIS402) U2/1.0.0 UCBrowser/9.1.1.420 Mobile",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Opera",
+                    "UCBrowser"
+                ]
+            }
+        },
+        {
+            "id": "vendor-1bbdb70b404fcaf4",
+            "ua": "Mozilla/5.0 (Linux; Android 4.1.2; iris405 Build/LAVAIRIS405) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.166 Mobile Safari/535.19",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-fce1dfca0d4255c2",
+            "ua": "Mozilla/5.0 (Linux; Android 4.4.2; Lenovo A5500-F Build/KOT49H) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/36.0.1985.131 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "LenovoTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-56aaef050caee633",
+            "ua": "Mozilla/5.0 (Linux; Android 7.1.1; Lenovo YT-X703F Build/S100) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "LenovoTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-d1423f5bc2854391",
+            "ua": "Mozilla/5.0 (Linux; Android 5.0.1; Lenovo TB3-710F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/76.0.3809.132 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "LenovoTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-d12b7b6e100500da",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.3.5; el-gr; MSI Enjoy 10 Plus Build/1.2) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "MSITablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-1f65443e288a8cb2",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; fr-fr; MT8377 Build/JRO03C) AppleWebKit/534.30 (KHTML like Gecko) Version/4.0 Safari/534.30/4.05d.1002.m7",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "MediatekTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-965c4016ca4900de",
+            "ua": "Mozilla/5.0 (Linux; Android 6.0; M-SP10HXAH Build/MRA58K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/59.0.3071.125 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "MediacomTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-03cca0004b8040f2",
+            "ua": "Mozilla/5.0 (Linux; Android 6.0.1; M-MPI10C3G Build/MMB29M) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/64.0.3282.137 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "MediacomTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-b0b173ac9948e82f",
+            "ua": "Mozilla/5.0 (Linux; Android 4.1.1; MT7A Build/JRO03C) AppleWebKit/537.31 (KHTML, like Gecko) Chrome/26.0.1410.58 Safari/537.31",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "MegafonTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-1d08e794788477e5",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.3.5; ru-ru; MegaFon V9 Build/GINGERBREAD) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "MegafonTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-0c1c04cec870aa23",
+            "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/534.24 (KHTML, like Gecko) Chrome/71.0.3578.141 Safari/534.24 XiaoMi/MiuiBrowser/12.6.6-gn",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-cb868933b40dcd42",
+            "ua": "Mozilla/5.0 (Linux; Android 10; POCOPHONE F1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/84.0.4147.125 Mobile Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Xiaomi",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-025e3eeb92f88c99",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; zh-cn; MI 2S Build/JRO03L) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30 XiaoMi/MiuiBrowser/1.0",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Xiaomi",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-786e76cd89aef674",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0; xx-xx; Micromax P250(Funbook) Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "MicromaxTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-3ff8e30eff47aefd",
+            "ua": "Mozilla/5.0 (Linux; Android 4.1.1; Micromax A110 Build/JRO03C) AppleWebKit/537.22 (KHTML, like Gecko) Chrome/25.0.1364.169 Mobile Safari/537.22",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Micromax",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-7df9c2abb7a62712",
+            "ua": "Mozilla/5.0 (Mobile; Windows Phone 8.1; Android 4.0; ARM; Trident/7.0; Touch; rv:11.0; IEMobile/11.0; NOKIA; Lumia 635) like iPhone OS 7_0_3 Mac OS X AppleWebKit/537 (KHTML, like Gecko) Mobile Safari/537",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "iPhone",
+                    "NokiaLumia",
+                    "GenericPhone",
+                    "AndroidOS",
+                    "WindowsMobileOS",
+                    "WindowsPhoneOS",
+                    "iOS",
+                    "IE",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-5fcf8b6953b66425",
+            "ua": "Mozilla/5.0 (Windows Phone 10.0; Android 4.2.1; NOKIA; Lumia 830) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/46.0.2486.0 Mobile Safari/537.36 Edge/14.14295",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "NokiaLumia",
+                    "GenericPhone",
+                    "AndroidOS",
+                    "WindowsMobileOS",
+                    "WindowsPhoneOS",
+                    "Chrome",
+                    "Edge",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-c452be40a67777d7",
+            "ua": "Mozilla/5.0 (compatible; MSIE 10.0; Windows NT 6.2; ARM; Trident/6.0; Touch)",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "WindowsPhoneOS"
+                ]
+            }
+        },
+        {
+            "id": "vendor-4bc6eb78a465b56a",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; pl-pl; FreeTAB 1014 IPS X4+ Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "ModecomTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-e4f266491296452b",
+            "ua": "Mozilla/5.0 (Linux; Android 4.1.2; XT919 Build/2_290_2004) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/27.0.1453.90 Mobile Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Motorola",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-4b7b9d4ee33e5d35",
+            "ua": "Mozilla/5.0 (Linux; Android 4.1.2; XT907 Build/9.8.1Q-66) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/27.0.1453.90 Mobile Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Motorola",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-0938d33b7d4a052d",
+            "ua": "Mozilla/5.0 (Linux; Android 4.4.3; XT1039 Build/KXB21.14-L1.31) AppleWebKit/537.36 (KHTML like Gecko) Chrome/35.0.1916.141 Mobile Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-3de6c7a5aa9cbe52",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; fr-fr; MPDC706 Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "MpmanTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-689d170598207f49",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; en-us; MPDC703 Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "MpmanTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-27617187cc9fe832",
+            "ua": "Mozilla/5.0 (Linux; Android 4.4.2; MPQC1010 Build/KVT49L) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "MpmanTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-546bec22658d82f6",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; ja-jp; N-08D Build/A5001911) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "NecTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-7e774408f872eb10",
+            "ua": "Mozilla/5.0 (Linux; U; Android AAA; BBB; N-06D Build/CCC) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "NecTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-8e460bbdef7838e5",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.2.1; en-us; NABI-A Build/MASTER) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "NabiTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-58d1975aec45330e",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; pl-pl; NEXO 3G Build/JRO03H) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30 ACHEETAHI/2100050074",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "NexoTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-61c53fd455e99388",
+            "ua": "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/74.0.3694.0 Mobile Safari/537.36 Chrome-Lighthouse",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Nexus",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-dadba418b9eb4621",
+            "ua": "Mozilla/5.0 (Linux; Android 7.0; Nexus 9 Build/NRD91N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.132 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "NexusTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-e902316e1bfb3820",
+            "ua": "Mozilla/5.0 (Linux; U; Android 5.1 en-us; Nexus One Build/FRF91) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1 baidubrowser/4.5.0.0 (Baidu; P1 5.1)",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Nexus",
+                    "AndroidOS",
+                    "Safari",
+                    "baidubrowser",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-91d1c00f16a3abc9",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; zh-tw; Nibiru H1 Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30 XiaoMi/MiuiBrowser/1.0",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Xiaomi",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-a913677f60866713",
+            "ua": "Mozilla/5.0 (Mobile; Windows Phone 8.1; Android 4.0; ARM; Trident/7.0; Touch; rv:11.0; IEMobile/11.0; Microsoft; Lumia 535 Dual SIM) like iPhone OS 7_0_3 Mac OS X AppleWebKit/537 (KHTML, like Gecko) Mobile Safari/537",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "iPhone",
+                    "NokiaLumia",
+                    "AndroidOS",
+                    "WindowsMobileOS",
+                    "WindowsPhoneOS",
+                    "iOS",
+                    "IE",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-4f96fc8c49a8263d",
+            "ua": "Mozilla/5.0 (Symbian/3; Series60/5.2 NokiaX7-00/022.014; Profile/MIDP-2.1 Configuration/CLDC-1.1 ) AppleWebKit/533.4 (KHTML, like Gecko) NokiaBrowser/7.3.1.37 Mobile Safari/533.4 3gpp-gba",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "GenericPhone",
+                    "SymbianOS",
+                    "JavaOS",
+                    "GenericBrowser",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-008f69d0ebd2ec8d",
+            "ua": "Mozilla/5.0 (SymbianOS/9.2; U; Series60/3.1 NokiaE66-1/510.21.009; Profile/MIDP-2.0 Configuration/CLDC-1.1 ) AppleWebKit/413 (KHTML, like Gecko) Safari/413",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "GenericPhone",
+                    "SymbianOS",
+                    "JavaOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-0c9658f31285a412",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; NOOK BNTV400 Build/ICS) AppleWebKit/534.30 (KHTML like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "NookTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-cb03ab76446a4b96",
+            "ua": "Mozilla/5.0 (Linux; Android 4.0.4; BNTV600 Build/IMM76L) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/28.0.1500.94 Safari/537.36 Hughes-PFB/CID5391275.AID1376709964",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "NookTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-60a1bb2d9adad0b5",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.2.1; en-us; NOOK BNRV200 Build/ERD79 1.4.3) Apple WebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "NookTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-0d90c64838cd2f1a",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; nl-nl; ODYS-NOON Build/JRO03H) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "OdysTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-a02159b0b5e4c04a",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; de-de; NEO_QUAD10 Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "OdysTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-aff3f9595ba7a86b",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; de-de; ODYS-EVO Build/ODYS-EVO) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "HTC",
+                    "OdysTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-a4bb22b064286350",
+            "ua": "Mozilla/5.0 (Linux; Android 7.0; V10 4G Build/NRD90M) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/62.0.3202.94 YaBrowser/17.11.1.628.01 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "OndaTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-ab0bcb49d093a477",
+            "ua": "Mozilla/5.0 (Android; Tablet; rv:37.0) Gecko/37.0 Firefox/37.0",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "GenericTablet",
+                    "AndroidOS",
+                    "Firefox"
+                ]
+            }
+        },
+        {
+            "id": "vendor-ffa1b9d339654d42",
+            "ua": "Mozilla/5.0 (Linux; Android 4.4.2; V812 Core4 Build/KOT49H) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/39.0.2171.93 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "OndaTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-c972e55753408bbd",
+            "ua": "Mozilla/5.0 (Linux; Android 7.1.1; ONEPLUS A3010) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/86.0.4240.185 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "OnePlus",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-5fc3a3e70be66354",
+            "ua": "Mozilla/5.0 (Linux; Android 7.1.1; ONEPLUS A5000 Build/NMF26X; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/60.0.3112.116 Mobile Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "OnePlus",
+                    "AndroidOS",
+                    "Chrome",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-6e6247a88ad91e19",
+            "ua": "Mozilla/5.0 (Linux; Android 4.3; A0001 Build/JLS36C) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/35.0.1916.141 Mobile Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-3ccab9665315d69d",
+            "ua": "Mozilla/5.0 (Windows NT 5.2; WOW64; rv:21.0) Gecko/20100101 Firefox/21.0",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "vendor-fa8677c115fdbb27",
+            "ua": "Mozilla/5.0 (compatible; MSIE 10.0; Windows NT 6.1; WOW64; Trident/6.0)",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": []
+            }
+        },
+        {
+            "id": "vendor-3f9860260f51a9d3",
+            "ua": "HbbTV/1.1.1 (;Panasonic;VIERA 2012;1.261;0071-3103 2000-0000;)",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "TV"
+                ]
+            }
+        },
+        {
+            "id": "vendor-e9f8ec1fd09dfab7",
+            "ua": "Mozilla/5.0 (Linux; Android 7.0.99; Qualcore 1027 4G Build/LMY47D) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.116 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "OvermaxTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-53ecb9ccb0906194",
+            "ua": "OV-SteelCore(B) Mozilla/5.0 (iPad; CPU OS 5_0_1 like Mac OS X) AppleWebKit/534.46 (KHTML, like Gecko) Version/5.1 Mobile/9A405 Safari/7534.48.3",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "iPad",
+                    "OvermaxTablet",
+                    "iOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-a52ef09f47a80599",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; pl-pl; OV-SteelCore Build/ICS.g08refem611.20121010) AppleWebKit/534.30 (KHTML like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "OvermaxTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-5f5cac6fdfd452db",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; en-us; PLT8088 Build/JRO03H) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "PROSCANTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-7f9e6cec4027031e",
+            "ua": "Mozilla/5.0 (Linux; U; Android 3.2.1; en-us; PantechP4100 Build/HTK75) AppleWebKit/534.13 (KHTML, like Gecko) Version/4.0 Safari/534.13",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Pantech",
+                    "PantechTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-94c0c177f143d91b",
+            "ua": "PANTECH-C790/JAUS08312009 Browser/Obigo/Q05A Profile/MIDP-2.0 Configuration/CLDC-1.1",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Pantech",
+                    "JavaOS",
+                    "ObigoBrowser"
+                ]
+            }
+        },
+        {
+            "id": "vendor-78a4e76fbf07ab4c",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.3.3; en-us; ADR8995 4G Build/GRI40) AppleWebKit/533.1 (KHTML like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Pantech",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-a0db3ac4bab5aeb2",
+            "ua": "Philips_T3500/V1 Linux/3.4.5 Android/4.2.2 Release/03.26.2013 Browser/AppleWebKit534.30 Mobile Safari/534.30 MBBMS/2.2 System/Android 4.2.2;",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS"
+                ]
+            }
+        },
+        {
+            "id": "vendor-23c74e3cbf4c45ad",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; ru-ru; Philips W832 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-a4b2bb266b88efd4",
+            "ua": "Mozilla/5.0 (Linux; Android 4.1.1; Build/PI3100.00.00.24) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/35.0.1916.141 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "PhilipsTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-0108ba1ba88b69f0",
+            "ua": "Mozilla/5.0 (Linux; Android 10; Pixel) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/80.0.3987.162 Mobile Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Pixel",
+                    "HTC",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-7365cb61d51da3b4",
+            "ua": "Mozilla/5.0 (Linux; Android 8.1.0; Pixel C Build/OPM8.190405.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/80.0.3987.132 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "Pixel",
+                    "HTC",
+                    "GoogleTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-aacb3a7ef8fe6264",
+            "ua": "Mozilla/5.0 (Linux; Android 9; Pixel 3 XL Build/PQ3A.190801.002; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/76.0.3809.89 Mobile Safari/537.36 T7/11.21 SP-engine/2.17.0 baiduboxapp/11.21.0.10 (Baidu; P1 9)",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Pixel",
+                    "HTC",
+                    "AndroidOS",
+                    "Chrome",
+                    "Safari",
+                    "baiduboxapp",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-70adaf5479e8f789",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.3.7; en-ru; PocketBook A10 3G Build/GRJ90) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "GenericPhone",
+                    "TeclastTablet",
+                    "PocketBookTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-cd3fc3a4691dc56e",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; en-us; POV_TAB-PROTAB30-IPS10 Build/JRO03H) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "PointOfViewTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-4f3186050b935dda",
+            "ua": "Mozilla/5.0 (Linux; Android 5.1.1; MID4X10 Build/LMY47V) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/48.0.2564.95 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "MIDTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-2e41cd603e6ded25",
+            "ua": "Mozilla/5.0 (Linux; Android 4.0.4; TP750 3GGSM Build/IMM76I) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/39.0.2171.93 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "GenericTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-bf50618dcd95d5bc",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; el-gr; PMT5887_3G Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "PrestigioTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-f83031ad1471878a",
+            "ua": "Mozilla/5.0 (Linux; Android 4.4.2; PMT3037_3G Build/KOT49H) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "PrestigioTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-aa3e5d595ac584d1",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.2; sk-sk; PMP7280C3G Build/JZO54K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 MobilSafari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "PrestigioTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-109b66fc05e4ec26",
+            "ua": "Mozilla/5.0 (Linux; Android 4.0.4; PTBL92BC Build/IMM76D) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/31.0.1650.59 Mobile Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "PyleAudioTablet",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-e6233826417f5730",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.3.6; en-us; A2 Build/GRK39F) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-dcb530f0316107aa",
+            "ua": "Mozilla/5.0 (Linux; U; Android 10; en-us; RMX1919 Build/QKQ1.200209.002) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/70.0.3538.80 Mobile Safari/537.36 HeyTapBrowser/45.7.1.9",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Chrome",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-e064e5c354bba6f8",
+            "ua": "Mozilla/5.0 (Linux; U; Android Android 2.1-RK2818-1.0.0; zh-cn; MD701 Build/ECLAIR) AppleWebKit/530.17 (KHTML like Gecko) Version/4.0 Mobile Safari/530.17",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "RockChipTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-3dc34c525b718ca5",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.2.1; hu-hu; RK2818, Build/MASTER) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "RockChipTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-d675c435a2b4b46f",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.1; ru-ru; RM-790 Build/JOP40D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "RossMoorTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-583d53759091f6d9",
+            "ua": "Mozilla/5.0 (Linux; Android 5.1.1; SM-T670 Build/LMY47X) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/56.0.2924.87 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "SamsungTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-7fb6268ae2282ac4",
+            "ua": "Mozilla/5.0 (Linux; Android 12; SM-G781B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/105.0.0.0 Mobile Safari/537.36 EdgA/105.0.1343.50",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Samsung",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-213fc069d8fd0b63",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.2; en-us; SGH-I777 Build/JZO54K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Samsung",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-8025e8c6a867f72e",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1; en-us; CYCLOPS Build/F10) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "SkkTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-e1fa00d71733cd4e",
+            "ua": "Mozilla/5.0 (Linux; Android 8.0.0; SOV34 Build/41.3.C.0.297; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/65.0.3325.109 Mobile Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Sony",
+                    "AndroidOS",
+                    "Chrome",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-816dca1bd11dbb39",
+            "ua": "Mozilla/5.0 (Linux; Android 4.3; D2104 Build/20.0.B.0.84) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/34.0.1847.114 Mobile Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-d8b9ecf4668ff867",
+            "ua": "Mozilla/5.0 (Linux; Android 7.1.1; F8332 Build/41.2.A.2.223) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.83 Mobile Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Sony",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-4ab08732fd0c6758",
+            "ua": "Mozilla/5.0 (Linux; Android 4.1.1; eZee_Tab903 Build/JRO03H) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/32.0.1700.99 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "StorexTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-253bff831cd86296",
+            "ua": "Mozilla/5.0 (Linux; Android 4.1.1; eZee'Tab785 Build/JRO03C) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/31.0.1650.59 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "StorexTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-9a823a6b2ddf2b7a",
+            "ua": "Mozilla/5.0 (Linux; Android 4.0.3; eZee'Tab971 Build/IML74K) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.166  Safari/535.19",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "StorexTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-852f2f19d856dc4f",
+            "ua": "Mozilla/5.0 (SMART-TV; Linux; Tizen 2.3) AppleWebkit/538.1 (KHTML, like Gecko) SamsungBrowser/1.0 TV Safari/538.1",
+            "out": {
+                "mobile": false,
+                "tablet": false,
+                "rules": [
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-5af4915f6fcb08de",
+            "ua": "QQ\\xe9\\x9f\\xb3\\xe4\\xb9\\x90HD 4.0.1 (iPad; iPhone OS 8.0; zh_CN)",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "iPhone",
+                    "iPad",
+                    "TeclastTablet",
+                    "iOS"
+                ]
+            }
+        },
+        {
+            "id": "vendor-8afbb062eb21b8eb",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; zh-cn; Teclast P85(A9D3) Build/IMM76D) AppleWebKit/534.30 (KHTML like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "TeclastTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-e9db19fb67223db8",
+            "ua": "Mozilla/5.0 (Linux; Android 4.4.2; P98 3G\\xE5\\x85\\xAB\\xE6\\xA0\\xB8(A3HY) Build/KOT49H) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "TeclastTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-54c65ee9be823c61",
+            "ua": "Mozilla/5.0 (Linux; Android 5.1; TECNO DP8D Build/LMY47D) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/49.0.2623.91 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "TecnoTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-6eb15bd16f55b170",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; en-us; TECNO P9 Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "TecnoTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-489ab432398310ba",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.3.7; en-au; T-Hub2 Build/TVA301TELBG3) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "TelstraTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-7fc2776f72224bba",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; de-de; tolino tab 7 Build/JDQ39) AppleWebkit/537.36 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "TolinoTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-fad35ed7149780cd",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; de-de; tolino tab 7 Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "TolinoTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-d975e994f6be3d63",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; de-de; tolino tab 8.9 Build/JDQ39) AppleWebKit/534.30 (KHTML like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "TolinoTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-0feb5bb4f188353b",
+            "ua": "Mozilla/5.0 (compatible; MSIE 9.0; Windows Phone OS 7.5; Trident/5.0; IEMobile/9.0; TOSHIBA; TSUNAGI)",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "WindowsPhoneOS",
+                    "IE"
+                ]
+            }
+        },
+        {
+            "id": "vendor-599f9a599d1a7e2e",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.2; it-it; TOSHIBA_FOLIO_AND_A Build/TOSHIBA_FOLIO_AND_A) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "ToshibaTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-776e6a7f921bee2e",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; engb; Build/IMM76D) AppleWebKit/534.46 (KHTML, like Gecko) Version/5.1 Mobile/9A405 Safari/7534.48.3 SurfTab_7.0",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "TrekstorTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-c127011f14475292",
+            "ua": "Mozilla/5.0 (Linux; Android 4.2.2; VT10416-2 Build/JDQ39) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/35.0.1916.141 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "TrekstorTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-daab617611a845c4",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; de-de; ST10216-2A Build/JRO03H) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30;SurfTab_10.1",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "TrekstorTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-569cca232305e974",
+            "ua": "Mozilla/5.0 (Linux; Android 4.4.2; TM1088 Build/KOT49H) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.126 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "GenericTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-456ab69ee1494e7f",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; en-us; UBISLATE7C+ Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "UbislateTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-76b45c76a67e3e7a",
+            "ua": "Mozilla/5.0 (Linux; Android 6.0.1; QTASUN1 Build/MMB29M) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/56.0.2924.87 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "VerizonTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-829d1b2e41c8d4f8",
+            "ua": "Mozilla/5.0 (Linux; Android 5.1.1; QTAQZ3 Build/LMY47V) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/56.0.2924.87 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "VerizonTablet",
+                    "GenericTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-df4549a15c11e74b",
+            "ua": "Mozilla/5.0 (Linux; Android 5.1; QTAIR7 Build/LMY47D) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/56.0.2924.87 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "VerizonTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-a3092fedf5c3e736",
+            "ua": "Mozilla/5.0 (Linux; Android 4.0.4; VS-TOUCHPAD 9 Build/IMM76D) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.166 Mobile Safari/535.19",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "VersusTablet",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-955536c7c9536bfa",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; en-gb; CnM-TOUCHPAD7 Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30 BMID/E67A45B1AB",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "VersusTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-efaa173fb75bdc37",
+            "ua": "OneBrowser/3.5/Mozilla/5.0 (Linux; U; Android 4.0.4; en-gb; TOUCHPAD 7 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "VersusTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "GenericBrowser",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-a9c343e3f6f913af",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.2.1; en-ca; ViewSonic VB733 Build/FRG83) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "ViewsonicTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-3ab69b5c8a29e4ec",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; en-us; VB100a Pro Build/JRO03C) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "ViewsonicTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-28652add7bf1c50b",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.3; de-de; ViewPad 10e Build/IML74K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "ViewsonicTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-93cdb9a1cc05a6c6",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; en-gb; V97 HD Build/LR-97JC) Apple WebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "VistureTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-f1c8d23f855e4683",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; ru-ru; Visture V10 Build/JRO03H) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "VistureTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-6ecad868f7cf7619",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; en-us; Visture V4 Build/JRO03H) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "VistureTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-e9197f3842ebaeaf",
+            "ua": "Mozilla/5.0 (Linux; Android 11; vivo 1951) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/105.0.0.0 Mobile Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-0b59e286c69d6492",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; de-de, SmartTabII7 Build/A2107A_A404_107_055_130124_VODA) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "VodafoneTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-01debd498a095d4e",
+            "ua": "Mozilla/5.0 (Linux; U; Android 3.2; hu-hu; SmartTab10-MSM8260-V02d-Dec022011-Vodafone-HU) AppleWebKit/534.13 (KHTML, like Gecko) Version/4.0",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "GenericPhone",
+                    "VodafoneTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-457213e796c72ff6",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; fr-fr; SmartTAB 1002 Build/JRO03H) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "VodafoneTablet",
+                    "EssentielBTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-a2f02c459b004475",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; en-us; Sirius_Evo_QS Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "VoninoTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-34c7f4e97931e09a",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; en-gb; Q8 Build/JRO03H) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "VoninoTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-0859ad907b829777",
+            "ua": "Mozilla/5.0 (Linux; Android 5.0; WVT101 Build/LRX21M) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/66.0.3359.126 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "GenericTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-d189f1c71c10eadd",
+            "ua": "Mozilla/5.0 (Linux; Android 4.4; miTab LIVE Build/KVT49L) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "WolderTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-400be6de4683a9f8",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; pt-pt; miTab FUNK Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "WolderTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-9eae2b3a62632e59",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.1; nl-nl; AT-AS45q2 Build/JOP40D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Wolfgang",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-4de7884dbe3a996a",
+            "ua": "Mozilla/5.0 (Linux; Android 11; 21051182G) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.85 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "XiaomiTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-bb176f82301538f4",
+            "ua": "Mozilla/5.0 (Linux; U; Android 11; zh-cn; M2012K11C Build/RKQ1.201112.002) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/89.0.4389.116 Mobile Safari/537.36 XiaoMi/MiuiBrowser/15.7.20",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Xiaomi",
+                    "AndroidOS",
+                    "Chrome",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-608720f82888e222",
+            "ua": "Mozilla/5.0 (Linux; U; Android 11; zh-cn; Mi 10 Build/RKQ1.200826.002) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/89.0.4389.116 Mobile Safari/537.36 XiaoMi/MiuiBrowser/15.8.6",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "Xiaomi",
+                    "AndroidOS",
+                    "Chrome",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-1d5c0b1659323453",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.2; de-de; PAD 9720QR Build/PAD 9719QR) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "XoroTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-4a0e475e9f917b67",
+            "ua": "Mozilla/5.0 (Linux; Android 4.2.2; PAD720 Build/JDQ39) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.166 Mobile Safari/535.19",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "XoroTablet",
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-f1799ced7ff9b20d",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.0.4; pl-pl; BC1077 Build/IMM76D) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "YONESTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-aa698399fe8a1062",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.2.1;zh-cn; ZTE V987 Build/JZO54K) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30;",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-dd591c3095c786f4",
+            "ua": "Mozilla/5.0 (Linux; Android 6.0.1; NX549J Build/MMB29M) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/61.0.3163.141 Mobile Safari/537.36 OPR/45.1.2246.125351",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Chrome",
+                    "Opera",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-b6accca8d5b891fc",
+            "ua": "Mozilla/5.0 (compatible; MSIE 9.0; Windows Phone OS 7.5; Trident/5.0; IEMobile/9.0; ZTE; Windows Phone - Internet 7; SFR)",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "WindowsPhoneOS",
+                    "IE"
+                ]
+            }
+        },
+        {
+            "id": "vendor-14a566868081d711",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.3.3; en-us ; Z909 Build/GRI40) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1/UCBrowser/8.4.1.204/145/444",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "ZyncTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "UCBrowser",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-907581f01abfc56e",
+            "ua": "Mozilla/5.0 (Linux; Android 6.0; Aquaris M10 FHD Build/MRA58K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.83 Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "bqTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-037c4641bc3f8dea",
+            "ua": "Mozilla/5.0 (Linux; Android 4.4.2; Aquaris E4 Build/KOT49H) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/61.0.3163.98 Mobile Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Chrome",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-32e4f59231e2776f",
+            "ua": "Mozilla/5.0 (Linux; Android 6.0; Aquaris_M4.5 Build/MRA58K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/51.0.2704.81 Mobile Safari/537.36",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "AndroidOS",
+                    "Chrome",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-1225b70f986ebc1b",
+            "ua": "Mozilla/5.0 (Linux; U; Android 4.1.1; fr-fr; Tablet Planet II-v3 Build/JRO03H) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "iJoyTablet",
+                    "GenericTablet",
+                    "AndroidOS",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-f30b004913fe77da",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.3.4; de-de; SP-80 Build/GRJ22) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "mobile": true,
+                "tablet": false,
+                "rules": [
+                    "SimValley",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        },
+        {
+            "id": "vendor-7c18f7148ec601d0",
+            "ua": "Mozilla/5.0 (Linux; U; Android 2.3.4; ru-ru; TM-7021 Build/GB.m1ref.20120116) AppleWebKit/533.1 (KHTML, like Gecko) Version/4.0 Mobile Safari/533.1",
+            "out": {
+                "mobile": true,
+                "tablet": true,
+                "rules": [
+                    "TexetTablet",
+                    "AndroidOS",
+                    "Safari",
+                    "WebKit"
+                ]
+            }
+        }
+    ]
+}

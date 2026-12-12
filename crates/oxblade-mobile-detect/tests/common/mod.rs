@@ -49,11 +49,11 @@ pub fn fixture(group: &str) -> Value {
 }
 
 /// Every case of a group with PHP's output for it, as `(id, case, out)`. The two are checked to line
-/// up: a test fails here when an output has no case, or comes in another order. For `soups`, whose
-/// inputs the generator builds, the case is the fixture's own.
+/// up: a test fails here when an output has no case, or comes in another order. For generated groups, the fixture also carries
+/// the inputs.
 pub fn paired(group: &str) -> Vec<(String, Value, Value)> {
-    let cases = if group == "soups" {
-        fixture("soups")["cases"]
+    let cases = if matches!(group, "soups" | "negative-rules" | "vendor-agents") {
+        fixture(group)["cases"]
             .as_array()
             .into_iter()
             .flatten()
