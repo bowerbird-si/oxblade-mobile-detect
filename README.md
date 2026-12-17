@@ -16,8 +16,8 @@ Add the crate next to oxblade:
 
 ```toml
 [dependencies]
-oxblade = "0.6"
-oxblade-mobile-detect = "0.2"
+oxblade = "0.7"
+oxblade-mobile-detect = "0.3"
 serde_json = "1"
 ```
 
@@ -115,10 +115,10 @@ The detector itself needs no framework and is always there. The package has no c
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `oxblade-mobile-detect` | `laravel-rust` 0.3 | 0.3.0 | 0.3.0 | 1.99 |
+| `oxblade-mobile-detect` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
 <!-- /kit:compatibility -->
 
-Tested with oxblade 0.6.0, oxblade-laravel 0.6.0 and `laravel-rust` 0.3.0. The detection follows Mobile Detect 2.8.47, the version the PHP package's `^2.8` resolves to at its pin.
+Tested with oxblade 0.7.0, oxblade-laravel 0.6.0 and `laravel-rust` 0.4.0. The detection follows Mobile Detect 2.8.47, the version the PHP package's `^2.8` resolves to at its pin.
 
 <!-- kit:counts -->
 44 tests · 1,474 PHP fixtures · 1 fuzz target (counted by `kit readme`)
