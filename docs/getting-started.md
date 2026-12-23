@@ -8,8 +8,8 @@ Add the crate next to oxblade:
 
 ```toml
 [dependencies]
-oxblade = "0.7"
-oxblade-mobile-detect = "0.3"
+oxblade = "0.8"
+oxblade-mobile-detect = "0.4"
 serde_json = "1"
 ```
 

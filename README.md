@@ -1,7 +1,7 @@
 # oxblade-mobile-detect
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/oxblade-mobile-detect/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/oxblade-mobile-detect/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/oxblade-mobile-detect?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/oxblade-mobile-detect) [![docs.rs](https://img.shields.io/docsrs/oxblade-mobile-detect?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/oxblade-mobile-detect) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%201%2C474%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/oxblade-mobile-detect/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/oxblade-mobile-detect/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/oxblade-mobile-detect?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/oxblade-mobile-detect) [![docs.rs](https://img.shields.io/docsrs/oxblade-mobile-detect?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/oxblade-mobile-detect) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%201%2C474%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE) [![Discord](https://img.shields.io/badge/community-Discord-5865F2?style=flat&logo=discord)](https://bowerbird.si/community)
 <!-- /kit:badges -->
 
 Rust port of [`riverskies/laravel-mobile-detect`](https://github.com/riverskies/laravel-mobile-detect): device detection Blade directives such as @desktop, @mobile, @tablet and @handheld for oxblade and Laravel for Rust. Community package, not affiliated with Laravel.
@@ -16,8 +16,8 @@ Add the crate next to oxblade:
 
 ```toml
 [dependencies]
-oxblade = "0.7"
-oxblade-mobile-detect = "0.3"
+oxblade = "0.8"
+oxblade-mobile-detect = "0.4"
 serde_json = "1"
 ```
 
@@ -115,10 +115,10 @@ The detector itself needs no framework and is always there. The package has no c
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `oxblade-mobile-detect` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
+| `oxblade-mobile-detect` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
 <!-- /kit:compatibility -->
 
-Tested with oxblade 0.7.0, oxblade-laravel 0.6.0 and `laravel-rust` 0.4.0. The detection follows Mobile Detect 2.8.47, the version the PHP package's `^2.8` resolves to at its pin.
+Tested with oxblade 0.8.0, oxblade-laravel 0.8.0 and `laravel-rust` 0.5.0. The detection follows Mobile Detect 2.8.47, the version the PHP package's `^2.8` resolves to at its pin.
 
 <!-- kit:counts -->
 44 tests · 1,474 PHP fixtures · 1 fuzz target (counted by `kit readme`)
