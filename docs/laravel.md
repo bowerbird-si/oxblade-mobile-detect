@@ -8,9 +8,9 @@ Add the crate with its `laravel` feature, and oxblade's Blade provider before th
 
 ```toml
 [dependencies]
-laravel-rust = "0.5"
-oxblade-laravel = "0.8"
-oxblade-mobile-detect = { version = "0.4", features = ["laravel"] }
+laravel-rust = "0.7"
+oxblade-laravel = "0.9"
+oxblade-mobile-detect = { version = "0.5", features = ["laravel"] }
 ```
 
 ```rust
