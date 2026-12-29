@@ -367,11 +367,21 @@ function soups(): array
 /** Take up to three deterministic examples per vendor from Mobile Detect's own test corpus. */
 function vendor_agents(): array
 {
-    $file = __DIR__ . '/vendor/mobiledetect/mobiledetectlib/tests/UA_List.inc.php';
-    if (!is_file($file)) {
+    $dir = __DIR__ . '/vendor/mobiledetect/mobiledetectlib/tests/providers/vendors';
+    if (!is_dir($dir)) {
         return [];
     }
-    $vendors = require $file;
+    // Read provider files in sorted order rather than requiring UA_List.inc.php,
+    // which iterates the directory in filesystem order.
+    $files = glob($dir . '/*.php') ?: [];
+    sort($files, SORT_STRING);
+    $vendors = [];
+    foreach ($files as $file) {
+        $listNew = include $file;
+        if (is_array($listNew)) {
+            $vendors = array_merge($vendors, $listNew);
+        }
+    }
     ksort($vendors, SORT_STRING);
     $cases = [];
     foreach ($vendors as $vendor => $agents) {

@@ -8,8 +8,6 @@ Rust port of [`riverskies/laravel-mobile-detect`](https://github.com/riverskies/
 
 The package brings the eight directive families of the PHP package to oxblade, and translates the detection they use, Mobile Detect 2.8.47, to Rust. PHP itself generated its 952 fixtures in a pinned image. The port answers as Laravel on 945 of them; the other seven record intended differences, and every difference is listed below.
 
-**Status:** in development, not released yet.
-
 ## Quick start
 
 Add the crate next to oxblade:
